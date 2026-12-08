@@ -64,8 +64,10 @@ h1.dmd { font-size: 34px; }
 h2.dmd { font-size: 24px; margin-top: 26px; }
 .dmd.big { font-size: 52px; letter-spacing: 1px; }
 .dim { color: #9b5a2e; text-shadow: none; }
-.hero h1 { font-family: var(--logofont); }
-.hero .sub { margin: 2px 0 0; color: var(--mute); font-family: var(--dmdfont); font-size: 15px; }
+/* Arcade's letters end ~.2em above the baseline, leaving empty space under them; the negative margin pulls the tagline up */
+.hero h1 { font-family: var(--logofont); line-height: .72; margin-bottom: -.2em; }
+.hero { margin-bottom: 14px; }
+.hero .sub { margin: 4px 0 0; color: var(--mute); font-family: var(--dmdfont); font-size: 15px; }
 .lede { margin: 8px 0 16px; color: var(--ink2); font-size: 16px; }
 .muted { color: var(--mute); margin: 4px 0 10px; }
 .small { font-size: 14px; }
