@@ -65,6 +65,9 @@ h2.dmd { font-size: 24px; margin-top: 26px; }
 .dmd.big { font-size: 52px; letter-spacing: 1px; }
 .dim { color: #9b5a2e; text-shadow: none; }
 .hero h1 { font-family: var(--logofont); }
+/* felt-hat pinball mark to the right of the PinWiz wordmark (decorative; the text is the name) */
+:is(.sidebar .logo, .hero h1) { display: flex; align-items: center; gap: .18em; }
+.logo-mark { height: 1.45em; width: auto; flex-shrink: 0; margin-block: -.25em; filter: drop-shadow(0 0 6px rgba(255,122,26,.25)); }
 .hero .sub { margin: 2px 0 0; color: var(--mute); font-family: var(--dmdfont); font-size: 15px; }
 .lede { margin: 8px 0 16px; color: var(--ink2); font-size: 16px; }
 .muted { color: var(--mute); margin: 4px 0 10px; }
