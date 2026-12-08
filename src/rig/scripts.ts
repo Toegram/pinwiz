@@ -121,11 +121,12 @@ export const scripts: Record<string, RigScript> = {
   'death-save': {
     start: { L: 'down', R: 'down' },
     steps: [
-      { key: 'drain', ms: 1400, label: 'down the outlane', path: [[31, 96], [31, 160], [34, 182], [60, 197], [95, 218], [112, 228]],
+      { key: 'drain', ms: 1400, label: 'raise left flipper', flips: [{ at: 0.6, side: L, to: 'up' }],
+        path: [[31, 96], [31, 160], [34, 182], [60, 197], [95, 218], [112, 228]],
         ghost: [[112, 228], [124, 236], [140, 262]] },
       { key: 'bang', ms: 900, label: 'hard push left', shake: { at: 0, dx: -10, dy: -3 }, ghost: [[112, 228], [124, 236], [140, 262]],
-        path: [[112, 228], [142, 224, 0.35], [156, 208, 0.65], onFlip(R, 'down', 0.55)] },
-      { key: 'flip', ms: 1100, flips: [{ at: 0.05, side: R, to: 'up' }, { at: 0.6, side: R, to: 'down' }],
+        path: [[112, 228], [136, 214, 0.35], [156, 205, 0.65], onFlip(R, 'down', 0.55)] },
+      { key: 'flip', ms: 1100, flips: [{ at: 0, side: L, to: 'down' }, { at: 0.05, side: R, to: 'up' }, { at: 0.6, side: R, to: 'down' }],
         path: [onFlip(R, 'down', 0.55), [...onFlip(R, 'up', 0.55), 0.08], [150, 120, 0.5], [118, 20, 1]] },
     ],
   },

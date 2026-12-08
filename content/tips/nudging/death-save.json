@@ -4,23 +4,27 @@
   "category": "nudging",
   "order": 6,
   "level": "advanced",
-  "summary": "Saving a ball that has already gone down the [[outlane]]. As it comes out the bottom, a hard, well-timed nudge bounces it across the drain to the other flipper.",
+  "summary": "Saving a ball that has already gone down the [[outlane]]. Raise the flipper on that side, then as the ball comes out the bottom, a hard, well-timed nudge bounces it across the drain to the other flipper.",
   "why": "It's the last chance a ball has. It doesn't work often, and only on machines where the outlane comes out below the flipper. But when it lands, it's the best feeling in pinball.",
   "steps": [
     {
       "key": "drain",
-      "text": "The ball goes down the left outlane, comes out underneath the left flipper and rolls toward the drain."
+      "text": "The ball goes down the left outlane and comes out underneath the left flipper. Raise the left flipper now and hold it. With the flipper up, its tip is out of the way, so the ball has the biggest possible gap to escape through."
     },
     {
       "key": "bang",
-      "text": "Just as it comes out below the flipper, give the cabinet one hard push to the left. The ball jumps right, across the gap between the flippers."
+      "text": "With the left flipper still up, give the cabinet one hard push to the left. The ball jumps right, across the gap between the flippers."
     },
     {
       "key": "flip",
-      "text": "It lands on the right flipper. Flip it right away, before it rolls off the tip."
+      "text": "Let go of the left flipper. The ball lands on the right flipper. Flip it right away, before it rolls off the tip."
     }
   ],
   "mistakes": [
+    {
+      "problem": "The ball hits the underside of the left flipper and drains.",
+      "fix": "You nudged with the left flipper down, so it blocked the escape. Raise the flipper on the ball's side first, then nudge."
+    },
     {
       "problem": "You tilt.",
       "fix": "This is the riskiest nudge there is. Only try it if you have tilt warnings to spare, and never on your last warning."
@@ -43,7 +47,7 @@
     "outlane-save",
     "tilt-warning"
   ],
-  "source": "general knowledge; depends on the machine",
+  "source": "general knowledge; raise-the-flipper detail from you; depends on the machine",
   "confidence": "low",
   "verified": null
 }
