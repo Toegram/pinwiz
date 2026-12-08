@@ -45,11 +45,9 @@ main { padding: max(18px, env(safe-area-inset-top)) 18px calc(var(--tabbar) + 24
   .folder-btn { list-style: none; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 8px; color: var(--ink2); text-align: left; }
   .folder-btn:hover { color: var(--cream); background: #1d120b; }
   .folder.inside > .folder-btn { color: var(--dmd); font-weight: 600; }
-  .folder-btn .chev { flex-shrink: 0; transition: transform .15s; color: var(--mute); }
+  .folder-btn .chev { flex-shrink: 0; color: var(--mute); }
   .folder-btn::-webkit-details-marker { display: none; }
-  .folder[open] > .folder-btn .chev { transform: rotate(90deg); }
-  .folder::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size .2s ease-in-out, content-visibility .2s allow-discrete; }
-  .folder:not([open])::details-content { block-size: 0; }
+  .folder[open] > .folder-btn .chev { rotate: 90deg; }
   .folder-btn .count { margin-left: auto; font-size: 12px; color: var(--mute); font-weight: 400; }
   .folder-list { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 17px; padding-left: 8px; border-left: 1px solid var(--line); }
   .sidebar .folder-list a { padding: 6px 10px; font-size: 14px; }
@@ -112,15 +110,13 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
 .term:hover { color: var(--cream); }
 /* native modal <dialog>: bottom sheet on phones, centered card on desktop */
 .sheet { box-sizing: border-box; width: 100%; max-width: 520px; max-height: 85dvh; margin: auto auto 0; color: inherit; background: var(--panel); border: 1px solid var(--dmd); border-bottom: 0; border-radius: 16px 16px 0 0; padding: 16px 18px calc(22px + env(safe-area-inset-bottom)); overflow: auto; }
-.sheet[open] { display: flex; flex-direction: column; gap: 8px; animation: up .2s ease-out; }
+.sheet[open] { display: flex; flex-direction: column; gap: 8px; }
 .sheet:modal { overscroll-behavior: contain; }
-.sheet::backdrop { background: rgba(0,0,0,.55); overflow: hidden; overscroll-behavior: contain; animation: fade .15s; }
+.sheet::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .sheet p { margin: 0; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; }
 .sheet-head h1 { margin: 0; font-size: 22px; }
 @media (min-width: 900px) { .sheet { margin: auto; border-radius: 16px; border-bottom: 1px solid var(--dmd); } }
-@keyframes fade { from { opacity: 0 } }
-@keyframes up { from { transform: translateY(30px); opacity: 0 } }
 
 /* lists */
 .cat { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; }
@@ -190,4 +186,96 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
 .playfield { width: 100%; max-width: 420px; border-radius: 12px; border: 1px solid var(--line); }
 @media (min-width: 900px) { .game-split { flex-direction: row; align-items: flex-start; } .playfield { width: 380px; } }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* ---------- motion ----------
+   Snappy and short. Color changes always transition; anything that moves, scales or rotates is opt-in via
+   prefers-reduced-motion: no-preference, so reduced-motion users get the final state with no movement. */
+:root {
+  --snap: cubic-bezier(.2, .8, .2, 1);
+  /* small damped spring: overshoots ~8% then settles */
+  --spring: linear(0, .32 8%, .78 18%, 1.05 29%, 1.08 36%, 1.03 48%, .99 62%, 1.005 78%, 1);
+}
+:is(a, button, summary, .btn, .chip, .card, .row, .game-card) { transition: color .15s, background-color .15s, border-color .15s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* page change: new page rises in (backwards fill, so no transform lingers afterwards) */
+  .page-in { animation: rise .24s var(--snap) backwards; }
+
+  /* lists and card grids stagger in, capped so long lists finish fast */
+  .page-in :is(.list, .grid2, .glossary, .steps.plain) > * {
+    --stagger: 28ms;
+    animation: rise .28s var(--snap) backwards;
+    animation-delay: calc(10 * var(--stagger));
+  }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > * { animation-delay: calc(min(sibling-index(), 10) * var(--stagger)); }
+  }
+  /* older Safari: fixed nth-child steps (the cap of 10 keeps this short) */
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(-n+9) { animation-delay: calc(var(--n) * var(--stagger)); }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(1) { --n: 1; }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(2) { --n: 2; }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(3) { --n: 3; }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(4) { --n: 4; }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(5) { --n: 5; }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(6) { --n: 6; }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(7) { --n: 7; }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(8) { --n: 8; }
+    .page-in :is(.list, .grid2, .glossary, .steps.plain) > :nth-child(9) { --n: 9; }
+  }
+
+  /* springy press feedback */
+  :is(.btn, .icon-btn, .chip, a.card, .row, .game-card, .num, .tabbar a, .folder-btn, .g-head) {
+    transition: color .15s, background-color .15s, border-color .15s, scale .4s var(--spring);
+  }
+  :is(.btn, .icon-btn, .chip, a.card, .row, .game-card, .num, .tabbar a, .folder-btn):active { scale: .95; transition-duration: .15s, .15s, .15s, .08s; transition-timing-function: ease-out; }
+  .g-head:active { scale: .985; transition-duration: .15s, .15s, .15s, .08s; transition-timing-function: ease-out; }
+  a.card:hover, .row:hover, .game-card:hover { translate: 0 -2px; }
+  :is(a.card, .row, .game-card) { transition: color .15s, background-color .15s, border-color .15s, scale .4s var(--spring), translate .2s var(--snap); }
+
+  /* tab bar icon pops when its tab becomes active */
+  .tabbar a.active svg { animation: pop .4s var(--spring); }
+
+  /* sidebar folders: chevron springs, contents slide open */
+  .folder-btn .chev { transition: rotate .35s var(--spring); }
+  .folder::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size .22s var(--snap), content-visibility .22s; transition-behavior: allow-discrete; }
+  .folder:not([open])::details-content { block-size: 0; }
+}
+
+/* glossary sheet: enters and exits the top layer with a transition (Modern Web Guidance: animate-to-from-top-layer).
+   Safari/Firefox lack `overlay`, so Terms.tsx sets data-closing to play the exit before close(). */
+.sheet {
+  opacity: 0;
+  transition-property: opacity, translate, scale, display, overlay;
+  transition-duration: .2s;
+  transition-timing-function: var(--snap);
+  transition-behavior: allow-discrete;
+  @media (prefers-reduced-motion: no-preference) { translate: 0 40px; }
+  @media (prefers-reduced-motion: reduce) { transition-duration: .1s; }
+}
+.sheet::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: .2s;
+  transition-behavior: allow-discrete;
+}
+.sheet[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    translate: 0 0;
+    transition-duration: .32s, .32s, .32s, .2s, .2s;
+    transition-timing-function: var(--snap), var(--spring), var(--spring), linear, linear;
+    @starting-style { translate: 0 40px; }
+  }
+  &::backdrop {
+    background-color: rgb(0 0 0 / .55);
+    @starting-style { background-color: rgb(0 0 0 / 0); }
+  }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .sheet { translate: 0 0; scale: .92; }
+  .sheet[open]:where(:not([data-closing])) { translate: 0 0; scale: 1; @starting-style { translate: 0 0; scale: .92; } }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 10px; } }
+@keyframes pop { 0% { scale: 1; } 35% { scale: 1.25; } 100% { scale: 1; } }

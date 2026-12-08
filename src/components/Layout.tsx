@@ -27,7 +27,8 @@ export function Layout() {
         {games.map(g => <NavLink key={g.id} to={`/games/${g.id}`}>{g.name} · Pro</NavLink>)}
         <NavLink to="/glossary" className="side-bottom">Glossary</NavLink>
       </nav>
-      <main id="main"><Outlet /></main>
+      {/* keyed so each page change replays the entry animation; the glossary keeps one key so opening a term doesn't re-animate the list */}
+      <main id="main"><div className="page-in" key={pathname.startsWith('/glossary') ? '/glossary' : pathname}><Outlet /></div></main>
       <nav className="tabbar" aria-label="Main">
         <NavLink to="/" end>{svg('home')}Home</NavLink>
         <NavLink to="/tips">{svg('tips')}Tips</NavLink>

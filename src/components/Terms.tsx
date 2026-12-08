@@ -12,25 +12,58 @@ const outside = (e: React.PointerEvent<HTMLDialogElement>) => {
   return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
 }
 
+// Exit animation: Chrome animates a dialog leaving the top layer natively (overlay + discrete display).
+// Safari and Firefox can't, so there we set data-closing, let the CSS exit transition play, then close().
+let displayTransition: boolean | undefined
+function canTransitionDisplay() {
+  if (displayTransition !== undefined) return displayTransition
+  if (!CSS.supports?.('transition-behavior', 'allow-discrete')) return (displayTransition = false)
+  const probe = document.createElement('div')
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;'
+  document.body.appendChild(probe)
+  getComputedStyle(probe).display
+  probe.style.display = 'none'
+  displayTransition = getComputedStyle(probe).display === 'block'
+  probe.remove()
+  return displayTransition
+}
+const nativeExit = () => CSS.supports?.('overlay', 'auto') && canTransitionDisplay()
+
+async function animatedClose(d: HTMLDialogElement | null) {
+  if (!d?.open || d.hasAttribute('data-closing')) return
+  if (!nativeExit()) {
+    d.setAttribute('data-closing', '')
+    const anims = d.getAnimations({ subtree: true })
+    if (anims.length) await Promise.race([Promise.allSettled(anims.map(a => a.finished)), new Promise(r => setTimeout(r, 600))])
+    if (!d.hasAttribute('data-closing')) return
+    d.removeAttribute('data-closing')
+  }
+  d.close()
+}
+
 /** Glossary bottom sheet: a native modal <dialog>. The browser handles focus, Esc, the back gesture, the inert page and focus return. */
 export function TermProvider({ children }: { children: ReactNode }) {
-  const [term, setTerm] = useState<Term | null>(null)
+  // The last term stays rendered after closing so the sheet keeps its content while it animates out.
+  const [shown, setShown] = useState<{ term: Term; n: number } | null>(null)
   const ref = useRef<HTMLDialogElement>(null)
   const pressedOutside = useRef(false)
   useEffect(() => {
     const d = ref.current
-    if (term && d && !d.open) d.showModal()
-  }, [term])
-  const close = () => ref.current?.close()
+    if (!shown || !d) return
+    d.removeAttribute('data-closing')
+    if (!d.open) d.showModal()
+  }, [shown])
+  const close = () => animatedClose(ref.current)
+  const term = shown?.term
   return (
-    <Ctx.Provider value={id => setTerm(termById(id) ?? null)}>
+    <Ctx.Provider value={id => { const t = termById(id); if (t) setShown(s => ({ term: t, n: (s?.n ?? 0) + 1 })) }}>
       {children}
       <dialog
         ref={ref}
         className="sheet"
         aria-labelledby="sheet-title"
         {...{ closedby: 'any' }}
-        onClose={() => setTerm(null)}
+        onCancel={e => { e.preventDefault(); close() }}
         onPointerDown={nativeClosedBy ? undefined : e => { pressedOutside.current = outside(e) }}
         onPointerUp={nativeClosedBy ? undefined : e => { if (pressedOutside.current && outside(e)) close() }}
       >
