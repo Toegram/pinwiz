@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ANGLE, BALL_R, BASE_R, FLIP_LEN, H, PIVOT, TIP_R, W, parts, type FState, type Pt, type Side } from './geometry'
+import { ANGLE, BALL_R, BASE_R, FLIP_LEN, H, PIVOT, TIP_R, UPPER_PIVOT, W, parts, type FState, type Pt, type Side } from './geometry'
 import { scripts, type PathPt, type RigScript, type RigStep } from './scripts'
 
 const FLIP_MS = 70
@@ -28,7 +28,7 @@ function pathAt(path: PathPt[], f: number): Pt {
 }
 
 function statesBefore(script: RigScript, idx: number): Record<Side, FState> {
-  const s = { ...script.start }
+  const s: Record<Side, FState> = { L: 'down', R: 'down', U: 'down', ...script.start }
   for (let i = 0; i < idx; i++) for (const fl of script.steps[i].flips ?? []) s[fl.side] = fl.to
   return s
 }
@@ -53,7 +53,7 @@ function shakeAt(step: RigStep, ms: number): Pt {
   return [step.shake.dx * env, step.shake.dy * env]
 }
 
-type Frame = { ball: Pt; aL: number; aR: number; shake: Pt; trail: Pt[] }
+type Frame = { ball: Pt; aL: number; aR: number; aU: number; shake: Pt; trail: Pt[] }
 
 export function FlipperRig({ script: id, steps, active, onStep, render }: { script: string; steps: { key: string; text: string }[]; active: number; onStep: (i: number) => void; render: (t: string) => ReactNode }) {
   const script = scripts[id]
@@ -69,7 +69,7 @@ export function FlipperRig({ script: id, steps, active, onStep, render }: { scri
     const f = Math.min(1, ms / st.ms)
     const trail: Pt[] = []
     for (let k = 0; k <= 24; k++) trail.push(pathAt(st.path, (f * k) / 24))
-    return { ball: pathAt(st.path, f), aL: angleAt(st, 'L', start.L, ms), aR: angleAt(st, 'R', start.R, ms), shake: shakeAt(st, ms), trail }
+    return { ball: pathAt(st.path, f), aL: angleAt(st, 'L', start.L, ms), aR: angleAt(st, 'R', start.R, ms), aU: angleAt(st, 'U', start.U, ms), shake: shakeAt(st, ms), trail }
   }, [script])
 
   const run = useCallback((from: number, all: boolean) => {
@@ -130,6 +130,15 @@ export function FlipperRig({ script: id, steps, active, onStep, render }: { scri
               <circle r="2.5" className="pivot" />
             </g>
           ))}
+          {script.upper && (
+            <g>
+              <g transform={`translate(${UPPER_PIVOT[0]} ${UPPER_PIVOT[1]}) scale(-1 1) rotate(${fr.aU})`}>
+                <path d={`M0 ${-BASE_R} L${FLIP_LEN} ${-TIP_R} A${TIP_R} ${TIP_R} 0 0 1 ${FLIP_LEN} ${TIP_R} L0 ${BASE_R} A${BASE_R} ${BASE_R} 0 0 1 0 ${-BASE_R}Z`} className="flipper" />
+                <circle r="2.5" className="pivot" />
+              </g>
+              <text x={UPPER_PIVOT[0] + 4} y={UPPER_PIVOT[1] - 26} className="lbl" textAnchor="end">upper flipper</text>
+            </g>
+          )}
           <circle cx={fr.ball[0]} cy={fr.ball[1]} r={BALL_R} fill="url(#ballg)" />
         </g>
         {st?.label && fr && <text x={W / 2} y="22" className="cap" textAnchor="middle">{st.label}</text>}

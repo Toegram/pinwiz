@@ -13,9 +13,9 @@ export type RigStep = {
   ghost?: Pt[]          // dashed red line: where the ball would have gone
   label?: string        // short caption drawn on the rig
 }
-export type RigScript = { start: Record<Side, FState>; steps: RigStep[] }
+export type RigScript = { start: Partial<Record<Side, FState>>; upper?: boolean; steps: RigStep[] }
 
-const L = 'L', R = 'R'
+const L = 'L', R = 'R', U = 'U'
 
 export const scripts: Record<string, RigScript> = {
   cradle: {
@@ -85,6 +85,17 @@ export const scripts: Record<string, RigScript> = {
         path: [onFlip(L, 'down', 0.08), [...onFlip(L, 'down', 0.28), 0.3], [205, 95, 0.62], [262, 10, 1]], label: 'early flip' },
       { key: 'late', ms: 1500, flips: [{ at: 0.5, side: L, to: 'up' }, { at: 0.9, side: L, to: 'down' }],
         path: [onFlip(L, 'down', 0.08), [...onFlip(L, 'down', 0.82), 0.5], [104, 90, 0.78], [80, 10, 1]], label: 'late flip' },
+    ],
+  },
+  'staged-flipping': {
+    start: { L: 'down', R: 'down', U: 'down' },
+    upper: true,
+    steps: [
+      { key: 'half', ms: 1500, label: 'half press', flips: [{ at: 0.3, side: R, to: 'up' }, { at: 0.8, side: R, to: 'down' }],
+        path: [onFlip(R, 'down', 0.1), [...onFlip(R, 'down', 0.4), 0.3], [130, 100, 0.62], [96, 14, 1]] },
+      { key: 'full', ms: 1600, label: 'full press', flips: [{ at: 0.05, side: R, to: 'up' }, { at: 0.05, side: U, to: 'up' }],
+        path: [[176, 14], [...onFlip(U, 'up', 0.75), 0.55], [...cradle(U), 1]] },
+      { key: 'hold', ms: 900, label: 'keep holding', path: [cradle(U)] },
     ],
   },
   'nudge-forward': {

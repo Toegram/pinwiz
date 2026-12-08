@@ -1,0 +1,26 @@
+{
+  "id": "staged-flipping",
+  "title": "Half-press: lower flipper only",
+  "category": "flipper-control",
+  "order": 8,
+  "level": "intermediate",
+  "summary": "On games with [[staged-flipping]], pressing the button halfway moves only the lower flipper. Press all the way and the [[upper-flipper]] fires too.",
+  "why": "On Jurassic Park the right button works both the lower right flipper and the upper flipper. A half press lets you shoot or [[cradle]] with the lower flipper while the upper flipper stays still, so it doesn't swat a ball rolling past it. That matters most in [[multiball]].",
+  "steps": [
+    { "key": "half", "text": "Press the right button about halfway. Only the lower right flipper moves, and the upper flipper stays down." },
+    { "key": "full", "text": "Press all the way when the ball is coming to the upper flipper. Both flippers fire." },
+    { "key": "hold", "text": "Keep the button fully down to [[cradle]] the ball on the upper flipper, then aim your next shot from there." }
+  ],
+  "mistakes": [
+    { "problem": "The upper flipper fires when you only wanted the lower one.", "fix": "You pressed too far. The second stage sits deeper in the button's travel. Practise a short press that stops before it." },
+    { "problem": "A half press works the same as a full press.", "fix": "Staged flipping depends on the machine's settings and how the button switches are adjusted. Not every machine on location has it working." }
+  ],
+  "gameNotes": {
+    "jurassic-park": "The Pro manual's switch list shows a double flipper switch with separate 'Right Flipper Button' and 'UP Right Flipper Button' switches, plus an 'Up Right Flipper' coil. So the upper flipper is on the right button."
+  },
+  "animation": { "rig": "flipper-rig", "script": "staged-flipping" },
+  "related": ["cradle", "upper-flipper"],
+  "source": "JP Pro manual switch list; checked by you on the machine",
+  "confidence": "high",
+  "verified": null
+}

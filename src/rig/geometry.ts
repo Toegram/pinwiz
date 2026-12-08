@@ -4,7 +4,7 @@
 // so the ball (1 1/16") is ~15 units, the flippers ~42 units long, and the tip gap ~2 balls.
 // Everything is drawn for the left side and mirrored for the right (x -> 300 - x).
 export type Pt = [number, number]
-export type Side = 'L' | 'R'
+export type Side = 'L' | 'R' | 'U'   // U = upper flipper (right side, same button as R on JP)
 export type FState = 'up' | 'down'
 
 export const W = 300, H = 270, BALL_R = 7
@@ -13,6 +13,8 @@ export const FLIP_LEN = 42, BASE_R = 6, TIP_R = 3
 export const ANGLE: Record<FState, number> = { down: 34, up: -20 }
 
 export const mirror = ([x, y]: Pt): Pt => [W - x, y]
+/** Upper flipper pivot: right side above the slingshot, pointing left like a right flipper. Only drawn when a script uses it. */
+export const UPPER_PIVOT: Pt = [262, 60]
 const rad = (d: number) => (d * Math.PI) / 180
 
 /** Ball centre resting on top of a flipper, t = 0 at the pivot, 1 at the tip. */
@@ -21,6 +23,7 @@ export function onFlip(side: Side, state: FState | number, t: number): Pt {
   const px = PIVOT[0] + FLIP_LEN * t * Math.cos(a), py = PIVOT[1] + FLIP_LEN * t * Math.sin(a)
   const off = BALL_R + BASE_R + (TIP_R - BASE_R) * t
   const p: Pt = [px + Math.sin(a) * off, py - Math.cos(a) * off]
+  if (side === 'U') return [UPPER_PIVOT[0] - (p[0] - PIVOT[0]), UPPER_PIVOT[1] + (p[1] - PIVOT[1])]
   return side === 'L' ? p : mirror(p)
 }
 
