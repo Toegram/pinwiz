@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { terms, glossaryCategories, tips, termById } from '../content'
 import { Rich } from '../components/Terms'
@@ -22,7 +22,20 @@ export function Glossary() {
       })
   }, [q, cat])
 
-  useEffect(() => { if (id) openRef.current?.scrollIntoView({ block: 'center' }) }, [id])
+  // Arriving with a term already chosen (e.g. "Open in glossary" from a tip): bring it into view.
+  // Tapping terms on this page doesn't scroll; instead the tapped row is held in place, so closing
+  // a longer entry above it doesn't make the list jump.
+  const tapped = useRef<{ el: HTMLElement; top: number } | null>(null)
+  useLayoutEffect(() => {
+    const t = tapped.current
+    tapped.current = null
+    if (t) { window.scrollBy(0, t.el.getBoundingClientRect().top - t.top); return }
+    if (id) openRef.current?.scrollIntoView({ block: 'center' })
+  }, [id])
+  const toggle = (el: HTMLElement, to: string) => {
+    tapped.current = { el, top: el.getBoundingClientRect().top }
+    nav(to, { replace: true })
+  }
 
   const set = (k: string, v: string) => { const n = new URLSearchParams(sp); v && v !== 'all' ? n.set(k, v) : n.delete(k); setSp(n, { replace: true }) }
   const seeIn = (tid: string) => tips.find(t => t.id === tid)
@@ -45,7 +58,7 @@ export function Glossary() {
           const tip = seeIn(t.id)
           return (
             <li key={t.id} ref={open ? openRef : undefined} className={open ? 'open' : ''}>
-              <button className="g-head" aria-expanded={open} onClick={() => nav(open ? `/glossary${sp.size ? '?' + sp : ''}` : `/glossary/${t.id}${sp.size ? '?' + sp : ''}`, { replace: true })}>
+              <button className="g-head" aria-expanded={open} onClick={e => toggle(e.currentTarget, open ? `/glossary${sp.size ? '?' + sp : ''}` : `/glossary/${t.id}${sp.size ? '?' + sp : ''}`)}>
                 <span className="g-term">{t.term}{t.game && <span className="game-tag"> · {t.game}</span>}</span>
                 <span className="g-short">{t.short}</span>
               </button>

@@ -12,7 +12,10 @@ const svg = (k: keyof typeof Icon) => <svg width="24" height="24" viewBox="0 0 2
 
 export function Layout() {
   const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  // One key per page; the glossary is one page whether or not a term is open, so expanding a term
+  // neither scrolls to the top nor replays the entry animation.
+  const pageKey = pathname.startsWith('/glossary') ? '/glossary' : pathname
+  useEffect(() => { window.scrollTo(0, 0) }, [pageKey])
   return (
     <div className="app">
       <a href="#main" className="skip">Skip to content</a>
@@ -27,8 +30,8 @@ export function Layout() {
         {games.map(g => <NavLink key={g.id} to={`/games/${g.id}`}>{g.name} · Pro</NavLink>)}
         <NavLink to="/glossary" className="side-bottom">Glossary</NavLink>
       </nav>
-      {/* keyed so each page change replays the entry animation; the glossary keeps one key so opening a term doesn't re-animate the list */}
-      <main id="main"><div className="page-in" key={pathname.startsWith('/glossary') ? '/glossary' : pathname}><Outlet /></div></main>
+      {/* keyed so each page change replays the entry animation */}
+      <main id="main"><div className="page-in" key={pageKey}><Outlet /></div></main>
       <nav className="tabbar" aria-label="Main">
         <NavLink to="/" end>{svg('home')}Home</NavLink>
         <NavLink to="/tips">{svg('tips')}Tips</NavLink>
