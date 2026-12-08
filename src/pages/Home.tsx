@@ -1,4 +1,3 @@
-import logoUrl from '../../design/logo/pinwiz-logo.svg'
 import { Link } from 'react-router-dom'
 import { categories, tips, tipsIn, games } from '../content'
 import { Card, Level } from '../components/Bits'
@@ -11,7 +10,7 @@ export function Home() {
   return (
     <div className="page">
       <header className="hero">
-        <h1 className="dmd big">PinWiz<img className="logo-mark" src={logoUrl} alt="" /></h1>
+        <h1 className="dmd big">PinWiz</h1>
         <p className="sub">Your Personal Pinball Wizard</p>
       </header>
       <Link to={`/games/${jp.id}`} className="game-card">

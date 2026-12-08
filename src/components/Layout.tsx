@@ -1,7 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { categories, games, tipsIn, type Category } from '../content'
-import logoUrl from '../../design/logo/pinwiz-logo.svg'
 
 const Icon = {
   home: <path d="M3 11l9-7 9 7v9H3z" />,
@@ -18,7 +17,7 @@ export function Layout() {
     <div className="app">
       <a href="#main" className="skip">Skip to content</a>
       <nav className="sidebar" aria-label="Main">
-        <NavLink to="/" className="logo">PinWiz<img className="logo-mark" src={logoUrl} alt="" /></NavLink>
+        <NavLink to="/" className="logo">PinWiz</NavLink>
         <NavLink to="/" end>Home</NavLink>
         <span className="side-h">General tips</span>
         {categories.map(c => c.comingSoon

@@ -1,5 +1,5 @@
 // Builds app icons and favicon (a dot-matrix "PW" on the DMD background) and, when the local reference/ folder
-// is present, a web copy of the playfield photo. The felt-hat logo (design/logo/pinwiz-logo.svg) is the header mark only.
+// is present, a web copy of the playfield photo.
 import sharp from 'sharp'
 import { existsSync, mkdirSync } from 'node:fs'
 
