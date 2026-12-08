@@ -66,6 +66,7 @@
     { "id": "multiball", "term": "Multiball", "category": "rules", "short": "More than one ball in play at the same time, usually with jackpots lit." },
     { "id": "lock", "term": "Lock", "aka": ["ball lock"], "category": "rules", "short": "The game holding (or counting) a ball toward starting a multiball." },
     { "id": "jackpot", "term": "Jackpot", "category": "rules", "short": "A big award for making a lit shot, usually during multiball. A super jackpot is the larger one you work toward." },
+    { "id": "super-jackpot", "term": "Super jackpot", "category": "rules", "short": "A bigger award you light by collecting enough regular jackpots in a multiball. It often pays the total of the jackpots you just made.", "related": ["jackpot", "multiball"] },
     { "id": "add-a-ball", "term": "Add-a-ball", "category": "rules", "short": "An extra ball added during multiball." },
     { "id": "extra-ball", "term": "Extra ball", "category": "rules", "short": "A free extra turn. When the ball drains, you shoot again before the next ball." },
     { "id": "shoot-again", "term": "Shoot again", "category": "rules", "short": "The insert near the drain that lights when you have an extra ball or the ball save is running." },

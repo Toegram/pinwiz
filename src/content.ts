@@ -28,3 +28,34 @@ export const terms: Term[] = [
 export const termById = (id: string) => terms.find(t => t.id === id)
 
 export const games = [{ ...(jpGame as any), id: 'jurassic-park' }]
+
+// ---------- game guides (Phase 2) ----------
+export type Pos = { x: number; y: number }
+export type Shot = {
+  id: string; name: string; aka?: string[]; kind: string; photoPos: Pos; does?: string[]; notes?: string
+  shotFrom?: string[]; feedsTo?: string; variantNotes?: Record<string, string>; confidence?: string
+}
+export type Flipper = { id: string; name: string; photoPos: Pos; notes?: string }
+export type ShotMap = { flippers: Flipper[]; shots: Shot[]; openQuestions?: string[]; codeVersion: string }
+export type GameEntry = {
+  id: string; title: string; level: 'beginner' | 'intermediate' | 'advanced'; summary: string
+  steps?: { shot?: string; text: string }[]; points?: string[]; options?: { shot?: string; from?: string; award: string }[]
+  table?: { columns: string[]; rows: string[][] }; proNote?: string; watchOut?: string; coachNote?: string
+  shots?: string[]; link?: { section: string; entry?: string; label: string }; confidence?: string; verified?: string | null
+}
+export type GameSection = { id: string; game: string; title: string; order: number; blurb: string; intro: string; entries: GameEntry[]; source: string; codeVersion: string }
+
+const gameOf = (path: string) => path.split('/')[3]
+const sectionFiles = import.meta.glob<Omit<GameSection, 'game'>>('../content/games/*/rules/*.json', { eager: true, import: 'default' })
+export const sections: GameSection[] = Object.entries(sectionFiles).map(([p, s]) => ({ ...s, game: gameOf(p) })).sort((a, b) => a.order - b.order)
+export const sectionsFor = (game: string) => sections.filter(s => s.game === game)
+
+const shotFiles = import.meta.glob<ShotMap>('../content/games/*/shots.json', { eager: true, import: 'default' })
+const shotMaps: Record<string, ShotMap> = Object.fromEntries(Object.entries(shotFiles).map(([p, m]) => [gameOf(p), m]))
+export const shotMapFor = (game: string) => shotMaps[game]
+export const shotById = (game: string, id: string) => shotMaps[game]?.shots.find(s => s.id === id)
+/** "left-flipper (backhand, easier on Pro)" -> { id: 'left-flipper', note: 'backhand, easier on Pro' } */
+export const parseFrom = (s: string) => { const m = s.match(/^([a-z-]+)(?:\s*\((.*)\))?$/); return { id: m?.[1] ?? s, note: m?.[2] } }
+/** Every rules entry that uses a shot, for "In the rules" links on the shot map. */
+export const entriesUsingShot = (game: string, shot: string) =>
+  sectionsFor(game).flatMap(s => s.entries.filter(e => e.shots?.includes(shot) || e.steps?.some(st => st.shot === shot) || e.options?.some(o => o.shot === shot)).map(e => ({ section: s, entry: e })))

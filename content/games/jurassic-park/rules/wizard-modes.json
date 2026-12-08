@@ -1,0 +1,85 @@
+{
+  "id": "wizard-modes",
+  "title": "Wizard modes",
+  "order": 7,
+  "blurb": "Three mini wizard modes, Escape Nublar, and the secret final mode.",
+  "codeVersion": "1.16.0",
+  "intro": "Each of the three paths through the game ends in a mini [[wizard-mode]]. You get one try at each. Play all three to light Escape Nublar.",
+  "entries": [
+    {
+      "id": "visitors-center",
+      "title": "Visitor's Center",
+      "level": "advanced",
+      "summary": "The end of the Paddock path. After a Level 4 Paddock, spell MAP again and shoot the T-Rex ramp.",
+      "steps": [
+        { "text": "First you get a bonus for your fossils, rescues, best rescue streak and DNA combos, times the Paddocks you visited." },
+        { "shot": "right-orbit", "text": "A 2-ball multiball starts. Two lit shots start at the right (O and S) and step left each time you make one. Wait too long and they drift back." },
+        { "shot": "raptor-pen", "text": "When the shots reach the Raptor Pen, hit it to stun a raptor and get a new ball. Then the C lane does the same." },
+        { "text": "A hurry-up starts. Hit the Raptor Pen and the C lane again to lock both raptors in cold storage before it runs out." }
+      ],
+      "points": ["Win it and Victory Targets runs until the multiball ends, then you get the Pteranodon fossil.", "Repeat shots that drifted back pay half each time, so don't grind easy ones."],
+      "proNote": "On the Pro the Raptor Pen can't trap a ball, so simply hitting it counts as the lock.",
+      "shots": ["right-orbit", "right-halfpipe", "raptor-pen", "control-room-lane"],
+      "confidence": "high"
+    },
+    {
+      "id": "museum-mayhem",
+      "title": "Museum Mayhem",
+      "level": "advanced",
+      "summary": "The end of the T-Rex path. Play all four T-Rex events, then spell T-REX again.",
+      "steps": [
+        { "text": "Two green raptor shots start at the right orbit and the T-Rex ramp and step left every few seconds. Cradle and wait for one you like." },
+        { "shot": "raptor-pen", "text": "Hit a raptor (5M), then the Raptor Pen centre target (10M), then the T-Rex ramp to finish it (20M). Do it for both raptors." },
+        { "shot": "truck", "text": "The truck lights for 10M, then the T-Rex ramp for 75M to escape the museum." },
+        { "text": "A 3-ball victory multiball starts with every shot lit." }
+      ],
+      "points": ["Draining out of the victory multiball awards the Compsognathus fossil."],
+      "shots": ["right-orbit", "left-ramp", "raptor-pen", "truck"],
+      "confidence": "high"
+    },
+    {
+      "id": "secure-control-room",
+      "title": "Secure Control Room",
+      "level": "advanced",
+      "summary": "The end of the Control Room path. After all three Control Room modes, shoot the Control Room again.",
+      "points": [
+        "Single ball. A hurry-up lights on one shot; each one you collect starts a bigger one on the next shot.",
+        "The order is fixed: T-Rex ramp, Pteranodon ramp, Tower, right orbit, upper loop, Helipad, pops standup, Control Room.",
+        "Earlier shots light green briefly: hitting one adds 5 seconds and a little value.",
+        "The final Control Room shot pays the total of all your hurry-ups and the Stegosaurus fossil."
+      ],
+      "coachNote": "Because the order never changes, you can practice the sequence in your head before you start.",
+      "shots": ["left-ramp", "right-ramp", "left-halfpipe", "right-orbit", "left-orbit", "right-halfpipe", "pops", "control-room-lane"],
+      "confidence": "high"
+    },
+    {
+      "id": "escape-nublar",
+      "title": "Escape Nublar",
+      "level": "advanced",
+      "summary": "The main wizard mode. Drive back through the Paddocks to the gate before the volcano erupts. You get three trucks (lives).",
+      "points": [
+        "Each Paddock: collect every lit rescue (and catch the dinosaur if you never did), then shoot red arrows to find a safe way out. Some are blocked by lava.",
+        "When you find a way out, the T-Rex ramp takes you to the next Paddock. The truck still steers your path.",
+        "Run out of fuel and you have 15 seconds to escape the Paddock or lose a truck.",
+        "Reach the gate and shoot the Helipad to escape the island for a huge bonus.",
+        "Tilting ends the mode at once. Your tilt warnings reset when you lose a truck."
+      ],
+      "watchOut": "Win or lose, your game ends after Escape Nublar, even if you have balls left.",
+      "shots": ["left-ramp", "right-halfpipe"],
+      "confidence": "high"
+    },
+    {
+      "id": "when-dinosaurs-ruled",
+      "title": "When Dinosaurs Ruled the Earth",
+      "level": "advanced",
+      "summary": "The secret final mode for winning all three mini wizard modes and Escape Nublar.",
+      "points": [
+        "A 6-ball, 60-second multiball with an unlimited ball save.",
+        "Every shot is lit for a jackpot of about 1.5x your Amber value, and all Amber features run at once.",
+        "When time runs out, the game ends."
+      ],
+      "confidence": "high"
+    }
+  ],
+  "source": "Tilt Forums community rulesheet, code 1.16"
+}

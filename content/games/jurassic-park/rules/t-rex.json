@@ -1,0 +1,92 @@
+{
+  "id": "t-rex",
+  "title": "T-Rex events",
+  "order": 3,
+  "blurb": "Spell T-REX at the truck for four big modes, starting with Feed T-Rex.",
+  "codeVersion": "1.16.0",
+  "intro": "Hitting the truck spells T-REX. Complete it and the T-Rex ramp lights to start a [[t-rex-events|T-Rex event]]. Finishing a single-ball event pays a [[fossil]] and 1M for every second left on the clock.",
+  "entries": [
+    {
+      "id": "spelling-t-rex",
+      "title": "Lighting an event",
+      "level": "beginner",
+      "summary": "Three truck hits start the first event. After that, every four hits light the next one at the T-Rex ramp.",
+      "points": [
+        "The first two events count any truck hit as a letter. Later events need a full turn of the truck.",
+        "On normal settings the first event is always Feed T-Rex, and it starts the moment you finish spelling.",
+        "After that the events cycle: Chase, then Encounter, then Rampage."
+      ],
+      "proNote": "On the Pro the up-post at the left inlane holds the ball during each event's intro.",
+      "shots": ["truck", "left-ramp"],
+      "confidence": "high"
+    },
+    {
+      "id": "feed-t-rex",
+      "title": "Feed T-Rex",
+      "level": "beginner",
+      "summary": "A [[hurry-up]] at the T-Rex ramp that turns into a 2-ball [[multiball]]. The easiest big mode in the game.",
+      "steps": [
+        { "shot": "left-ramp", "text": "A 500K hurry-up lights at the T-Rex ramp with a 20-second timer." },
+        { "text": "Shooting orange arrows raises the hurry-up (up to 6.75M) and resets the timer. Each orange arrow only works once." },
+        { "shot": "left-ramp", "text": "Shoot the T-Rex ramp to collect it. T-Rex Multiball starts with 2 balls." },
+        { "text": "In the multiball, all five CHAOS shots are lit for [[jackpot|jackpots]] starting at your hurry-up value. Shooting them left to right (lit red) adds a multiplier to each one." },
+        { "shot": "left-ramp", "text": "After all five, the T-Rex ramp lights for a [[super-jackpot]] worth all five added together. Collecting it relights the jackpots." }
+      ],
+      "coachNote": "Build the hurry-up with one or two orange shots, then collect it. A bigger hurry-up means bigger jackpots for the whole multiball.",
+      "shots": ["left-ramp", "control-room-lane", "right-ramp", "right-orbit", "right-halfpipe"],
+      "confidence": "high"
+    },
+    {
+      "id": "t-rex-chase",
+      "title": "T-Rex Chase",
+      "level": "intermediate",
+      "summary": "Alternate between one flashing orange shot (dodge) and the truck (shift gears), five times.",
+      "points": [
+        "Dodge: 3M, going up 3M each time. Shift gears at the truck: 1M, going up 1M.",
+        "A dodge made within 3 seconds of a shift scores double.",
+        "Each dodge shot can only be used once."
+      ],
+      "shots": ["truck"],
+      "confidence": "high"
+    },
+    {
+      "id": "t-rex-encounter",
+      "title": "T-Rex Encounter",
+      "level": "intermediate",
+      "summary": "Free three trapped workers by alternating orange arrows with the T-Rex ramp.",
+      "steps": [
+        { "shot": "truck", "text": "Start with the truck for 2M." },
+        { "text": "Shoot an orange arrow to free a worker (4M, then 8M, then 11M)." },
+        { "shot": "left-ramp", "text": "Shoot the T-Rex ramp to distract the T-Rex (5M). Repeat until three workers are free." }
+      ],
+      "points": ["Harder shots pay more: Helipad and spinner 1x, Pteranodon ramp 2x, right orbit 3x."],
+      "shots": ["truck", "left-ramp", "right-orbit", "right-ramp"],
+      "confidence": "high"
+    },
+    {
+      "id": "t-rex-rampage",
+      "title": "T-Rex Rampage",
+      "level": "intermediate",
+      "summary": "Lower the T-Rex with either ramp, then cash in at the T-Rex ramp. Repeat until the timer runs out.",
+      "steps": [
+        { "shot": "right-ramp", "text": "Shoot either big ramp to lower the T-Rex." },
+        { "shot": "left-halfpipe", "text": "Optional: hit the Tower (3x) and/or the Helipad (2x) first. Both together make it 6x." },
+        { "shot": "left-ramp", "text": "Shoot the T-Rex ramp for 10M, going up 5M each time." }
+      ],
+      "points": ["Do the loop three times to earn the fossil when the mode ends."],
+      "coachNote": "The Tower and Helipad multipliers are worth the extra shots. A 6x collect late in the mode is a huge score.",
+      "shots": ["right-ramp", "left-halfpipe", "right-halfpipe", "left-ramp"],
+      "confidence": "high"
+    },
+    {
+      "id": "museum-mayhem-lead",
+      "title": "After all four: Museum Mayhem",
+      "level": "advanced",
+      "summary": "Play all four events, then spell T-REX once more to light Museum Mayhem, a mini [[wizard-mode]].",
+      "points": ["After Museum Mayhem, Feed T-Rex is the only event offered, and it gets harder to light each time."],
+      "link": { "section": "wizard-modes", "entry": "museum-mayhem", "label": "Museum Mayhem rules" },
+      "confidence": "high"
+    }
+  ],
+  "source": "Tilt Forums community rulesheet, code 1.16"
+}

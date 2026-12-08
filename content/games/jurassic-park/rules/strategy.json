@@ -1,0 +1,106 @@
+{
+  "id": "strategy",
+  "title": "Strategy",
+  "order": 8,
+  "blurb": "What to shoot for, from your first games to chasing wizard modes.",
+  "codeVersion": "1.16.0",
+  "intro": "Coaching built from the rules: a simple plan to start with, then what to add as you get better. Pick the level that fits you and focus on a couple of ideas per session.",
+  "entries": [
+    {
+      "id": "beginner-plan",
+      "title": "Your first plan",
+      "level": "beginner",
+      "summary": "Make the T-Rex ramp, hit the truck, start Feed T-Rex. Repeat.",
+      "steps": [
+        { "shot": "left-ramp", "text": "On a full plunge, shoot the T-Rex ramp from the right flipper. It's the skill shot, the most useful shot in the game, and it returns the ball to your left flipper." },
+        { "shot": "truck", "text": "Hit the truck three times. Feed T-Rex starts straight away." },
+        { "shot": "left-ramp", "text": "Collect the hurry-up at the T-Rex ramp for a 2-ball multiball. In the multiball, shoot whatever is lit." },
+        { "text": "When MAP lights the ramp, go into a Paddock and shoot the flashing red rescue shots." }
+      ],
+      "coachNote": "The T-Rex ramp feeds your left flipper, and from there the T-Rex ramp is a backhand. Practice that backhand: on the Pro it's easier than on the Premium.",
+      "shots": ["left-ramp", "truck"],
+      "confidence": "medium"
+    },
+    {
+      "id": "beginner-safety",
+      "title": "Stay alive",
+      "level": "beginner",
+      "summary": "Light the outlane saves and use your ball save time.",
+      "points": [
+        "When you see the Light Escape target flashing on the far left, hit it: it saves your next left outlane drain.",
+        "Skill shots add ball save time. Use that time to try the harder shots.",
+        "The Helipad and T-Rex ramp return the ball to a flipper. When you need a safe shot, take one of those.",
+        "The right orbit is the hardest shot in the game. Don't force it early in a ball."
+      ],
+      "shots": ["lite-escape-target", "right-halfpipe", "left-ramp"],
+      "confidence": "medium"
+    },
+    {
+      "id": "intermediate-paddocks",
+      "title": "Paddocks that pay off",
+      "level": "intermediate",
+      "summary": "Steer with the truck toward dinosaurs whose perks help the rest of your game.",
+      "points": [
+        "Triceratops (Level 2, left) makes loop awards come faster; Ankylosaurus (Level 2, right) makes the inlanes light sooner.",
+        "The T-Rex (Level 2.5) pays an Extra Ball and adds 8 seconds to every timer for the rest of the game.",
+        "Leave one rescue lit as bait while you set the trap, so the dinosaur doesn't escape.",
+        "Every capture adds an Amber multiplier. Don't collect Amber until you've stacked a few."
+      ],
+      "shots": ["truck", "set-trap-left", "set-trap-right"],
+      "confidence": "medium"
+    },
+    {
+      "id": "intermediate-smart-missile",
+      "title": "Use the Smart Missile well",
+      "level": "intermediate",
+      "summary": "Rescues light the left inlane. Pick Clear Paddock on a hard Paddock, or Extra Ball.",
+      "points": [
+        "Before you roll through the lit left inlane, make sure the truck isn't blocking the path to the pops.",
+        "Clear Paddock finishes a whole Paddock in one shot, including the capture and perk.",
+        "If you miss the shot, the award is gone, so practice the left-flipper shot to the pops standup."
+      ],
+      "shots": ["pops"],
+      "confidence": "medium"
+    },
+    {
+      "id": "intermediate-stacking",
+      "title": "Stack modes with multiballs",
+      "level": "intermediate",
+      "summary": "Start a single-ball mode, then start a multiball on top of it for an easier, bigger mode.",
+      "points": [
+        "A T-Rex event and a Control Room mode can't run together, but either one can run alongside a Paddock and one multiball.",
+        "Start Virus Attack or Restore Power, then light Chaos Multiball: more balls means more shots made before the timer ends.",
+        "Grab 2x scoring from the Light 2x target right before a big collect."
+      ],
+      "shots": ["control-room-lane", "pops", "lite-2x-target"],
+      "confidence": "medium"
+    },
+    {
+      "id": "advanced-flow",
+      "title": "Use the upper flipper",
+      "level": "advanced",
+      "summary": "The Pteranodon ramp, right orbit, spinner and pops all feed the upper flipper. From there, chain the upper loop and the Tower.",
+      "points": [
+        "Upper loop straight into the Tower scores 3x Tower points and counts twice toward Tower awards.",
+        "Loops build Super Supply Drops (Amber Frenzy, Extra Ball). Collect each one before the next milestone.",
+        "The Tower's 100K spinner boost plus a spinner rip is a quick way to score between modes."
+      ],
+      "shots": ["right-ramp", "left-orbit", "left-halfpipe", "spinner"],
+      "confidence": "medium"
+    },
+    {
+      "id": "advanced-fossils",
+      "title": "Plan for fossils and wizard modes",
+      "level": "advanced",
+      "summary": "Big scores come from fossil sets and the three paths: Paddocks, T-Rex events and Control Room.",
+      "points": [
+        "Finish T-Rex events and Control Room modes (don't just start them): each finish pays a fossil.",
+        "Fossil set 2 pays an Extra Ball; set 3 adds 10x to your next Amber collect.",
+        "You only get one try at each mini wizard mode. Start them with a lit outlane save if you can.",
+        "Escape Nublar ends your game, win or lose. Bank your other scoring first."
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "source": "PinWiz coaching, based on the Tilt Forums rulesheet (code 1.16)"
+}

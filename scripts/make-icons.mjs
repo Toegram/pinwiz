@@ -22,5 +22,10 @@ console.log('icons done')
 if (existsSync('reference/stern/JurassicPark-Pro-Playfield.webp')) {
   mkdirSync('public/img', { recursive: true })
   await sharp('reference/stern/JurassicPark-Pro-Playfield.webp').resize({ width: 1300 }).jpeg({ quality: 80 }).toFile('public/img/jp-pro-playfield.jpg')
-  console.log('playfield done')
+  // Shot map base: the playfield only (no cabinet). Keep this crop in sync with CROP in src/pages/ShotMap.tsx.
+  const W = 2240, H = 3772, crop = { x: 0.14, y: 0.05, w: 0.72, h: 0.73 }
+  await sharp('reference/stern/JurassicPark-Pro-Playfield.webp')
+    .extract({ left: Math.round(crop.x * W), top: Math.round(crop.y * H), width: Math.round(crop.w * W), height: Math.round(crop.h * H) })
+    .resize({ width: 1000 }).jpeg({ quality: 78, mozjpeg: true }).toFile('public/img/jp-pro-shotmap.jpg')
+  console.log('playfield + shot map done')
 }

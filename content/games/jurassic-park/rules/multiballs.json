@@ -1,0 +1,88 @@
+{
+  "id": "multiballs",
+  "title": "Multiballs",
+  "order": 5,
+  "blurb": "Chaos, Raptor Tri-Ball, King of the Island and T-Rex Multiball.",
+  "codeVersion": "1.16.0",
+  "intro": "Jurassic Park has four main [[multiball|multiballs]] (plus the hidden Invalid Frenzy). In most of them you can earn an [[add-a-ball]] by lighting and shooting the [[supply-drop|Supply Drop]] target.",
+  "entries": [
+    {
+      "id": "chaos-multiball",
+      "title": "Chaos Multiball",
+      "level": "beginner",
+      "summary": "Spell [[chaos|CHAOS]] in order on the five letter shots, then hit the pops standup. A 3-ball multiball.",
+      "steps": [
+        { "shot": "control-room-lane", "text": "C is the Control Room lane." },
+        { "shot": "left-ramp", "text": "H is the T-Rex ramp." },
+        { "shot": "right-ramp", "text": "A is the Pteranodon ramp." },
+        { "shot": "right-orbit", "text": "O is the right orbit." },
+        { "shot": "right-halfpipe", "text": "S is the Helipad." },
+        { "shot": "pops", "text": "Then hit the pops standup to start the multiball." }
+      ],
+      "points": [
+        "Letters must be collected in order. After your first Chaos Multiball you need to spell CHAOS twice.",
+        "[[supply-drop|Supply Drops]] can give letters, and the [[smart-missile|Smart Missile]] can complete the word in one shot."
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "chaos-jackpots",
+      "title": "Chaos jackpots",
+      "level": "intermediate",
+      "summary": "Jackpots light on one half of the playfield. Hit the truck to switch sides. Collect a few, then cash them in as a Super Jackpot at the Amber target.",
+      "points": [
+        "The truck's direction decides which half is lit. Each jackpot goes dark once collected until you switch sides or score a [[super-jackpot]].",
+        "More jackpots collected on one side before switching means each one is worth more.",
+        "The first Super Jackpot lights after 1 jackpot, the next two after 2, and the last two after 3. Each Super pays the total of the jackpots since the last one.",
+        "Pop bumper hits add balls: 10 pops for the first, 10 more for each one after.",
+        "Phase 2: after five Super Jackpots (across any number of Chaos Multiballs), the letter shots light for big jackpots, then a Chaos hurry-up at the pops, doubled if the truck faces left."
+      ],
+      "proNote": "Supply Drops don't give add-a-balls during Chaos, but you can still claim one just after it ends.",
+      "shots": ["truck", "pops"],
+      "confidence": "high"
+    },
+    {
+      "id": "raptor-tri-ball",
+      "title": "Raptor Tri-Ball",
+      "level": "intermediate",
+      "summary": "Complete the Raptor Pen targets, capture a raptor, then break the electric fence with more Pen shots.",
+      "steps": [
+        { "shot": "raptor-pen", "text": "Complete the Raptor Pen standups twice (more on later attempts). A shot into the dead-end lane counts as completing all of them at once." },
+        { "shot": "raptor-pen", "text": "Raptor Capture lights at the centre target. After that, each Pen shot weakens the fence. Dead-end lane shots weaken it most." },
+        { "shot": "raptor-pen", "text": "When the lightning bolt lights flash, the fence is down: one more dead-end shot starts the multiball." }
+      ],
+      "points": [
+        "Phase 1: both big ramps are lit for raptor jackpots. The second ramp pays double.",
+        "Phase 2: the CHAOS letter shots are lit for jackpots.",
+        "Phase 3: 3 more balls are added (up to 6) and super jackpots light at the Pteranodon ramp and the upper loop, multiplied by balls in play.",
+        "Phase 4: all letter shots light for victory-lap jackpots until the multiball ends.",
+        "Anytime: all three Pen targets plus the dead-end lane doubles jackpots for 15 seconds."
+      ],
+      "proNote": "The Pro can't lock or trap balls in the Raptor Pen. Hitting the Pen counts wherever the Premium and LE would lock.",
+      "shots": ["raptor-pen", "left-ramp", "right-ramp", "left-orbit"],
+      "confidence": "high"
+    },
+    {
+      "id": "king-of-the-island",
+      "title": "King of the Island Multiball",
+      "level": "advanced",
+      "summary": "Capture the Spinosaurus to light it at the T-Rex ramp. You must play it before moving to the next Paddock.",
+      "points": [
+        "A 3-ball multiball built on switch hits: hit enough switches, then shoot any lit major shot for a jackpot.",
+        "Each new jackpot is worth one more multiplier (up to 5x), but you must reshoot earlier jackpot shots to requalify.",
+        "The jackpot colors run through the rainbow, starting at red."
+      ],
+      "shots": ["left-ramp"],
+      "confidence": "high"
+    },
+    {
+      "id": "t-rex-multiball",
+      "title": "T-Rex Multiball",
+      "level": "beginner",
+      "summary": "The 2-ball multiball you get from collecting the Feed T-Rex hurry-up.",
+      "link": { "section": "t-rex", "entry": "feed-t-rex", "label": "Feed T-Rex rules" },
+      "confidence": "high"
+    }
+  ],
+  "source": "Tilt Forums community rulesheet, code 1.16"
+}

@@ -1,6 +1,8 @@
-import { Link, useParams } from 'react-router-dom'
-import { games, terms } from '../content'
-import { Back } from '../components/Bits'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { useLayoutEffect } from 'react'
+import { games, terms, sectionsFor, shotById, type GameEntry } from '../content'
+import { Back, Level } from '../components/Bits'
+import { Rich } from '../components/Terms'
 import { NotFound } from './NotFound'
 
 export function Games() {
@@ -18,26 +20,126 @@ export function Games() {
   )
 }
 
+/** Game hub: the playfield, the shot map, and every rules section. */
 export function GamePage() {
-  const { game } = useParams()
+  const { game = '' } = useParams()
   const g = games.find(x => x.id === game)
   if (!g) return <NotFound />
-  const n = terms.filter(t => t.category === 'jurassic-park').length
+  const n = terms.filter(t => t.category === game).length
+  const secs = sectionsFor(game)
   return (
     <div className="page">
       <Back to="/games" label="Games" />
       <h1 className="dmd">{g.name} <span className="dim">Pro</span></h1>
       <p className="lede">{g.manufacturer} · {g.year} · designed by {g.designer} · code {g.codeVersion}</p>
       <div className="game-split">
-        <img className="playfield" src="img/jp-pro-playfield.jpg" alt={`${g.name} Pro playfield, top-down`} />
+        <Link to={`/games/${game}/shots`} className="playfield-link" aria-label="Open the shot map">
+          <img className="playfield" src="img/jp-pro-playfield.jpg" alt={`${g.name} Pro playfield, top-down`} />
+          <span className="playfield-cta">▶ Shot map</span>
+        </Link>
         <div>
-          <section className="panel">
-            <h2 className="h">Coming in Phase 2</h2>
-            <p>The interactive shot map, skill shots, Paddocks, multiballs and strategy for this game are mapped and drafted. They land in the next phase.</p>
-          </section>
-          <Link className="btn" to="/glossary?cat=jurassic-park">{n} Jurassic Park terms in the glossary →</Link>
+          <Link to={`/games/${game}/shots`} className="row">
+            <span><span className="row-t">Shot map</span><span className="row-s">Every shot, where to shoot it from and where the ball goes</span></span>
+            <span className="anim" aria-hidden="true">▶</span>
+          </Link>
+          <ul className="list">
+            {secs.map(s => (
+              <li key={s.id}>
+                <Link to={`/games/${game}/rules/${s.id}`} className="row">
+                  <span><span className="row-t">{s.title}</span><span className="row-s">{s.blurb}</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link className="link" to={`/glossary?cat=${game}`}>{n} Jurassic Park terms in the glossary →</Link>
         </div>
       </div>
     </div>
   )
 }
+
+export function ShotChip({ game, id, label }: { game: string; id: string; label?: string }) {
+  const s = shotById(game, id)
+  if (!s) return null
+  return <Link className="chip shot-chip" to={`/games/${game}/shots?shot=${id}`}><span className="dot" aria-hidden="true" />{label ?? s.name}</Link>
+}
+
+/** One rules or strategy section. ?e=<entry id> scrolls to an entry. */
+export function RulesSection() {
+  const { game = '', section = '' } = useParams()
+  const [sp] = useSearchParams()
+  const g = games.find(x => x.id === game)
+  const secs = sectionsFor(game)
+  const i = secs.findIndex(s => s.id === section)
+  const s = secs[i]
+  const target = sp.get('e')
+  useLayoutEffect(() => { if (target) document.getElementById(`e-${target}`)?.scrollIntoView({ block: 'start' }) }, [target, section])
+  if (!g || !s) return <NotFound />
+  const next = secs[i + 1], prev = secs[i - 1]
+  return (
+    <div className="page rules">
+      <Back to={`/games/${game}`} label={`${g.name} Pro`} />
+      <h1 className="dmd">{s.title}</h1>
+      <p className="lede"><Rich text={s.intro} /></p>
+      <nav className="chips jump" aria-label="In this section">
+        {s.entries.map(e => <Link key={e.id} className="chip" to={`?e=${e.id}`} replace>{e.title}</Link>)}
+      </nav>
+      <div className="entries">
+        {s.entries.map(e => <Entry key={e.id} game={game} e={e} />)}
+      </div>
+      <p className="source">Source: {s.source} · code {s.codeVersion} · not yet checked on the machine</p>
+      <div className="sec-nav">
+        {prev && <Link className="btn" to={`/games/${game}/rules/${prev.id}`}>← {prev.title}</Link>}
+        {next && <Link className="btn next" to={`/games/${game}/rules/${next.id}`}>Next: {next.title} →</Link>}
+      </div>
+    </div>
+  )
+}
+
+function Entry({ game, e }: { game: string; e: GameEntry }) {
+  const stepShots = new Set(e.steps?.map(s => s.shot).filter(Boolean))
+  const extraShots = (e.shots ?? []).filter(id => !stepShots.has(id) && !e.options?.some(o => o.shot === id))
+  return (
+    <section className="panel entry" id={`e-${e.id}`} aria-labelledby={`t-${e.id}`}>
+      <div className="entry-head"><h2 id={`t-${e.id}`}>{e.title}</h2><Level level={e.level} /></div>
+      <p className="entry-sum"><Rich text={e.summary} /></p>
+      {!!e.steps?.length && (
+        <ol className="steps plain">
+          {e.steps.map((st, k) => (
+            <li key={k} className="step"><span className="num">{k + 1}</span>
+              <span className="txt">{st.shot && <ShotChip game={game} id={st.shot} />}<Rich text={st.text} /></span></li>
+          ))}
+        </ol>
+      )}
+      {!!e.options?.length && (
+        <ul className="options">
+          {e.options.map((o, k) => (
+            <li key={k}>{o.shot ? <ShotChip game={game} id={o.shot} /> : null}{o.from && <span className="meta">from the {o.from}</span>}<span className="award"><Rich text={o.award} /></span></li>
+          ))}
+        </ul>
+      )}
+      {e.table && <Table t={e.table} labelledBy={`t-${e.id}`} />}
+      {!!e.points?.length && <ul className="points">{e.points.map((p, k) => <li key={k}><Rich text={p} /></li>)}</ul>}
+      {e.proNote && <p className="note pro"><b>On the Pro</b> <Rich text={e.proNote} /></p>}
+      {e.watchOut && <p className="note warn"><b>Watch out</b> <Rich text={e.watchOut} /></p>}
+      {e.coachNote && <p className="coach">Coach’s tip: <Rich text={e.coachNote} /></p>}
+      {!!extraShots.length && <div className="chips">{extraShots.map(id => <ShotChip key={id} game={game} id={id} />)}</div>}
+      {e.link && <Link className="link" to={`/games/${game}/rules/${e.link.section}${e.link.entry ? `?e=${e.link.entry}` : ''}`}>{e.link.label} →</Link>}
+    </section>
+  )
+}
+
+/** Responsive table (Modern Web Guidance: responsive-table): scrolls with sticky headers when wide,
+    stacks into one card per row in narrow containers, with column labels injected from CSS variables. */
+function Table({ t, labelledBy }: { t: NonNullable<GameEntry['table']>; labelledBy: string }) {
+  const labels = Object.fromEntries(t.columns.map((c, k) => [`--label-${k + 1}`, JSON.stringify(c)]))
+  return (
+    <div className="table-wrap" tabIndex={0} role="region" aria-labelledby={labelledBy}>
+      <table style={labels as React.CSSProperties}>
+        <thead><tr>{t.columns.map(c => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <tbody>{t.rows.map((r, k) => <tr key={k}>{r.map((c, j) => j === 0 ? <th key={j} scope="row"><Rich text={c} /></th> : <td key={j}><Rich text={c} /></td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  )
+}
+

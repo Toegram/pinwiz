@@ -1,0 +1,112 @@
+{
+  "id": "paddocks",
+  "title": "Paddocks",
+  "order": 2,
+  "blurb": "The main path through the game: rescue staff, set the trap, capture the dinosaur.",
+  "codeVersion": "1.16.0",
+  "intro": "The island map in the middle of the playfield is a path of [[paddock|Paddocks]]. In each one you rescue park staff, set a trap and capture the dinosaur. Every capture gives a permanent perk for the rest of the game, so Paddocks are the backbone of a good game.",
+  "entries": [
+    {
+      "id": "enter-a-paddock",
+      "title": "Getting into a Paddock",
+      "level": "beginner",
+      "summary": "Shoot the lit white arrows to spell [[map|MAP]], then shoot the T-Rex ramp.",
+      "steps": [
+        { "text": "Shoot white-arrow shots to spell MAP. The first Paddock needs just one; later ones need three." },
+        { "shot": "left-ramp", "text": "When Advance Paddock is lit, shoot the T-Rex ramp. The game holds the ball at the left inlane and shows you the dinosaur." },
+        { "shot": "truck", "text": "Before you shoot the ramp, hitting the truck switches between the left and right path shown above the flippers. That picks which dinosaur you face next." }
+      ],
+      "proNote": "On the Pro an up-post at the left inlane holds the ball during the intro. On the Premium and LE the T-Rex eats the ball instead.",
+      "shots": ["left-ramp", "truck"],
+      "confidence": "high"
+    },
+    {
+      "id": "rescues",
+      "title": "Rescues",
+      "level": "beginner",
+      "summary": "Red flashing shots are staff in danger. Shoot them before the dinosaur (the moving green arrow) gets there.",
+      "points": [
+        "The dinosaur's green arrow moves toward the nearest lit [[rescue]]. If it reaches one first, that staff member is hurt and the shot goes dark.",
+        "Shooting the dinosaur's own shot pauses it for a few seconds, even if that shot isn't lit for a rescue.",
+        "A lit [[super-tranquilizer|Super Tranquilizer]] (green action button) stuns the dinosaur when you press it.",
+        "Rescues in a row build a streak. Rescue everyone in a Paddock for Perfect Paddock: 2x the bounty and +1x on your next [[amber]] collect."
+      ],
+      "coachNote": "Carnivores head straight for the nearest staff; herbivores wander. Against a fast carnivore, take the rescue farthest from it first.",
+      "confidence": "high"
+    },
+    {
+      "id": "set-trap-capture",
+      "title": "Set the trap and capture",
+      "level": "beginner",
+      "summary": "After enough rescues, hit the yellow Set Trap targets beside the truck, then shoot the flashing green and yellow shot.",
+      "steps": [
+        { "text": "Make the rescues the Paddock asks for (1 in the first Paddock, up to 3 later)." },
+        { "shot": "set-trap-left", "text": "The Set Trap targets on both sides of the truck light. Easy Paddocks need one; harder ones need both, and the hardest need left then right, in order." },
+        { "shot": "right-halfpipe", "text": "Harder Paddocks also need the [[helipad|Helipad]] before you can capture. The helicopter only stays fuelled for a short time, so capture quickly or shoot the Helipad again." },
+        { "text": "Shoot the flashing green and yellow shot to [[capture]] the dinosaur. You get its bounty, an Amber multiplier and its perk for the rest of the game." }
+      ],
+      "watchOut": "If every staff member is rescued or hurt before you capture, the dinosaur escapes and you lose the bounty and perk. Leave a rescue or two lit as bait while you set the trap.",
+      "shots": ["set-trap-left", "set-trap-right", "right-halfpipe"],
+      "confidence": "high"
+    },
+    {
+      "id": "paddock-list",
+      "title": "Every dinosaur and its perk",
+      "level": "intermediate",
+      "summary": "Paddocks come in pairs (left and right path) with a Super Predator between levels. The truck's direction picks your path.",
+      "table": {
+        "columns": ["Level", "Dinosaur", "Staff", "Bounty", "Perk for the rest of the game"],
+        "rows": [
+          ["1", "Gallimimus (left)", "5", "2.5M", "2x bounties"],
+          ["1", "Brachiosaurus (right)", "5", "2.5M", "+200K on rescue streaks"],
+          ["1.5", "Spitter (Dilophosaurus)", "7", "5M", "+2x Super Spinner, +1x bonus"],
+          ["2", "Triceratops (left)", "6", "7.5M", "Easier Loop Awards"],
+          ["2", "Ankylosaurus (right)", "6", "7.5M", "Inlanes light with 1 fewer rescue"],
+          ["2.5", "T-Rex", "8", "7.5M + Extra Ball", "+8 s on all timers, +1x bonus"],
+          ["3", "Stegosaurus (left)", "7", "10M", "+15K per pop on Amber"],
+          ["3", "Compsognathus (right)", "7", "10M", "+250K on combos"],
+          ["3.5", "Spinosaurus", "10", "10M", "Lights King of the Island Multiball, +1x bonus"],
+          ["4", "Pteranodon (left)", "10", "12.5M", "2x Chaos jackpots"],
+          ["4", "Raptor (right)", "10", "12.5M", "2x Raptor jackpots"]
+        ]
+      },
+      "points": [
+        "Super Predators (the .5 levels) sit in the middle of the map. You can skip them by steering with the truck.",
+        "The T-Rex Paddock is the only one that pays an [[extra-ball|Extra Ball]].",
+        "The Spitter can freeze staff for 5 seconds, the Spinosaurus can jump across the island, the Pteranodon flies straight to any rescue, and the Raptors come in pairs."
+      ],
+      "coachNote": "Triceratops and Ankylosaurus make the rest of your game easier, and the T-Rex's longer timers help every mode after it.",
+      "confidence": "high"
+    },
+    {
+      "id": "rescue-milestones",
+      "title": "Rescue milestones",
+      "level": "intermediate",
+      "summary": "Your total rescues across the game unlock awards along the way.",
+      "table": {
+        "columns": ["Total rescues", "Award"],
+        "rows": [
+          ["3", "Light the inlanes ([[smart-missile|Smart Missile]] and Super Spinner)"],
+          ["6", "Light Extra Ball at the Pteranodon ramp"],
+          ["8", "Light the inlanes again"],
+          ["13", "+1x bonus multiplier"],
+          ["15", "Light the inlanes again"],
+          ["24", "Light the inlanes again"],
+          ["30", "A wildcard [[fossil]]"]
+        ]
+      },
+      "points": ["With the Ankylosaurus perk, each inlane milestone comes one rescue sooner."],
+      "confidence": "high"
+    },
+    {
+      "id": "clear-paddock",
+      "title": "Clear Paddock with the Smart Missile",
+      "level": "intermediate",
+      "summary": "Choose Clear Paddock on the [[smart-missile|Smart Missile]] and make the shot: every rescue and the capture happen at once.",
+      "points": ["If you haven't missed a rescue yet, it still counts as a Perfect Paddock."],
+      "shots": ["pops"],
+      "confidence": "high"
+    }
+  ],
+  "source": "Tilt Forums community rulesheet, code 1.16"
+}

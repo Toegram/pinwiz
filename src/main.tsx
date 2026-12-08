@@ -11,7 +11,8 @@ import { TermProvider } from './components/Terms'
 import { Home } from './pages/Home'
 import { TipsIndex, Category, TipPage } from './pages/Tips'
 import { Glossary } from './pages/Glossary'
-import { Games, GamePage } from './pages/Games'
+import { Games, GamePage, RulesSection } from './pages/Games'
+import { ShotMapPage } from './pages/ShotMap'
 import { NotFound } from './pages/NotFound'
 
 createRoot(document.getElementById('root')!).render(
@@ -28,6 +29,8 @@ createRoot(document.getElementById('root')!).render(
             <Route path="glossary/:id" element={<Glossary />} />
             <Route path="games" element={<Games />} />
             <Route path="games/:game" element={<GamePage />} />
+            <Route path="games/:game/shots" element={<ShotMapPage />} />
+            <Route path="games/:game/rules/:section" element={<RulesSection />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

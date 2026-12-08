@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { categories, games, tipsIn, type Category } from '../content'
+import { categories, games, tipsIn, sectionsFor } from '../content'
 
 const Icon = {
   home: <path d="M3 11l9-7 9 7v9H3z" />,
@@ -25,9 +25,11 @@ export function Layout() {
         <span className="side-h">General tips</span>
         {categories.map(c => c.comingSoon
           ? <span key={c.id} className="soon">{c.title} <small>soon</small></span>
-          : <Folder key={c.id} cat={c} pathname={pathname} />)}
+          : <Folder key={c.id} title={c.title} base={`/tips/${c.id}`} pathname={pathname} count={tipsIn(c.id).length}
+              items={tipsIn(c.id).map(t => ({ to: `/tips/${c.id}/${t.id}`, label: t.title }))} />)}
         <span className="side-h">Games</span>
-        {games.map(g => <NavLink key={g.id} to={`/games/${g.id}`}>{g.name} · Pro</NavLink>)}
+        {games.map(g => <Folder key={g.id} title={`${g.name} · Pro`} base={`/games/${g.id}`} pathname={pathname}
+          items={[{ to: `/games/${g.id}/shots`, label: 'Shot map' }, ...sectionsFor(g.id).map(s => ({ to: `/games/${g.id}/rules/${s.id}`, label: s.title }))]} />)}
         <NavLink to="/glossary" className="side-bottom">Glossary</NavLink>
       </nav>
       {/* keyed so each page change replays the entry animation */}
@@ -42,23 +44,21 @@ export function Layout() {
   )
 }
 
-/** A tip category in the sidebar: a native <details> folder listing its tips. Opens by itself when you're on one of its pages. */
-function Folder({ cat, pathname }: { cat: Category; pathname: string }) {
-  const base = `/tips/${cat.id}`
+/** A sidebar folder (a tip category or a game): native <details> listing its pages. Opens by itself when you're on one of them. */
+function Folder({ title, base, items, pathname, count }: { title: string; base: string; items: { to: string; label: string }[]; pathname: string; count?: number }) {
   const inside = pathname === base || pathname.startsWith(base + '/')
   const [open, setOpen] = useState(inside)
   useEffect(() => { if (inside) setOpen(true) }, [inside])
-  const list = tipsIn(cat.id)
   return (
     <details className={`folder ${inside ? 'inside' : ''}`} open={open} onToggle={e => setOpen(e.currentTarget.open)}>
       <summary className="folder-btn">
         <svg className="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-        <span>{cat.title}</span>
-        <span className="count">{list.length}</span>
+        <span>{title}</span>
+        {count !== undefined && <span className="count">{count}</span>}
       </summary>
       <div className="folder-list">
         <NavLink to={base} end>Overview</NavLink>
-        {list.map(t => <NavLink key={t.id} to={`${base}/${t.id}`}>{t.title}</NavLink>)}
+        {items.map(i => <NavLink key={i.to} to={i.to}>{i.label}</NavLink>)}
       </div>
     </details>
   )

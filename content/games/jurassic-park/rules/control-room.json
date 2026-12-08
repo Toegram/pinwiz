@@ -1,0 +1,82 @@
+{
+  "id": "control-room",
+  "title": "Control Room",
+  "order": 4,
+  "blurb": "Three timed modes you pick yourself at the far-left lane.",
+  "codeVersion": "1.16.0",
+  "intro": "When the [[control-room|Control Room]] is lit, a shot to the far-left lane holds the ball and lets you pick one of three timed modes on the display. Finishing one pays a [[fossil]] and 1M per second left.",
+  "entries": [
+    {
+      "id": "lighting-control-room",
+      "title": "Lighting the Control Room",
+      "level": "beginner",
+      "summary": "Any of these lights it. Then shoot the Control Room lane and pick a mode with the flippers and the action button.",
+      "points": [
+        "Capture your first dinosaur.",
+        "Spell [[chaos|CHAOS]] for the second time.",
+        "Score a jackpot in [[raptor-tri-ball|Raptor Tri-Ball]].",
+        "Make 15 Tower shots."
+      ],
+      "watchOut": "Modes you've already played are greyed out. When all three are done, the next Control Room shot starts Secure Control Room.",
+      "shots": ["control-room-lane"],
+      "confidence": "high"
+    },
+    {
+      "id": "virus-attack",
+      "title": "Virus Attack",
+      "level": "beginner",
+      "summary": "Shoot any lit shot, then the Control Room. Do it three times.",
+      "points": [
+        "Lit shots pay 3M, 4M, then 5M each.",
+        "Each Control Room shot pays 10M plus what you collected before it."
+      ],
+      "coachNote": "The easiest of the three: any shot you like counts, so pick your most reliable one.",
+      "shots": ["control-room-lane"],
+      "confidence": "high"
+    },
+    {
+      "id": "restore-power",
+      "title": "Restore Power",
+      "level": "intermediate",
+      "summary": "Shoot the spinner first, then all seven other lit shots. Each one is worth more than the last.",
+      "points": [
+        "The spinner starts it for 3M and lights everything else.",
+        "Each shot after that pays 3M plus 50K per spin you made during the mode, times the number of shots made so far."
+      ],
+      "coachNote": "Rip the spinner hard at the start: every spin raises the value of all seven shots that follow.",
+      "shots": ["spinner"],
+      "confidence": "high"
+    },
+    {
+      "id": "system-boot",
+      "title": "System Boot",
+      "level": "advanced",
+      "summary": "Three two-shot combos. Start with a blue shot, then pick a follow-up. Harder follow-ups pay more.",
+      "table": {
+        "columns": ["Start with", "Then shoot (value)"],
+        "rows": [
+          ["T-Rex ramp (5M)", "Pteranodon ramp 8M · Helipad 12M · right orbit 15M · Amber target 15M"],
+          ["Helipad (7M)", "T-Rex ramp 6M · spinner 8M · Control Room 15M · Raptor Pen 20M"],
+          ["Spinner (9M)", "Supply Drop 15M · upper loop 20M · Tower 25M"]
+        ]
+      },
+      "points": ["After all three combos, the Control Room lights for the total of your second shots plus the time bonus."],
+      "shots": ["left-ramp", "right-halfpipe", "spinner", "control-room-lane"],
+      "confidence": "high"
+    },
+    {
+      "id": "invalid-frenzy",
+      "title": "Invalid Frenzy (hidden)",
+      "level": "advanced",
+      "summary": "A secret 4-ball [[multiball]]. Pick ??INVALID?? on the Smart Missile, or light the Control Room a fourth way after playing all three modes.",
+      "points": [
+        "Hit switches to light a jackpot at the Control Room, then shoot it again right away for a triple jackpot.",
+        "Big switches build the jackpot faster than small ones.",
+        "Raptor Pen hits build toward an [[add-a-ball]]."
+      ],
+      "shots": ["control-room-lane", "raptor-pen"],
+      "confidence": "high"
+    }
+  ],
+  "source": "Tilt Forums community rulesheet, code 1.16"
+}

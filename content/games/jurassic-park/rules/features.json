@@ -1,0 +1,188 @@
+{
+  "id": "features",
+  "title": "Features and awards",
+  "order": 6,
+  "blurb": "Smart Missile, spinner, Pteranodon Attack, Amber, Supply Drops, combos, fossils and more.",
+  "codeVersion": "1.16.0",
+  "intro": "Beyond the big modes, Jurassic Park has lots of smaller features that feed each other. Most of them build up across the whole game, not just one ball.",
+  "entries": [
+    {
+      "id": "smart-missile",
+      "title": "Smart Missile",
+      "level": "intermediate",
+      "summary": "When the left inlane is lit, the ball is held there and you get one shot at the pops standup. Pick your award with the action button first.",
+      "steps": [
+        { "text": "Rescues light the left inlane for Smart Missile (see Rescue milestones)." },
+        { "text": "Roll through the lit inlane: the up-post holds the ball. You have 3 seconds to pick an award with the action button." },
+        { "shot": "pops", "text": "Shoot the pops standup from the left flipper. Thread it just right of the truck." }
+      ],
+      "points": [
+        "Each successful missile also pays 10M, plus 5M more for every earlier missile this game.",
+        "Awards include Light Outlanes, Clear Paddock, Super Combos (5x combos for the ball), +5 or +10 rescues, start Raptor Tri-Ball, Extra Ball, a wildcard [[fossil]], Complete CHAOS and 25M.",
+        "Abort turns it off; two truck hits relight it.",
+        "Truck hits swap the inlane award between Smart Missile and Super Spinner."
+      ],
+      "coachNote": "Clear Paddock and Extra Ball are usually the best picks. The truck has to be out of the way for the shot.",
+      "shots": ["pops", "truck"],
+      "confidence": "high"
+    },
+    {
+      "id": "spinner",
+      "title": "Spinner and Super Spinner",
+      "level": "beginner",
+      "summary": "Ramp shots build the spinner value; ripping the spinner collects it.",
+      "table": {
+        "columns": ["Shot", "Adds per spin"],
+        "rows": [["T-Rex ramp", "+15K"], ["Helipad", "+30K"], ["Pteranodon ramp", "+50K"], ["Tower", "+100K"]]
+      },
+      "points": [
+        "Base value is 30K a spin; all four ramps make it 225K. One spinner shot collects it and resets it.",
+        "Super Spinner: roll through the lit right inlane and every spin is multiplied by your bonus multiplier for a while (+2x more with the Spitter perk)."
+      ],
+      "shots": ["spinner", "left-ramp", "right-halfpipe", "right-ramp", "left-halfpipe"],
+      "confidence": "high"
+    },
+    {
+      "id": "pteranodon-attack",
+      "title": "Pteranodon Attack",
+      "level": "beginner",
+      "summary": "Four Pteranodon ramp shots start it. Every switch adds to a value you collect at the Pteranodon ramp, as often as you like until time runs out.",
+      "points": [
+        "Each switch adds 25K (10K more each later attack). Every 12 switches adds a multiplier to the next collect.",
+        "The multiplier carries over to your next attack if the timer runs out, but resets if you drain.",
+        "The pops are a great place to build it. The timer keeps running there.",
+        "A 50M+ collect earns a wildcard [[fossil]]."
+      ],
+      "shots": ["right-ramp"],
+      "confidence": "high"
+    },
+    {
+      "id": "loops-and-tower",
+      "title": "Loop and Tower awards",
+      "level": "intermediate",
+      "summary": "Upper loops and Tower shots count up across the game toward awards.",
+      "table": {
+        "columns": ["Count", "Loops (upper loop)", "Tower shots"],
+        "rows": [
+          ["3", "Super Supply Drop", "—"],
+          ["5", "—", "3M"],
+          ["8", "Points", "—"],
+          ["10", "—", "5M"],
+          ["13, 23, 33…", "Super Supply Drop", "—"],
+          ["15", "—", "Light Control Room"],
+          ["20", "—", "15M"],
+          ["25", "—", "Wildcard fossil"],
+          ["28", "Wildcard fossil", "—"]
+        ]
+      },
+      "points": [
+        "Every Tower award also lights the [[super-tranquilizer|Super Tranquilizer]] for use in a Paddock.",
+        "An upper loop straight into the Tower counts as two Tower shots and scores 3x.",
+        "The Triceratops perk makes every loop award come sooner."
+      ],
+      "shots": ["left-orbit", "left-halfpipe"],
+      "confidence": "high"
+    },
+    {
+      "id": "amber",
+      "title": "Amber Bonus",
+      "level": "intermediate",
+      "summary": "The pop bumpers build an [[amber|Amber]] value all game. Collect it at the pops standup after rolling over the lane above the pops.",
+      "points": [
+        "Collecting doesn't reset it; it keeps growing.",
+        "Each dinosaur capture adds a multiplier to your next collect (+1x more for a Perfect Paddock). They stack until collected.",
+        "It's also paid in your end-of-ball bonus, which uses up the multipliers.",
+        "Amber Frenzy (from Super Supply Drops) lets you collect it again and again for a short time."
+      ],
+      "coachNote": "Save up capture multipliers, then collect Amber once for one big payout.",
+      "shots": ["pops"],
+      "confidence": "high"
+    },
+    {
+      "id": "supply-drop",
+      "title": "Supply Drops and 2x scoring",
+      "level": "beginner",
+      "summary": "Hit the three small blue targets, then the big Supply Drop target for a mystery award.",
+      "points": [
+        "The three small targets: one beside the Tower and one on each side of the truck (shared with Set Trap).",
+        "Awards include an add-a-ball (first drop in Feed T-Rex or Raptor Tri-Ball), CHAOS or MAP letters, a spotted rescue, Set Trap, Call Helicopter, max spinner and 5M.",
+        "Any Supply Drop lights the Light 2x Scoring target: hit it for 45 seconds of double scoring.",
+        "Super Supply Drops (from loops) flash on the same target and come first: Amber Frenzies, then Extra Ball, Super Escape, 3x bonus and Super Inlanes."
+      ],
+      "watchOut": "Only one Super Supply Drop can wait at a time. Collect it before your next loop milestone or you waste one.",
+      "shots": ["left-halfpipe-target", "set-trap-left", "set-trap-right", "supply-drop-target", "lite-2x-target"],
+      "confidence": "high"
+    },
+    {
+      "id": "combos",
+      "title": "DNA combos and the 6-way combo",
+      "level": "advanced",
+      "summary": "Shot sequences named after the dinosaurs. 11 to find, plus a 6-way combo of the major shots in any order.",
+      "table": {
+        "columns": ["DNA combo", "Shots in order"],
+        "rows": [
+          ["Gallimimus", "Spinner → truck"],
+          ["T-Rex", "Spinner → Tower → truck"],
+          ["Compsognathus", "Spinner → Tower → Light 2x target"],
+          ["Stegosaurus", "Spinner → upper loop → Supply Drop"],
+          ["Spinosaurus", "Spinner → upper loop → Tower → Helipad → T-Rex ramp"],
+          ["Triceratops", "T-Rex ramp → pops standup"],
+          ["Brachiosaurus", "T-Rex ramp → Pteranodon ramp → Supply Drop"],
+          ["Raptor", "T-Rex ramp → Helipad → Raptor Pen"],
+          ["Ankylosaurus", "Helipad → Control Room"],
+          ["Spitter", "Helipad → T-Rex ramp → right orbit"],
+          ["Pteranodon", "Helipad → T-Rex ramp → Pteranodon ramp"]
+        ]
+      },
+      "points": [
+        "A combo has no time limit. A wrong shot or a target breaks it; slingshots and drains don't.",
+        "6 different DNA combos light Extra Ball; all 11 earn a wildcard fossil.",
+        "6-way combo: spinner, upper loop, Tower, Helipad, T-Rex ramp and Pteranodon ramp in any order. A 6-way pays 10M or more and a fossil."
+      ],
+      "shots": ["spinner", "left-orbit", "left-halfpipe", "right-halfpipe", "left-ramp", "right-ramp"],
+      "confidence": "high"
+    },
+    {
+      "id": "outlanes",
+      "title": "Outlane saves: Escape and Nedry",
+      "level": "beginner",
+      "summary": "Both outlanes can save your ball if you light them first.",
+      "points": [
+        "[[escape|Escape]] (left): rolling over the lane above the pops lights the Light Escape target on the far left for 20 seconds. Hit it in time to light the left outlane save. The window gets shorter each time (down to 6 s).",
+        "Nedry (right): hit the Light 2x Scoring target 3, 15 or 30 times to light a save in the right outlane."
+      ],
+      "shots": ["lite-escape-target", "lite-2x-target"],
+      "confidence": "high"
+    },
+    {
+      "id": "extra-balls",
+      "title": "Extra balls",
+      "level": "beginner",
+      "summary": "Six ways to earn one.",
+      "points": [
+        "6 rescues lights Extra Ball at the Pteranodon ramp.",
+        "6 DNA combos lights it there too.",
+        "Capturing the T-Rex awards one straight away.",
+        "Smart Missile can award one.",
+        "Fossil set 2 awards one.",
+        "The 6th Super Supply Drop awards one."
+      ],
+      "shots": ["right-ramp"],
+      "confidence": "high"
+    },
+    {
+      "id": "bonus-and-fossils",
+      "title": "End-of-ball bonus and fossils",
+      "level": "advanced",
+      "summary": "Your bonus counts the whole game so far, and 11 fossils in four sets pay huge set awards.",
+      "points": [
+        "Bonus adds your Amber base value, 150K per rescue, 500K per capture, 2M per fossil and 400K per DNA combo, times your bonus multiplier.",
+        "Fossils come from finishing T-Rex events, Control Room modes, Raptor and Chaos super jackpots, and the mini wizard modes.",
+        "Set awards: 20M (+10x Pteranodon), 35M + Extra Ball, 100M (+10x Amber) and 250M (+10 rescues). All 11 pays 500M more.",
+        "Seven wildcard fossils fill the lowest set you haven't finished."
+      ],
+      "confidence": "high"
+    }
+  ],
+  "source": "Tilt Forums community rulesheet, code 1.16"
+}

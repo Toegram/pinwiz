@@ -291,3 +291,106 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
    DotGothic16 has one weight, so active items stay 400 rather than a smeared fake bold. */
 .sidebar, .tabbar a, .crumb, .link, .btn.next, .term { font-family: var(--dmdfont); font-weight: 400; }
 .sidebar a.active:not(.logo), .folder.inside > .folder-btn { font-weight: 400; }
+
+/* ---------- game guide (Phase 2) ---------- */
+.row-s { display: block; font-size: 13px; color: var(--mute); font-weight: 400; margin-top: 2px; }
+.playfield-link { position: relative; display: block; align-self: flex-start; border-radius: 12px; }
+.playfield-cta { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; padding: 8px 16px; border-radius: 999px; background: var(--dmd); color: #1a0c04; font-family: var(--dmdfont); font-size: 15px; white-space: nowrap; box-shadow: 0 4px 16px rgb(0 0 0 / .5); }
+.playfield-link:hover .playfield { border-color: var(--dmd); }
+.playfield-link .playfield { display: block; max-height: 44dvh; width: auto; max-width: 100%; margin-inline: auto; }
+.playfield-link { align-self: center; }
+@media (min-width: 900px) { .playfield-link .playfield { width: 380px; max-height: none; } .playfield-link { align-self: flex-start; } }
+
+/* rules pages */
+.jump { margin-bottom: 4px; }
+.jump .chip { font-size: 13px; min-height: 32px; }
+.entries { display: flex; flex-direction: column; gap: 14px; }
+.entry { gap: 10px; padding: 16px; scroll-margin-top: 16px; }
+.entry-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.entry-head h2 { margin: 0; font-size: 20px; }
+.entry-sum { color: var(--ink); }
+.entry .steps .txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.points { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--ink2); }
+.options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.options li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.options .award { margin-left: auto; font-weight: 600; color: var(--cream); }
+.note { margin: 0; padding: 8px 12px; border-radius: 8px; font-size: 15px; }
+.note b { font-family: var(--dmdfont); font-weight: 400; margin-right: 6px; }
+.note.pro { background: #1d1a0b; border-left: 3px solid #e6c34a; }
+.note.pro b { color: #e6c34a; }
+.note.warn { background: #241010; border-left: 3px solid #ff8a8a; }
+.note.warn b { color: #ff8a8a; }
+.shot-chip { gap: 6px; min-height: 30px; font-size: 13px; padding: 0 10px; font-family: var(--dmdfont); color: var(--dmd); border-color: var(--dim); }
+.shot-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dmd); box-shadow: 0 0 6px var(--dmd); }
+.sec-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.sec-nav .btn.next { flex: 1; align-self: auto; }
+
+/* responsive tables (Modern Web Guidance: responsive-table) */
+.table-wrap { overflow: auto; max-inline-size: 100%; max-block-size: min(520px, 80vh); container-type: inline-size; border: 1px solid var(--line); border-radius: 10px; }
+.table-wrap:focus-visible { outline: 2px solid var(--dmd); outline-offset: 2px; }
+.table-wrap table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; }
+.table-wrap th, .table-wrap td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table-wrap thead { position: sticky; inset-block-start: 0; z-index: 1; }
+.table-wrap thead th { background: #1d120b; color: var(--mute); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.table-wrap tbody th { position: sticky; inset-inline-start: 0; background: var(--panel); color: var(--cream); font-weight: 600; }
+.table-wrap tbody tr:last-child > * { border-bottom: 0; }
+@container (width < 520px) {
+  .table-wrap table, .table-wrap thead, .table-wrap tbody, .table-wrap tr, .table-wrap th, .table-wrap td { display: block; }
+  .table-wrap thead { display: none; }
+  .table-wrap tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .table-wrap tbody tr:last-child { border-bottom: 0; }
+  .table-wrap tbody th { position: static; background: none; padding: 2px 12px; border: 0; }
+  .table-wrap td { padding: 2px 12px; border: 0; color: var(--ink2); }
+  .table-wrap td::before { color: var(--mute); font-size: 12px; }
+  .table-wrap td:nth-child(2)::before { content: var(--label-2) ": "; }
+  .table-wrap td:nth-child(3)::before { content: var(--label-3) ": "; }
+  .table-wrap td:nth-child(4)::before { content: var(--label-4) ": "; }
+  .table-wrap td:nth-child(5)::before { content: var(--label-5) ": "; }
+}
+
+/* shot map */
+.shotmap { display: grid; gap: 12px; grid-template-areas: "filters" "map" "detail"; }
+.sm-filters { grid-area: filters; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.sm-filters .chip { flex-shrink: 0; }
+.sm-detail { grid-area: detail; gap: 8px; }
+.sm-detail-head h2 { margin: 0; font-family: var(--dmdfont); font-weight: 400; font-size: 26px; color: var(--dmd); line-height: 1.1; }
+.sm-route { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sm-route > div { display: flex; flex-direction: column; gap: 2px; background: var(--bg, #0d0907); border-radius: 8px; padding: 8px 10px; font-weight: 600; }
+.sm-route .muted { margin: 0; font-weight: 400; font-size: 14px; }
+.sm-notes { color: var(--ink2); margin: 0; }
+.sm-map-col { grid-area: map; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sm-map { position: relative; width: min(100%, calc(66dvh * var(--ratio))); aspect-ratio: var(--ratio); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.sm-map > img, .sm-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sm-map > img { object-fit: fill; }
+.sm-trail { fill: none; stroke: var(--cream); stroke-width: 22; stroke-linecap: round; opacity: .7; stroke-dasharray: 0 1; }
+.sm-ball { fill: #e9edf2; stroke: #5d6470; stroke-width: 4; filter: drop-shadow(0 0 10px rgb(255 255 255 / .6)); }
+/* fade only on arrival, so a new shot shows the ball at once */
+.arrived .sm-ball { opacity: 0; transition: opacity .25s .35s; }
+.sm-hit, .sm-back { fill: none; stroke: var(--cream); stroke-width: 16; }
+.sm-back { stroke: var(--dmd); }
+.sm-shot, .sm-flipper { position: absolute; translate: -50% -50%; border-radius: 50%; padding: 0; cursor: pointer; }
+.sm-shot { width: 22px; height: 22px; background: var(--dmd); border: 3px solid rgb(13 9 7 / .75); box-shadow: 0 0 8px rgb(255 122 26 / .7); }
+.sm-shot::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; } /* bigger touch target */
+.sm-shot.dim { background: #5a3a26; box-shadow: none; }
+.sm-shot.sel { width: 30px; height: 30px; background: var(--cream); box-shadow: 0 0 0 4px var(--dmd), 0 0 18px var(--dmd); z-index: 2; }
+.sm-shot:focus-visible, .sm-flipper:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.sm-flipper { width: 30px; height: 30px; display: grid; place-items: center; font-family: var(--dmdfont); font-size: 15px; color: var(--cream); background: rgb(13 9 7 / .8); border: 2px solid var(--warm, #c98a5a); }
+.sm-flipper.on { background: var(--dmd); color: #1a0c04; border-color: var(--dmd); }
+.sm-flipper.back { border-color: var(--dmd); box-shadow: 0 0 0 4px rgb(255 122 26 / .45); }
+.sm-replay { align-self: center; }
+.sm-caption { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 3; padding: 6px 10px; border-radius: 8px; background: rgb(13 9 7 / .85); font-size: 13px; color: var(--ink2); pointer-events: none; }
+.sm-caption b { display: block; font-family: var(--dmdfont); font-weight: 400; font-size: 17px; color: var(--dmd); }
+@media (prefers-reduced-motion: no-preference) {
+  .sm-hit { animation: sm-ring .5s var(--snap) both; }
+  .sm-back { animation: sm-ring .6s .25s var(--snap) both; }
+  .sm-shot.sel { animation: pop .4s var(--spring); }
+  .sm-shot { transition: background-color .15s, scale .3s var(--spring); }
+  .sm-shot:hover { scale: 1.2; }
+}
+@keyframes sm-ring { from { opacity: 1; scale: .3; } to { opacity: 0; scale: 1.4; } }
+.sm-hit, .sm-back { transform-box: fill-box; transform-origin: center; opacity: 0; }
+@media (min-width: 900px) {
+  .shotmap { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "map filters" "map detail"; align-items: start; column-gap: 24px; }
+  .sm-filters { flex-wrap: wrap; }
+  .sm-map { width: min(540px, calc(80dvh * var(--ratio))); }
+}
