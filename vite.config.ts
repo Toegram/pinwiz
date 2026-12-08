@@ -12,7 +12,7 @@ export default defineConfig({
       manifest: {
         name: 'PinWiz',
         short_name: 'PinWiz',
-        description: 'Your pinball coach: tips, techniques and game rules for real machines.',
+        description: 'Your personal pinball wizard: tips, techniques and game rules for real machines.',
         theme_color: '#0d0907',
         background_color: '#0d0907',
         display: 'standalone',

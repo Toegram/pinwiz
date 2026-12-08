@@ -11,7 +11,7 @@ export function Home() {
     <div className="page">
       <header className="hero">
         <h1 className="dmd big">PinWiz</h1>
-        <p className="sub">Your pinball coach</p>
+        <p className="sub">Your Personal Pinball Wizard</p>
       </header>
       <Link to={`/games/${jp.id}`} className="game-card">
         <img src="img/jp-pro-playfield.jpg" alt="" />
