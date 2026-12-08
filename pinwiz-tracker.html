@@ -122,7 +122,7 @@ footer{color:var(--mute);font-size:13px}
 </main>
 
 <footer class="band" style="padding-top:0">
- <div class="wrap">Updated 8 December 2026: Jurassic Park code v1.16.0 confirmed on Stern's site, the Pro service manual downloaded, the community rulesheet (code 1.16) saved, the JP Pro shot map drafted, aligned to Stern's playfield photo and completed from two tutorial videos. Scope is now personal use. Phase 1 app live at <a href="https://toegram.github.io/pinwiz/" style="color:#ff7a1a">toegram.github.io/pinwiz</a>: shell, glossary, flipper rig, 7 Flipper Control and 3 Nudging tips. Phase 0 design canvas at <a href="https://claude.ai/artifact/G5fnSWMrgjrQBvXpmBwja8" style="color:#ff7a1a">PinWiz Style &amp; Wireframes</a>. Claude updates this page as work moves forward. PinWiz is not affiliated with Stern Pinball or Universal.</div>
+ <div class="wrap">Updated 8 December 2026: Jurassic Park code v1.16.0 confirmed on Stern's site, the Pro service manual downloaded, the community rulesheet (code 1.16) saved, the JP Pro shot map drafted, aligned to Stern's playfield photo and completed from two tutorial videos. Scope is now personal use. Phase 1 app live at <a href="https://toegram.github.io/pinwiz/" style="color:#ff7a1a">toegram.github.io/pinwiz</a> (repo <a href="https://github.com/Toegram/pinwiz" style="color:#ff7a1a">Toegram/pinwiz</a>): shell, glossary, 7 Flipper Control and 3 Nudging tips, and a flipper rig redrawn from the manual's lower-playfield drawing after your review. Left in Phase 1: slap and death saves, Machine Anatomy and Rules Concepts. Phase 0 design canvas at <a href="https://claude.ai/artifact/G5fnSWMrgjrQBvXpmBwja8" style="color:#ff7a1a">PinWiz Style &amp; Wireframes</a>. Claude updates this page as work moves forward. PinWiz is not affiliated with Stern Pinball or Universal.</div>
 </footer>
 
 <script>
@@ -147,9 +147,10 @@ const phases=[
   ["Deploy to GitHub Pages: toegram.github.io/pinwiz","done"],
   ["Bottom tabs on phone, sidebar on desktop","done"],
   ["Searchable glossary linked from every page","done"],
-  ["Animated flipper-and-ball rig with slow-mo and step-through","done"],
+  ["Animated flipper-and-ball rig with slow-mo and step-through, rebuilt to the JP Pro manual's lower-playfield proportions","done"],
   ["Flipper Control: cradle, post pass, drop catch, dead bounce, tap pass, live catch, aiming","done"],
   ["Nudging: basics and tilt warnings, forward nudge, outlane save","done"],
+  ["Check the 4 unconfirmed tips on a real machine: tap pass, live catch, forward nudge, outlane save","you"],
   ["Nudging extras: slap save, death save","todo"],
   ["Machine Anatomy and Rules Concepts pages","todo"]]},
  {n:2,name:"Jurassic Park Pro guide",short:"JP Pro",about:"Shot map on the playfield photo, full rules, and coaching strategy.",tasks:[
@@ -169,7 +170,8 @@ const phases=[
   ["Premium/LE-only shots and toys","todo"],
   ["“Differences from Pro” view","todo"]]},
  {n:5,name:"On your phone",short:"Phone",about:"Personal use: install it on your iPhone home screen and use it at the machine. The App Store is optional and not planned.",tasks:[
-  ["App icon and home-screen install (PWA)","todo"],
+  ["App icon and installable web app files","done"],
+  ["Add PinWiz to your iPhone home screen (Safari → Share → Add to Home Screen)","you"],
   ["Test offline at the machine","you"],
   ["Optional later: wrap for the App Store","todo"]]}
 ];
@@ -184,9 +186,10 @@ const decisions=[
  ["Rules version","v1.16.0, the latest release (Pro, Premium and LE all share it). Each rule shows its version."],
  ["Animations","Animated diagrams plus your real slow-mo clips"],
  ["Platforms","Web app on phone and desktop, installable to the iPhone home screen"],
- ["Hosting while building","Free static host such as GitHub Pages, Netlify or Vercel"],
+ ["Hosting","GitHub Pages on your personal account only (public repo Toegram/pinwiz, never the work org). Every push redeploys automatically."],
  ["Apple Developer account","Not needed"],
- ["First game","Stern Jurassic Park Pro, then Premium and LE"]
+ ["First game","Stern Jurassic Park Pro, then Premium and LE"],
+ ["Diagrams","Measured from Stern's manual drawings and playfield photo, never eyeballed"]
 ];
 const assets=[
  ["Stern Jurassic Park Pro service manual (PDF) — downloaded by Claude","done"],
