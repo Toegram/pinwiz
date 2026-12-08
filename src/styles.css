@@ -113,7 +113,7 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
 .badge { margin-left: 8px; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px dashed var(--mute); color: var(--ink2); }
 
 /* term links */
-.term { color: var(--link); text-decoration: underline dotted; text-underline-offset: 3px; font: inherit; display: inline; }
+.term { color: var(--dmd); text-decoration: underline dotted; text-underline-offset: 3px; font: inherit; display: inline; }
 .term:hover { color: var(--cream); }
 /* native modal <dialog>: bottom sheet on phones, centered card on desktop */
 .sheet { box-sizing: border-box; width: 100%; max-width: 520px; max-height: 85dvh; margin: auto auto 0; color: inherit; background: var(--panel); border: 1px solid var(--dmd); border-bottom: 0; border-radius: 16px 16px 0 0; padding: 16px 18px calc(22px + env(safe-area-inset-bottom)); overflow: auto; }
