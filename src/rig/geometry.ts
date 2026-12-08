@@ -5,8 +5,8 @@ export type Side = 'L' | 'R'
 export type FState = 'up' | 'down'
 
 export const W = 300, H = 270, BALL_R = 7
-export const PIVOT: Pt = [88, 200]
-export const FLIP_LEN = 56, BASE_R = 9, TIP_R = 4
+export const PIVOT: Pt = [92, 212]
+export const FLIP_LEN = 58, BASE_R = 9, TIP_R = 4
 export const ANGLE: Record<FState, number> = { down: 30, up: -22 }
 
 export const mirror = ([x, y]: Pt): Pt => [W - x, y]
@@ -23,11 +23,17 @@ export function onFlip(side: Side, state: FState | number, t: number): Pt {
 
 export const cradle = (side: Side) => onFlip(side, 'up', 0.22)
 
-/** Static playfield parts, left side; the rig mirrors them. */
+/** Static playfield parts, left side; the rig mirrors them.
+ *  Modelled on the JP Pro: slingshots sit about one flipper-length above the flippers,
+ *  and the inlane is a long diagonal guide that feeds the flipper pivot. */
 export const parts = {
   outerWall: 'M18 14 L18 262',
-  divider: 'M46 95 L46 168 Q48 176 58 183 L84 197',
-  dividerPost: [46, 95] as Pt,
-  sling: 'M68 112 L68 158 L95 178 Z',
-  slingFace: 'M68 112 L95 178',
+  divider: 'M44 100 L44 146 L86 207',       // outlane/inlane divider, then the diagonal inlane guide
+  dividerPost: [44, 100] as Pt,
+  sling: 'M68 92 L68 140 L96 160 Z',
+  slingFace: 'M68 92 L96 160',
 }
+
+/** Ball path down the left inlane, riding the diagonal guide onto the flipper base. */
+export const INLANE: Pt[] = [[56, 96], [56, 140], [62, 156], [68, 165], [84, 190]]
+export const INLANE_END: Pt = INLANE[INLANE.length - 1]
