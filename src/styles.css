@@ -1,8 +1,12 @@
+/* Arcade by Jakob Fischer (pizzadude.dk), bundled at the user's request. Used only for the PinWiz wordmark. */
+@font-face { font-family: 'Arcade'; src: url('./assets/fonts/arcade.ttf') format('truetype'); font-display: swap; }
+
 :root {
   --bg: #0d0907; --panel: #16100c; --panel2: #120904; --line: #2e2017; --line2: #5a4330;
   --ink: #f4e8dc; --ink2: #d8c3b0; --mute: #b49c88; --dmd: #ff7a1a; --dim: #3d2213; --cream: #ffe3b8;
   --warm: #ffb27a; --link: #6fc3ff; --sel: #2a1608;
   --dmdfont: 'DotGothic16', ui-monospace, monospace;
+  --logofont: 'Arcade', 'DotGothic16', ui-monospace, monospace;
   --body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --tabbar: 64px;
   color-scheme: dark;
@@ -38,7 +42,7 @@ main { padding: max(18px, env(safe-area-inset-top)) 18px calc(var(--tabbar) + 24
   .sidebar a, .sidebar .soon { padding: 8px 10px; border-radius: 8px; color: var(--ink2); }
   .sidebar a:hover { color: var(--cream); background: #1d120b; }
   .sidebar a.active:not(.logo) { background: var(--sel); color: var(--dmd); font-weight: 600; }
-  .sidebar .logo { font-family: var(--dmdfont); font-size: 32px; color: var(--dmd); text-shadow: 0 0 10px rgba(255,122,26,.5); padding: 0 10px 14px; background: none !important; }
+  .sidebar .logo { font-family: var(--logofont); font-size: 32px; color: var(--dmd); text-shadow: 0 0 10px rgba(255,122,26,.5); padding: 0 10px 14px; background: none !important; }
   .sidebar .soon { color: #7d6857; }
   .sidebar .soon small { font-size: 11px; border: 1px dashed #5a4330; border-radius: 999px; padding: 0 6px; margin-left: 4px; }
   .side-h { padding: 14px 10px 4px; font-size: 13px; color: var(--mute); }
@@ -60,6 +64,7 @@ h1.dmd { font-size: 34px; }
 h2.dmd { font-size: 24px; margin-top: 26px; }
 .dmd.big { font-size: 52px; letter-spacing: 1px; }
 .dim { color: #9b5a2e; text-shadow: none; }
+.hero h1 { font-family: var(--logofont); }
 .hero .sub { margin: 2px 0 0; color: var(--mute); font-family: var(--dmdfont); font-size: 15px; }
 .lede { margin: 8px 0 16px; color: var(--ink2); font-size: 16px; }
 .muted { color: var(--mute); margin: 4px 0 10px; }
