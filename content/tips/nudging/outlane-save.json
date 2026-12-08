@@ -35,9 +35,9 @@
     "script": "outlane-save"
   },
   "related": [
-    "nudge-basics",
-    "nudge-timing",
-    "slap-save"
+    "slap-save",
+    "death-save",
+    "nudge-basics"
   ],
   "source": "general knowledge",
   "confidence": "medium",

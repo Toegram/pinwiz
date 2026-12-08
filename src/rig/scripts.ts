@@ -108,6 +108,27 @@ export const scripts: Record<string, RigScript> = {
         path: [[138, 170], [...onFlip(L, 'up', 0.72), 0.3], [...cradle(L), 1]] },
     ],
   },
+  'slap-save': {
+    start: { L: 'down', R: 'down' },
+    steps: [
+      { key: 'post', ms: 800, path: [[78, 30], [42, 78], [37, 86]], ghost: [[37, 86], [31, 100], [31, 176]] },
+      { key: 'slap', ms: 700, label: 'slap!', shake: { at: 0, dx: -11, dy: 0 }, ghost: [[37, 86], [31, 100], [31, 176]],
+        path: [[37, 86], [47, 83, 0.2], [53, 93, 0.45], [52.75, 120, 1]] },
+      { key: 'safe', ms: 1300, flips: [{ at: 0.45, side: L, to: 'up' }],
+        path: [[52.75, 120], [52.75, 143], INLANE_END, [...onFlip(L, 'up', 0.4), 0.7], [...cradle(L), 1]] },
+    ],
+  },
+  'death-save': {
+    start: { L: 'down', R: 'down' },
+    steps: [
+      { key: 'drain', ms: 1400, label: 'down the outlane', path: [[31, 96], [31, 160], [34, 182], [60, 197], [95, 218], [112, 228]],
+        ghost: [[112, 228], [124, 236], [140, 262]] },
+      { key: 'bang', ms: 900, label: 'hard push left', shake: { at: 0, dx: -10, dy: -3 }, ghost: [[112, 228], [124, 236], [140, 262]],
+        path: [[112, 228], [142, 224, 0.35], [156, 208, 0.65], onFlip(R, 'down', 0.55)] },
+      { key: 'flip', ms: 1100, flips: [{ at: 0.05, side: R, to: 'up' }, { at: 0.6, side: R, to: 'down' }],
+        path: [onFlip(R, 'down', 0.55), [...onFlip(R, 'up', 0.55), 0.08], [150, 120, 0.5], [118, 20, 1]] },
+    ],
+  },
   'nudge-forward': {
     start: { L: 'down', R: 'down' },
     steps: [

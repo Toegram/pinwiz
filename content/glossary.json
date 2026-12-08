@@ -51,8 +51,8 @@
     { "id": "flick", "term": "Flick", "aka": ["half flip"], "category": "flipper-skills", "short": "A quick, short tap of the button that moves the flipper only part way. Good for soft, precise shots." },
 
     { "id": "nudge", "term": "Nudge", "category": "nudging", "short": "Pushing the machine to change the ball's path. It's legal and part of skilled play, as long as you don't tilt.", "tip": "Push with the whole body, not just your hands. Timing matters more than strength." },
-    { "id": "slap-save", "term": "Slap save", "category": "nudging", "short": "A sharp side nudge to knock a ball heading for an outlane back into the inlane." },
-    { "id": "death-save", "term": "Death save", "category": "nudging", "short": "Saving a ball that's already drained down the outlane: a well-timed nudge bounces it off the post and back into play." },
+    { "id": "slap-save", "term": "Slap save", "category": "nudging", "short": "A quick, sharp side hit, timed to the moment the ball touches the post between the outlane and inlane, so it hops into the inlane instead." },
+    { "id": "death-save", "term": "Death save", "category": "nudging", "short": "Saving a ball that's already gone down the outlane. As it comes out below the flipper, a hard nudge bounces it across the drain to the other flipper. Only possible on some machines." },
     { "id": "bang-back", "term": "Bang back", "category": "nudging", "short": "An advanced save: hitting the front of the machine so a drained ball bounces back up between the flippers. Easy to tilt; some venues ban it." },
     { "id": "tilt", "term": "Tilt", "category": "nudging", "short": "What happens when you nudge too hard: the flippers go dead, you lose the ball and usually its bonus." },
     { "id": "tilt-warning", "term": "Tilt warning", "aka": ["danger"], "category": "nudging", "short": "The game's warning that you're nudging too hard. Most games give a few warnings per ball before a tilt." },

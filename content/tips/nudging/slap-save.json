@@ -1,0 +1,49 @@
+{
+  "id": "slap-save",
+  "title": "Slap save",
+  "category": "nudging",
+  "order": 5,
+  "level": "advanced",
+  "summary": "The last-moment version of the [[outlane-save|outlane save]]: the ball is already bouncing on the post between the [[outlane]] and the [[inlane]], and one quick, sharp hit hops it over into the inlane.",
+  "why": "Sometimes you miss the early nudge. While the ball is still sitting on top of the post, there's a split second where a short, sharp hit can still tip it the right way. After that, it's gone.",
+  "steps": [
+    {
+      "key": "post",
+      "text": "The ball drops onto the top of the post between the left outlane and inlane, about to fall down the outlane."
+    },
+    {
+      "key": "slap",
+      "text": "Right as it touches the post, hit the cabinet sideways toward the outlane with the heel of your hand: short and sharp, more snap than shove. The ball hops the other way, over the post and into the inlane."
+    },
+    {
+      "key": "safe",
+      "text": "It rolls down the inlane. Raise the flipper and [[cradle]] it."
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "Nothing happens.",
+      "fix": "Timing is everything here. The hit has to land while the ball is touching the post. A moment later and it's already in the outlane."
+    },
+    {
+      "problem": "You get a tilt warning.",
+      "fix": "A slap is short, not hard. Snap your hand and stop. The [[plumb-bob]] reacts to big, long movements."
+    },
+    {
+      "problem": "You punch the side of the machine.",
+      "fix": "Be kind to the cabinet. Use the heel of your hand on the front corner. Some locations don't like hard hits."
+    }
+  ],
+  "animation": {
+    "rig": "flipper-rig",
+    "script": "slap-save"
+  },
+  "related": [
+    "outlane-save",
+    "death-save",
+    "nudge-basics"
+  ],
+  "source": "general knowledge",
+  "confidence": "medium",
+  "verified": null
+}

@@ -1,0 +1,49 @@
+{
+  "id": "death-save",
+  "title": "Death save",
+  "category": "nudging",
+  "order": 6,
+  "level": "advanced",
+  "summary": "Saving a ball that has already gone down the [[outlane]]. As it comes out the bottom, a hard, well-timed nudge bounces it across the drain to the other flipper.",
+  "why": "It's the last chance a ball has. It doesn't work often, and only on machines where the outlane comes out below the flipper. But when it lands, it's the best feeling in pinball.",
+  "steps": [
+    {
+      "key": "drain",
+      "text": "The ball goes down the left outlane, comes out underneath the left flipper and rolls toward the drain."
+    },
+    {
+      "key": "bang",
+      "text": "Just as it comes out below the flipper, give the cabinet one hard push to the left. The ball jumps right, across the gap between the flippers."
+    },
+    {
+      "key": "flip",
+      "text": "It lands on the right flipper. Flip it right away, before it rolls off the tip."
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You tilt.",
+      "fix": "This is the riskiest nudge there is. Only try it if you have tilt warnings to spare, and never on your last warning."
+    },
+    {
+      "problem": "It never works on this machine.",
+      "fix": "On many modern games the outlane feeds straight under the apron, so the ball never comes back out. Watch a drain or two to see if yours is one of them."
+    },
+    {
+      "problem": "The ball crosses but drains off the right flipper.",
+      "fix": "Have the right flipper ready and flip as soon as the ball lands."
+    }
+  ],
+  "animation": {
+    "rig": "flipper-rig",
+    "script": "death-save"
+  },
+  "related": [
+    "slap-save",
+    "outlane-save",
+    "tilt-warning"
+  ],
+  "source": "general knowledge; depends on the machine",
+  "confidence": "low",
+  "verified": null
+}
