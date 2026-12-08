@@ -1,0 +1,26 @@
+{
+  "game": "jurassic-park",
+  "codeVersion": "1.16.0",
+  "terms": [
+    { "id": "paddock", "term": "Paddock", "short": "The main mode. Spell MAP, then shoot the T-Rex ramp to enter a dinosaur's paddock: rescue staff, set the trap, then capture the dinosaur.", "shots": ["left-ramp"] },
+    { "id": "map", "term": "MAP", "short": "Letters you spell by hitting white-lit shots. Spelling MAP lights the T-Rex ramp to start the next Paddock." },
+    { "id": "rescue", "term": "Rescue", "short": "Flashing red shots during a Paddock. Each one hit saves a park worker. Rescues also count toward Smart Missile and Super Spinner." },
+    { "id": "set-trap", "term": "Set Trap", "short": "The two targets behind the truck. Once you've made enough rescues they light, and hitting them sets the trap so you can capture the dinosaur.", "shots": ["set-trap-left", "set-trap-right"] },
+    { "id": "capture", "term": "Capture", "short": "Hitting the flashing yellow/green shot after the trap is set. Each captured dinosaur gives a perk." },
+    { "id": "helipad", "term": "Helipad", "short": "The helicopter ramp on the right. Harder Paddocks need a Helipad shot before you can capture.", "shots": ["right-halfpipe"] },
+    { "id": "tower", "term": "Tower", "aka": ["side ramp"], "short": "The quick 180 shot from the upper flipper. Tower shots count toward Tower Awards and the Super Tranquilizer.", "shots": ["left-halfpipe"] },
+    { "id": "upper-loop", "term": "Upper loop", "short": "The left orbit from the upper flipper. It loops back to the same flipper, so it can be repeated.", "shots": ["left-orbit"] },
+    { "id": "chaos", "term": "CHAOS", "short": "Five letter shots, made in order from left to right: C (Control Room lane), H (T-Rex ramp), A (Pteranodon ramp), O (right orbit), S (Helicopter ramp). Then hit the pops target for Chaos Multiball.", "shots": ["control-room-lane", "left-ramp", "right-ramp", "right-orbit", "right-halfpipe", "pops"] },
+    { "id": "t-rex-events", "term": "T-Rex events", "short": "Hit the truck to spell T-REX. The first event, Feed T-Rex, starts right away: a hurry-up you collect at the T-Rex ramp, which turns into a 2-ball multiball. Later events (Chase, Encounter, Rampage) light at the T-Rex ramp; they need full turns of the truck.", "shots": ["truck", "left-ramp"] },
+    { "id": "smart-missile", "term": "Smart Missile", "short": "Lit at the left inlane after enough rescues. Pick an award with the action button, then thread one shot past the truck into the pops target.", "shots": ["pops"] },
+    { "id": "supply-drop", "term": "Supply Drop", "short": "Hit the three small blue targets, then the big Supply Drop target, for a mystery award. It also lights the Light 2x Scoring standup.", "shots": ["left-halfpipe-target", "set-trap-left", "set-trap-right", "supply-drop-target", "lite-2x-target"] },
+    { "id": "control-room", "term": "Control Room", "short": "Computer modes started at the C shot once lit (first after your first capture). Pick one with the flippers and action button.", "shots": ["control-room-lane"] },
+    { "id": "raptor-tri-ball", "term": "Raptor Tri-Ball", "short": "A three-ball multiball. Weaken the Raptor Pen's electric fence with hits, then finish with a shot to the pen's dead-end lane.", "shots": ["raptor-pen"], "variants": { "pro": "The pen can't lock balls; hitting it counts instead." } },
+    { "id": "pteranodon-attack", "term": "Pteranodon Attack", "short": "Starts after four Pteranodon ramp shots. Every switch builds an award that you collect at the same ramp.", "shots": ["right-ramp"] },
+    { "id": "amber", "term": "Amber Bonus", "short": "A value the pop bumpers build all game. Go through the rollover above the pops to light the pops standup, then hit it to collect. Collecting doesn't reset it; it keeps growing.", "shots": ["pops"] },
+    { "id": "fossil", "term": "Fossil", "short": "Collectibles earned by finishing various goals. Each fossil adds a perk." },
+    { "id": "dna-combo", "term": "DNA combo", "short": "Specific shot sequences (for example T-Rex ramp → Pteranodon ramp → Supply Drop) that score extra and can lead to extra balls." },
+    { "id": "escape", "term": "Escape", "short": "When lit, the left outlane saves the ball. Relight it with the Light Escape target." },
+    { "id": "super-tranquilizer", "term": "Super Tranquilizer", "short": "Qualified by Tower Awards. Press the action button when it's green in a Paddock to stun the dinosaur for a moment." }
+  ]
+}

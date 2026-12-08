@@ -1,0 +1,24 @@
+{
+  "id": "nudge-basics",
+  "title": "Nudging basics",
+  "category": "nudging",
+  "order": 1,
+  "level": "beginner",
+  "summary": "A [[nudge]] is a small push on the cabinet. It's legal and expected, as long as you don't [[tilt]].",
+  "why": "Nudging changes the ball's path when flippers can't help: after a slingshot bounce, near an [[outlane]], or when the ball is about to go down the middle.",
+  "steps": [
+    { "key": "stance", "text": "Stand square with your hands on the front of the cabinet, near the flipper buttons. Your hips can touch the cabinet front." },
+    { "key": "push", "text": "Push with your arms and body in a short, sharp move, forward or slightly to one side. Small and quick works better than big and slow." },
+    { "key": "warnings", "text": "Inside the cabinet a [[plumb-bob]] swings when you push too hard. Touch the ring and you get a [[tilt-warning]]. Too many warnings and you [[tilt]]: you lose the ball and its bonus." },
+    { "key": "learn", "text": "Learn each machine's warning count. Most games give two or three warnings per ball, and some keep counting across balls." }
+  ],
+  "mistakes": [
+    { "problem": "You tilt the first time you try.", "fix": "Start with tiny nudges and feel how much the game allows. Watch the display for the warning." },
+    { "problem": "You nudge after every flip.", "fix": "Nudge with a reason: a ball heading somewhere bad. Extra nudges just use up your warnings." }
+  ],
+  "animation": null,
+  "related": ["nudge-timing", "outlane-save"],
+  "source": "general knowledge",
+  "confidence": "high",
+  "verified": null
+}

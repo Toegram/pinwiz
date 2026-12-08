@@ -1,0 +1,16 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-08T15:55:00Z"},"title":"PinWiz Style & Wireframes","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1200,"h":900,"title":"Style guide"},
+"Home.dc.html":{"x":0,"y":1250,"w":390,"h":844,"title":"Phone: Home"},
+"Technique.dc.html":{"x":470,"y":1250,"w":390,"h":844,"title":"Phone: Technique (post pass)","is_interactive":true},
+"ShotMap.dc.html":{"x":940,"y":1250,"w":390,"h":844,"title":"Phone: JP Pro shot map","is_interactive":true},
+"Rules.dc.html":{"x":1410,"y":1250,"w":390,"h":844,"title":"Phone: Rules (skill shots)"},
+"Glossary.dc.html":{"x":1880,"y":1250,"w":390,"h":844,"title":"Phone: Glossary"},
+"Desktop.dc.html":{"x":0,"y":2400,"w":1280,"h":800,"title":"Desktop: JP Pro shot map","is_interactive":true}
+},
+"order":["Main.dc.html","Home.dc.html","Technique.dc.html","ShotMap.dc.html","Rules.dc.html","Glossary.dc.html","Desktop.dc.html"],
+"notes":{
+"phones":{"x":0,"y":1000,"text":"Phone screens","kind":"title1","maxW":2270},
+"desktop":{"x":0,"y":2150,"text":"Desktop","kind":"title1","maxW":1280}
+},
+"designSystems":[]}

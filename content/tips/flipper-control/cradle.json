@@ -1,0 +1,23 @@
+{
+  "id": "cradle",
+  "title": "Cradle",
+  "category": "flipper-control",
+  "order": 1,
+  "level": "beginner",
+  "summary": "Catch the ball and hold it still on a raised flipper. Every other flipper skill starts here.",
+  "why": "A moving ball makes you react. A stopped ball lets you breathe, look at the lit shots, and pick the next one. When in doubt, [[cradle]].",
+  "steps": [
+    { "key": "incoming", "text": "The ball rolls down the [[inlane]] toward your flipper. Keep the flipper down for now." },
+    { "key": "raise", "text": "As the ball reaches the flipper, press and hold the button. The ball rolls down the raised flipper toward its base." },
+    { "key": "hold", "text": "The ball settles in the corner where the flipper meets the inlane. Keep holding. The ball is safe as long as the flipper stays up." }
+  ],
+  "mistakes": [
+    { "problem": "The ball bounces off the flipper instead of settling.", "fix": "You raised the flipper too late and hit the ball. Raise it a moment earlier, or try a [[drop-catch]] for fast balls." },
+    { "problem": "You flip by reflex as soon as the ball arrives.", "fix": "Practice doing nothing. Let a slow ball from the inlane roll onto a held-up flipper a few times each game." }
+  ],
+  "animation": { "rig": "flipper-rig", "script": "cradle" },
+  "related": ["post-pass", "drop-catch", "live-catch"],
+  "source": "general knowledge",
+  "confidence": "high",
+  "verified": null
+}

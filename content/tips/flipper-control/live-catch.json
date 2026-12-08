@@ -1,0 +1,23 @@
+{
+  "id": "live-catch",
+  "title": "Live catch",
+  "category": "flipper-control",
+  "order": 6,
+  "level": "advanced",
+  "summary": "Flip at a fast ball just as it reaches the flipper base. The flipper moves with the ball and soaks up its speed.",
+  "why": "When there's no time to set up a [[drop-catch]], a well-timed flip can still stop the ball. It's also how good players stop balls coming off ramps and orbits.",
+  "steps": [
+    { "key": "incoming", "text": "A fast ball comes down the inlane. Keep the flipper down." },
+    { "key": "flip", "text": "Flip just as the ball reaches the base of the flipper, not the middle. The flipper meets the ball going the same way and absorbs it." },
+    { "key": "settle", "text": "Keep holding. The ball settles into the [[cradle]]." }
+  ],
+  "mistakes": [
+    { "problem": "The ball shoots up the playfield.", "fix": "You flipped too late: the ball was already on the flipper. Flip earlier." },
+    { "problem": "The ball bounces off the raised flipper.", "fix": "You flipped too early. This timing takes practice; a [[drop-catch]] is safer while you learn." }
+  ],
+  "animation": { "rig": "flipper-rig", "script": "live-catch" },
+  "related": ["drop-catch", "cradle"],
+  "source": "general knowledge",
+  "confidence": "medium",
+  "verified": null
+}

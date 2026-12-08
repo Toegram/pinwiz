@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+
+# Stern manual, rulesheet copies and other source material: kept local, not published
+reference/
+.claude/settings.local.json
+*.tsbuildinfo

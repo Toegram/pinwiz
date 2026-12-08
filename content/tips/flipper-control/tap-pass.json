@@ -1,0 +1,24 @@
+{
+  "id": "tap-pass",
+  "title": "Tap pass",
+  "category": "flipper-control",
+  "order": 5,
+  "level": "intermediate",
+  "summary": "From a [[cradle]], give the flipper a tiny, quick tap so the ball rolls straight across to the other flipper.",
+  "why": "It's faster than a [[post-pass]] and doesn't need the post. Great on games where the post pass is unreliable.",
+  "steps": [
+    { "key": "hold", "text": "Start with the ball cradled on the right flipper." },
+    { "key": "tap", "text": "Release and immediately re-press the button: a quick flick of the finger. The flipper barely moves and nudges the ball." },
+    { "key": "roll", "text": "The ball rolls gently across the gap to the left flipper." },
+    { "key": "catch", "text": "Hold the left flipper up to cradle it." }
+  ],
+  "mistakes": [
+    { "problem": "The ball goes up the playfield.", "fix": "Your tap was too strong. The flipper should only travel a little. Practice the fastest tap you can." },
+    { "problem": "The ball doesn't reach the other flipper.", "fix": "The tap was too weak, or the ball was too close to the flipper base. Try with the ball sitting a bit further out." }
+  ],
+  "animation": { "rig": "flipper-rig", "script": "tap-pass" },
+  "related": ["post-pass", "cradle"],
+  "source": "general knowledge",
+  "confidence": "medium",
+  "verified": null
+}

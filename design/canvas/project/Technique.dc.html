@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post pass technique</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0d0907}
+a{color:#6fc3ff}a:hover{color:#ffe3b8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0d0907; color: #f4e8dc; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Home.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid #2e2017; border-radius: 10px; color: #f4e8dc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span style="font-size: 13px; color: #b49c88">Flipper control</span>
+    <span style="margin-left: auto; padding: 3px 10px; border-radius: 999px; background: #2a3d1a; color: #c8f0a0; font-size: 13px">Beginner</span>
+  </div>
+  <div>
+    <h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 36px; line-height: 1.05; color: #ff7a1a">Post pass</h1>
+    <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #d8c3b0">Move a <a href="Glossary.dc.html" style="text-decoration: underline dotted; text-underline-offset: 3px">cradled</a> ball to your other flipper by bouncing it off the post.</p>
+  </div>
+
+  <div style="background: #120904; border: 2px solid #241409; border-radius: 12px; padding: 8px; background-image: radial-gradient(circle, #24130a 1px, transparent 1.4px); background-size: 4px 4px">
+    <svg viewBox="0 0 340 220" width="100%" role="img" aria-label="Flippers and ball, step {{stepNum}}: {{stepName}}">
+      <path d="M40 40 L40 140 L120 190" fill="none" stroke="#5a4330" stroke-width="3"/>
+      <path d="M300 40 L300 140 L220 190" fill="none" stroke="#5a4330" stroke-width="3"/>
+      <path d="M68 80 L68 140 L108 165 Z" fill="#3d2213" stroke="#ff7a1a" stroke-width="2"/>
+      <path d="M272 80 L272 140 L232 165 Z" fill="#3d2213" stroke="#ff7a1a" stroke-width="2"/>
+      <circle cx="68" cy="78" r="6" fill="#ffe3b8"/>
+      <circle cx="272" cy="78" r="6" fill="#ffe3b8"/>
+      <path d="M150 190 Q220 110 268 86 Q250 130 232 168" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="4 5" opacity="{{trailOpacity}}"/>
+      <g style="transform: rotate({{lRot}}deg); transform-origin: 120px 190px; transition: transform .15s">
+        <path d="M120 183 L166 203 Q172 207 166 210 L118 197 Q112 190 120 183 Z" fill="#ff7a1a"/>
+        <circle cx="120" cy="190" r="7" fill="#ffe3b8"/>
+      </g>
+      <g style="transform: rotate({{rRot}}deg); transform-origin: 220px 190px; transition: transform .15s">
+        <path d="M220 183 L174 203 Q168 207 174 210 L222 197 Q228 190 220 183 Z" fill="#ff7a1a"/>
+        <circle cx="220" cy="190" r="7" fill="#ffe3b8"/>
+      </g>
+      <circle cx="{{ballX}}" cy="{{ballY}}" r="8" fill="#e8e8ec" stroke="#8a8a96" stroke-width="1.5" style="transition: cx .5s ease-in-out, cy .5s ease-in-out"/>
+      <text x="170" y="24" text-anchor="middle" font-family="DotGothic16, monospace" font-size="16" fill="#ff7a1a">{{stepLabel}}</text>
+    </svg>
+  </div>
+
+  <div style="display: flex; gap: 8px">
+    <button onClick="{{prev}}" style="min-height: 44px; flex: 1; border-radius: 10px; border: 1px solid #5a4330; background: transparent; color: #f4e8dc; font: 600 15px 'IBM Plex Sans', sans-serif">Back</button>
+    <button onClick="{{next}}" style="min-height: 44px; flex: 2; border-radius: 10px; border: 0; background: #ff7a1a; color: #1a0c04; font: 700 15px 'IBM Plex Sans', sans-serif">{{nextLabel}}</button>
+  </div>
+
+  <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+      <li style="{{s.style}}">
+        <span style="font-family: 'DotGothic16', monospace; font-size: 15px; color: #ff7a1a; flex-shrink: 0; width: 18px">{{s.n}}</span>
+        <span style="font-size: 14px; line-height: 1.4">{{s.text}}</span>
+      </li>
+    </sc-for>
+  </ol>
+
+  <div style="background: #16100c; border: 1px solid #2e2017; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.4">
+    <span style="font-weight: 700">Common mistake:</span> <span style="color: #d8c3b0">the ball flies up the playfield. Your tap was too long; keep it short and light.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0 }; }
+  renderVals() {
+    const S = [
+      { name: 'Hold', text: 'Hold the left flipper up so the ball rests at its base.', ball: [126, 170], l: -32, r: 0 },
+      { name: 'Release', text: 'Let go. The ball starts rolling down the flipper toward the tip.', ball: [150, 186], l: 0, r: 0 },
+      { name: 'Flip', text: 'Just before it leaves the tip, give a short, light tap.', ball: [266, 92], l: -32, r: 0 },
+      { name: 'Catch', text: 'It bounces off the post onto the right flipper. Hold it up to cradle.', ball: [214, 170], l: 0, r: 32 }
+    ];
+    const i = this.state.step, cur = S[i];
+    const base = 'display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 8px; ';
+    return {
+      ballX: cur.ball[0], ballY: cur.ball[1], lRot: cur.l, rRot: cur.r,
+      trailOpacity: i >= 2 ? 0.8 : 0, stepNum: i + 1, stepName: cur.name,
+      stepLabel: (i + 1) + ' / 4  ' + cur.name.toUpperCase(),
+      nextLabel: i === 3 ? 'Start over' : 'Next: ' + S[i + 1].name,
+      steps: S.map((s, k) => ({ n: k + 1, text: s.text, style: base + (k === i ? 'background: #2a1608; border: 1px solid #ff7a1a; color: #f4e8dc' : 'border: 1px solid transparent; color: #b49c88') })),
+      next: () => this.setState({ step: (i + 1) % 4 }),
+      prev: () => this.setState({ step: Math.max(0, i - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

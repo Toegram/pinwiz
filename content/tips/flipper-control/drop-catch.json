@@ -1,0 +1,23 @@
+{
+  "id": "drop-catch",
+  "title": "Drop catch",
+  "category": "flipper-control",
+  "order": 3,
+  "level": "beginner",
+  "summary": "Hold a flipper up, then drop it just as a fast ball hits it. The ball loses its speed and you can [[cradle]] it.",
+  "why": "Fast balls coming down the side often bounce off a raised flipper and drain. Dropping the flipper at the moment of impact soaks up the speed, a bit like catching an egg by letting your hands give.",
+  "steps": [
+    { "key": "ready", "text": "See a fast ball heading for a flipper? Raise that flipper early and hold it." },
+    { "key": "drop", "text": "Let go of the button right as the ball hits the flipper. The flipper falls away and the ball goes almost dead." },
+    { "key": "catch", "text": "Raise the flipper again. The now-slow ball rolls down into the cradle." }
+  ],
+  "mistakes": [
+    { "problem": "The ball still bounces away hard.", "fix": "You dropped too late. Release a split second before the ball touches." },
+    { "problem": "The ball rolls off the tip and drains down the middle.", "fix": "You waited too long to raise the flipper again. Re-raise as soon as the ball settles on the lowered flipper." }
+  ],
+  "animation": { "rig": "flipper-rig", "script": "drop-catch" },
+  "related": ["cradle", "live-catch", "dead-bounce"],
+  "source": "general knowledge",
+  "confidence": "high",
+  "verified": null
+}

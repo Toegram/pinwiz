@@ -1,0 +1,56 @@
+{
+  "id": "post-pass",
+  "title": "Post pass",
+  "category": "flipper-control",
+  "level": "beginner",
+  "summary": "Move a [[cradle]]d ball from one flipper to the other by letting it bounce off the slingshot post.",
+  "why": "Most shots are easier from one flipper than the other. A post pass gets the ball to the flipper you want without risking a wild shot.",
+  "steps": [
+    {
+      "key": "hold",
+      "text": "Start with the ball cradled: hold the flipper up so the ball rests where the flipper meets the inlane."
+    },
+    {
+      "key": "release",
+      "text": "Let go of the button. The ball starts rolling down the flipper toward the tip."
+    },
+    {
+      "key": "flip",
+      "text": "Just before the ball leaves the tip, tap the same flipper quickly. The ball pops gently toward the rubber post above the other flipper."
+    },
+    {
+      "key": "catch",
+      "text": "The ball bounces off the post and drops to the other flipper. Hold that flipper up to cradle it."
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "The ball flies up the playfield.",
+      "fix": "Your tap was too long or too late. Use a short, light tap."
+    },
+    {
+      "problem": "The ball goes down the middle.",
+      "fix": "You flipped too early. Wait until the ball is near the tip."
+    }
+  ],
+  "animation": {
+    "rig": "flipper-rig",
+    "script": "post-pass",
+    "keyframes": [
+      "hold",
+      "release",
+      "flip",
+      "catch"
+    ]
+  },
+  "video": null,
+  "related": [
+    "cradle",
+    "tap-pass",
+    "dead-bounce"
+  ],
+  "source": "general knowledge",
+  "confidence": "high",
+  "verified": null,
+  "order": 2
+}

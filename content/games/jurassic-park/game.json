@@ -1,0 +1,21 @@
+{
+  "id": "jurassic-park",
+  "name": "Jurassic Park",
+  "manufacturer": "Stern Pinball",
+  "year": 2019,
+  "designer": "Keith Elwin",
+  "variants": [
+    { "id": "pro", "name": "Pro", "status": "in-progress" },
+    { "id": "premium", "name": "Premium", "status": "planned" },
+    { "id": "le", "name": "Limited Edition", "status": "planned" }
+  ],
+  "codeVersion": "1.16.0",
+  "codeVersionChecked": "2026-12-08",
+  "photo": "reference/stern/JurassicPark-Pro-Playfield.webp",
+  "sources": {
+    "manual": "reference/stern/JurassicPark_Pro_manual.pdf",
+    "rulesheet": "reference/tiltforums/jurassic-park-rulesheet.md",
+    "video1": "https://www.youtube.com/watch?v=83v_tG1UWZY",
+    "video2": "https://www.youtube.com/watch?v=i7_19tTgprQ"
+  }
+}

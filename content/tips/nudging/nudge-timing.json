@@ -1,0 +1,22 @@
+{
+  "id": "nudge-timing",
+  "title": "Nudge when the ball touches something",
+  "category": "nudging",
+  "order": 2,
+  "level": "intermediate",
+  "summary": "A nudge works best at the moment the ball hits something: a flipper, a post, a [[slingshot]].",
+  "why": "A rolling ball barely notices a nudge. But when it bounces, you change the angle it leaves at. That's when a small push makes a big difference.",
+  "steps": [
+    { "key": "incoming", "text": "The ball drops toward the tip of a lowered flipper, on a line that would bounce it down the middle." },
+    { "key": "nudge", "text": "Push the cabinet forward just as the ball hits. The flipper moves into the ball and the bounce gets steeper." },
+    { "key": "safe", "text": "The ball pops up and over to the other flipper instead of draining." }
+  ],
+  "mistakes": [
+    { "problem": "The nudge does nothing.", "fix": "You pushed too early or too late. Watch the ball, not the cabinet, and push on the hit." }
+  ],
+  "animation": { "rig": "flipper-rig", "script": "nudge-forward" },
+  "related": ["nudge-basics", "dead-bounce"],
+  "source": "general knowledge",
+  "confidence": "medium",
+  "verified": null
+}

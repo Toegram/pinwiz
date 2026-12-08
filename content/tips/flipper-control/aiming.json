@@ -1,0 +1,22 @@
+{
+  "id": "aiming",
+  "title": "Aiming: early vs late",
+  "category": "flipper-control",
+  "order": 7,
+  "level": "beginner",
+  "summary": "Where the ball is on the flipper when you flip decides where it goes. Early flips go across the playfield, late flips go up the same side.",
+  "why": "Aim is all timing. Once you know this rule, you can start to choose shots instead of hoping.",
+  "steps": [
+    { "key": "early", "text": "Flip while the ball is near the base of the left flipper. It goes far to the right, across the playfield." },
+    { "key": "late", "text": "Flip while the ball is near the tip. It goes up the left side." }
+  ],
+  "mistakes": [
+    { "problem": "Your shots go everywhere.", "fix": "Flipping a moving ball is hard to aim. [[cradle]] first, then let the ball roll and flip at the same spot every time." },
+    { "problem": "You can't make a shot on your own side.", "fix": "Shots up your own side need a late flip, or use the other flipper. That's what a [[post-pass]] is for." }
+  ],
+  "animation": { "rig": "flipper-rig", "script": "aiming" },
+  "related": ["cradle", "post-pass"],
+  "source": "general knowledge",
+  "confidence": "high",
+  "verified": null
+}

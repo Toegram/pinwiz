@@ -1,0 +1,23 @@
+{
+  "id": "dead-bounce",
+  "title": "Dead bounce",
+  "category": "flipper-control",
+  "order": 4,
+  "level": "beginner",
+  "summary": "Leave a flipper down and let a falling ball bounce off it to the other flipper.",
+  "why": "Doing nothing is often the best move. A ball dropping onto a lowered flipper usually bounces across to the other side, where you can catch it. Flipping at it instead sends it somewhere random. The glossary calls this a [[bounce-pass]].",
+  "steps": [
+    { "key": "incoming", "text": "A ball drops toward the tip of your right flipper. Keep both flippers down." },
+    { "key": "bounce", "text": "The ball hits the lowered flipper and bounces up and across toward the left flipper." },
+    { "key": "catch", "text": "Raise the left flipper as the ball arrives and [[cradle]] it." }
+  ],
+  "mistakes": [
+    { "problem": "You flip and the ball flies off somewhere wild.", "fix": "Train yourself to keep both buttons still when the ball drops from above onto a flipper tip." },
+    { "problem": "The ball bounces straight down the middle.", "fix": "It happens. Bounces off the very tip are risky. A small forward [[nudge]] as it bounces can help (see Nudging)." }
+  ],
+  "animation": { "rig": "flipper-rig", "script": "dead-bounce" },
+  "related": ["drop-catch", "post-pass", "nudge-timing"],
+  "source": "general knowledge",
+  "confidence": "high",
+  "verified": null
+}

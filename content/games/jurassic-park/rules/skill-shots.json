@@ -1,0 +1,57 @@
+{
+  "section": "skill-shots",
+  "title": "Skill shots",
+  "codeVersion": "1.16.0",
+  "intro": "Every ball starts with a chance at free points and extra [[ball-save]] time. Jurassic Park's [[skill-shot]] isn't one shot: it's a chain of four, and each link is worth more than the last.",
+  "entries": [
+    {
+      "id": "skill-shot-chain",
+      "title": "The four-shot chain",
+      "level": "beginner",
+      "summary": "After a full plunge, make the T-Rex ramp, then the Pteranodon ramp, then the Tower, then the right orbit.",
+      "steps": [
+        { "shot": "left-ramp", "text": "Full plunge: the ball comes down to your right flipper. Shoot the T-Rex ramp for the base award (2M on ball 1)." },
+        { "shot": "right-ramp", "text": "The ball returns to your left flipper. Shoot the Pteranodon ramp for 2x the base (Super Skill Shot)." },
+        { "shot": "left-halfpipe", "text": "The Pteranodon ramp feeds the upper flipper. Hit the Tower from there for 4x (Double Super)." },
+        { "shot": "right-orbit", "text": "The Tower drops the ball to your left flipper. Shoot the right orbit for 6x (Ultra Super)." }
+      ],
+      "rewards": [
+        "Each shot in the chain adds 3 seconds of [[ball-save]].",
+        "Finishing all four lights Escape at the left outlane.",
+        "Any skill shot raises next ball's base value by 1M."
+      ],
+      "watchOut": "While the chain is lit, these shots won't start modes you qualified on the last ball. They still collect lit CHAOS letters and Rescues, and the Extra Ball at the right ramp.",
+      "shots": ["left-ramp", "right-ramp", "left-halfpipe", "right-orbit"],
+      "coachNote": "The chain flows naturally: each shot hands the ball to the flipper that makes the next one. Learn it as one move.",
+      "source": "rulesheet",
+      "confidence": "high",
+      "verified": null
+    },
+    {
+      "id": "secret-skill-shots",
+      "title": "Secret skill shots",
+      "level": "intermediate",
+      "summary": "Plunge softly so the ball drops onto a lower flipper, then make one of these shots straight away.",
+      "options": [
+        { "shot": "control-room-lane", "award": "6M + 3 s ball save" },
+        { "shot": "right-orbit", "award": "8M + 3 s ball save" },
+        { "shot": "pops", "award": "10M + 3 s ball save (pops standup)" },
+        { "shot": "pops", "from": "right-flipper", "award": "20M + 12 s ball save + bigger Amber value" }
+      ],
+      "shots": ["control-room-lane", "right-orbit", "pops"],
+      "source": "rulesheet",
+      "confidence": "high",
+      "verified": null
+    },
+    {
+      "id": "mxv-skill-shot",
+      "title": "MXV skill shot",
+      "level": "advanced",
+      "summary": "In the chain, hit the upper loop from the upper flipper right before the Tower. The Tower then scores 8x instead of 4x, plus a 2-way [[combo]].",
+      "shots": ["right-ramp", "left-orbit", "left-halfpipe"],
+      "source": "rulesheet",
+      "confidence": "high",
+      "verified": null
+    }
+  ]
+}

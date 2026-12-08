@@ -1,0 +1,865 @@
+{
+  "game": "jurassic-park",
+  "appliesTo": [
+    "pro",
+    "premium",
+    "le"
+  ],
+  "note": "Base shot map for every variant. Pro/Premium/LE differences are in each shot's variantNotes.",
+  "codeVersion": "1.16.0",
+  "sources": {
+    "manual": "reference/stern/JurassicPark_Pro_manual.pdf (500-55M1-01): switch table p14-17, switch figure 3.3.1 p16, light table p18-22, light figure 3.4.1 p19",
+    "rulesheet": "reference/tiltforums/jurassic-park-rulesheet.md (code 1.16)",
+    "video": "Pinball Pursuit, 'Jurassic Park Tutorial - Pinball Guide', https://www.youtube.com/watch?v=83v_tG1UWZY (shot rundown 0:45-2:46). Its overlay labels the right orbit 'Left Orbit' by mistake; the narration says right orbit.",
+    "video2": "Flip N Out Pinball, 'Jurassic Park Pinball Tutorial (2025)', https://www.youtube.com/watch?v=i7_19tTgprQ. Shots and layout 0:56-5:23, with yellow drawings of each shot path. Filmed on a Premium; shot geometry is shared with the Pro."
+  },
+  "coordinates": "x/y are 0-1 across the playfield (0,0 = top-left, looking down from the player's position), taken from the arrow-insert positions in manual figure 3.4.1. They are approximate and will be re-aligned to the real playfield photo.",
+  "confidence": "high = names and position both match manual and rulesheet; medium = position certain, rulesheet nickname inferred; low = role unclear, needs a check on the real machine",
+  "flippers": [
+    {
+      "id": "left-flipper",
+      "name": "Left flipper",
+      "switches": [
+        9,
+        11
+      ],
+      "pos": {
+        "x": 0.38,
+        "y": 0.83
+      },
+      "photoPos": {
+        "x": 0.416,
+        "y": 0.726
+      },
+      "shots": [
+        "right-ramp",
+        "right-orbit",
+        "right-halfpipe",
+        "spinner",
+        "pops (Smart Missile)",
+        "left-ramp (backhand)"
+      ]
+    },
+    {
+      "id": "right-flipper",
+      "name": "Right flipper",
+      "switches": [
+        10,
+        12
+      ],
+      "pos": {
+        "x": 0.62,
+        "y": 0.83
+      },
+      "photoPos": {
+        "x": 0.591,
+        "y": 0.726
+      },
+      "shots": [
+        "left-ramp",
+        "control-room-lane",
+        "spinner",
+        "supply-drop-target (graze)"
+      ]
+    },
+    {
+      "id": "upper-right-flipper",
+      "name": "Upper right flipper",
+      "switches": [
+        14,
+        24
+      ],
+      "pos": {
+        "x": 0.86,
+        "y": 0.48
+      },
+      "notes": "Mid-playfield on the right. Fed by the right ramp, right orbit, spinner, upper loop and pops. Used mainly for the Tower and the upper loop.",
+      "photoPos": {
+        "x": 0.752,
+        "y": 0.42
+      },
+      "shots": [
+        "left-halfpipe",
+        "left-orbit",
+        "supply-drop-target"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "control-room-lane",
+      "name": "Control Room lane",
+      "aka": [
+        "“C” shot",
+        "Control Room"
+      ],
+      "kind": "lane",
+      "pos": {
+        "x": 0.12,
+        "y": 0.54
+      },
+      "manual": {
+        "switches": [
+          37
+        ],
+        "lights": [
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ],
+        "drivers": [
+          15
+        ]
+      },
+      "does": [
+        "Starts Control Room modes when lit",
+        "C in CHAOS",
+        "Rescue shot",
+        "Secret skill shot (6M)"
+      ],
+      "confidence": "high",
+      "notes": "Far-left lane ending at the Control Room target; small and tricky. Up-post (driver 15) can hold the ball. Video confirms it is the C shot.",
+      "photoPos": {
+        "x": 0.238,
+        "y": 0.47
+      },
+      "shotFrom": [
+        "right-flipper"
+      ],
+      "videoRefs": [
+        "video2 1:20-1:28 (drawn 1:22)"
+      ]
+    },
+    {
+      "id": "raptor-pen",
+      "name": "Raptor Pen",
+      "aka": [
+        "Raptor Pit",
+        "dead-end lane"
+      ],
+      "kind": "target-bank",
+      "pos": {
+        "x": 0.18,
+        "y": 0.44
+      },
+      "manual": {
+        "switches": [
+          38,
+          39,
+          40,
+          41
+        ],
+        "lights": [
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          163
+        ]
+      },
+      "does": [
+        "Weakens the electric fence toward Raptor Tri-Ball",
+        "Raptor Rampage jackpots",
+        "2x jackpots after all three targets + dead-end lane"
+      ],
+      "confidence": "high",
+      "variantNotes": {
+        "pro": "Cannot lock or trap balls. Hitting the pen counts where Premium/LE would lock."
+      },
+      "photoPos": {
+        "x": 0.283,
+        "y": 0.387
+      },
+      "notes": "A gate is up by default; hits lower it. Behind the gate are two targets plus a back target. (On Premium/LE the gate rises again to capture the ball; the Pro can't trap balls.)",
+      "videoRefs": [
+        "video2 1:30-1:48"
+      ]
+    },
+    {
+      "id": "left-halfpipe",
+      "name": "Tower shot",
+      "aka": [
+        "left halfpipe",
+        "side ramp",
+        "Tower"
+      ],
+      "kind": "ramp",
+      "pos": {
+        "x": 0.3,
+        "y": 0.34
+      },
+      "manual": {
+        "switches": [
+          60
+        ],
+        "lights": [
+          61,
+          62,
+          63,
+          64,
+          164
+        ]
+      },
+      "does": [
+        "Tower Awards (count of side ramp shots)",
+        "Super Tranquilizer",
+        "Spinner +100K",
+        "Rescue shot",
+        "Skill shot sequence (3rd shot)"
+      ],
+      "confidence": "high",
+      "notes": "A quick 180 from the upper right flipper; the ball comes back down the left wireform to the left inlane and flipper. Sits just above the Raptor Pen.",
+      "feedsTo": "left-flipper",
+      "shotFrom": [
+        "upper-right-flipper"
+      ],
+      "photoPos": {
+        "x": 0.368,
+        "y": 0.306
+      },
+      "videoRefs": [
+        "video2 1:57-2:03"
+      ]
+    },
+    {
+      "id": "left-halfpipe-target",
+      "name": "Supply Drop target 1 (beside the Tower)",
+      "kind": "standup",
+      "pos": {
+        "x": 0.26,
+        "y": 0.28
+      },
+      "manual": {
+        "switches": [
+          61
+        ],
+        "lights": [
+          66
+        ]
+      },
+      "does": [
+        "One of the three small Supply Drop targets; hit all three to light the Supply Drop"
+      ],
+      "confidence": "high",
+      "notes": "Circled as supply drop target 1 of 3 in video2 at 2:07-2:13.",
+      "photoPos": {
+        "x": 0.342,
+        "y": 0.259
+      },
+      "videoRefs": [
+        "video2 2:05-2:13"
+      ]
+    },
+    {
+      "id": "supply-drop-target",
+      "name": "Supply Drop target",
+      "aka": [
+        "large standup near the side ramp"
+      ],
+      "kind": "standup",
+      "pos": {
+        "x": 0.34,
+        "y": 0.39
+      },
+      "manual": {
+        "switches": [
+          42
+        ],
+        "lights": [
+          58
+        ]
+      },
+      "does": [
+        "Collects Supply Drop / Super Supply Drop mystery awards"
+      ],
+      "confidence": "high",
+      "notes": "The big standup. Hit it from the upper right flipper, or graze it from the right flipper. Collects a Supply Drop once the three small Supply Drop targets are done.",
+      "photoPos": {
+        "x": 0.394,
+        "y": 0.346
+      },
+      "shotFrom": [
+        "upper-right-flipper",
+        "right-flipper (graze)"
+      ],
+      "videoRefs": [
+        "video2 1:48-1:56, 2:13"
+      ]
+    },
+    {
+      "id": "left-orbit",
+      "name": "Left orbit",
+      "aka": [
+        "upper loop"
+      ],
+      "kind": "orbit",
+      "pos": {
+        "x": 0.245,
+        "y": 0.25
+      },
+      "manual": {
+        "switches": [
+          62,
+          63
+        ],
+        "lights": [
+          68,
+          69,
+          70
+        ],
+        "drivers": [
+          14
+        ]
+      },
+      "does": [
+        "Loop Awards count",
+        "Combos"
+      ],
+      "confidence": "high",
+      "notes": "The upper loop: from the upper right flipper, around the top of the playfield and back to the upper right flipper. Repeatable, but very fast.",
+      "shotFrom": [
+        "upper-right-flipper"
+      ],
+      "photoPos": {
+        "x": 0.333,
+        "y": 0.236
+      },
+      "feedsTo": "upper-right-flipper",
+      "videoRefs": [
+        "video2 2:13-2:21"
+      ]
+    },
+    {
+      "id": "left-ramp",
+      "name": "T-Rex ramp",
+      "kind": "ramp",
+      "pos": {
+        "x": 0.33,
+        "y": 0.25
+      },
+      "manual": {
+        "switches": [
+          59
+        ],
+        "lights": [
+          73,
+          74,
+          75,
+          76,
+          77,
+          130,
+          131,
+          172
+        ],
+        "drivers": [
+          8
+        ]
+      },
+      "does": [
+        "Advance Paddock when lit",
+        "Starts T-Rex modes when lit",
+        "H in CHAOS",
+        "Spinner +15K",
+        "Rescue shot",
+        "Skill shot sequence (1st shot)"
+      ],
+      "confidence": "high",
+      "notes": "Often called the most important shot in the game. Returns to the left flipper, where an up-post (driver 8) holds the ball during paddock and T-Rex intros.",
+      "variantNotes": {
+        "pro": "The up-post holds the ball; on Premium/LE the animatronic T-Rex eats it instead."
+      },
+      "aka": [
+        "left ramp",
+        "“H” shot"
+      ],
+      "feedsTo": "left-flipper",
+      "photoPos": {
+        "x": 0.39,
+        "y": 0.236
+      },
+      "shotFrom": [
+        "right-flipper",
+        "left-flipper (backhand, easier on Pro)"
+      ],
+      "videoRefs": [
+        "video2 2:21-2:30"
+      ]
+    },
+    {
+      "id": "spinner",
+      "name": "Spitter spinner",
+      "kind": "spinner",
+      "pos": {
+        "x": 0.43,
+        "y": 0.28
+      },
+      "manual": {
+        "switches": [
+          57
+        ],
+        "lights": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          171
+        ]
+      },
+      "does": [
+        "Collects spinner value (30K base, up to 225K per spin)",
+        "Super Spinner",
+        "Rescue shot"
+      ],
+      "confidence": "high",
+      "aka": [
+        "center spinner"
+      ],
+      "feedsTo": "upper-right-flipper",
+      "notes": "Straight up the middle, makeable from either flipper. The ball carries over to the right and comes back to the upper right flipper.",
+      "photoPos": {
+        "x": 0.456,
+        "y": 0.259
+      },
+      "shotFrom": [
+        "left-flipper",
+        "right-flipper"
+      ],
+      "videoRefs": [
+        "video2 2:46-2:57"
+      ]
+    },
+    {
+      "id": "truck",
+      "name": "JP truck (Newton ball)",
+      "aka": [
+        "truck",
+        "Jeep"
+      ],
+      "kind": "toy",
+      "pos": {
+        "x": 0.54,
+        "y": 0.28
+      },
+      "manual": {
+        "switches": [
+          31,
+          32
+        ],
+        "lights": [
+          91,
+          93,
+          94,
+          96,
+          97
+        ]
+      },
+      "does": [
+        "3 hits start the T-Rex hurry-up",
+        "Every 4 hits after lights a T-Rex mode",
+        "Switches paddock path left/right",
+        "Alternates Super Spinner / Smart Missile"
+      ],
+      "confidence": "high",
+      "notes": "A stationary ball with a second ball behind it; hits swing the truck. The truck's direction picks the left or right paddock path and can block one Set Trap target.",
+      "photoPos": {
+        "x": 0.53,
+        "y": 0.259
+      },
+      "videoRefs": [
+        "video2 2:57-3:43"
+      ]
+    },
+    {
+      "id": "set-trap-left",
+      "name": "Set Trap target (left)",
+      "kind": "standup",
+      "pos": {
+        "x": 0.5,
+        "y": 0.2
+      },
+      "manual": {
+        "switches": [
+          56
+        ],
+        "lights": [
+          90,
+          91
+        ]
+      },
+      "does": [
+        "Set the trap in Paddocks",
+        "Supply Drop target 2 of 3"
+      ],
+      "confidence": "high",
+      "photoPos": {
+        "x": 0.503,
+        "y": 0.197
+      },
+      "notes": "Behind the truck. The truck's direction can block it. Also one of the three small Supply Drop targets.",
+      "videoRefs": [
+        "video2 2:07-2:13, 3:30-3:43"
+      ]
+    },
+    {
+      "id": "set-trap-right",
+      "name": "Set Trap target (right)",
+      "kind": "standup",
+      "pos": {
+        "x": 0.65,
+        "y": 0.27
+      },
+      "manual": {
+        "switches": [
+          55
+        ],
+        "lights": [
+          98,
+          99
+        ]
+      },
+      "does": [
+        "Set the trap in Paddocks",
+        "Supply Drop target 3 of 3"
+      ],
+      "confidence": "high",
+      "photoPos": {
+        "x": 0.603,
+        "y": 0.251
+      },
+      "notes": "Behind the truck. The truck's direction can block it. Also one of the three small Supply Drop targets.",
+      "videoRefs": [
+        "video2 2:07-2:13, 3:30-3:43"
+      ]
+    },
+    {
+      "id": "pops",
+      "name": "Missile shot and pops",
+      "kind": "bumpers",
+      "pos": {
+        "x": 0.72,
+        "y": 0.17
+      },
+      "manual": {
+        "switches": [
+          34,
+          35,
+          48,
+          49,
+          50
+        ],
+        "lights": [
+          102,
+          103,
+          104,
+          174,
+          175,
+          176
+        ]
+      },
+      "does": [
+        "Pops standup starts Chaos Multiball after CHAOS",
+        "Pops standup fires Smart Missile",
+        "Amber Bonus",
+        "Secret skill shot (10M, or 20M from the right flipper)"
+      ],
+      "confidence": "high",
+      "aka": [
+        "Smart Missile shot",
+        "pops standup",
+        "Amber pops"
+      ],
+      "notes": "Smart Missile: after the T-Rex ramp, the ball is held at the left inlane and you get one shot from the left flipper to thread it just right of the truck into the pops and the missile target. The truck needs to be out of the way. Balls leaving the pops feed the upper right flipper. A post can drop shots into the pops.",
+      "photoPos": {
+        "x": 0.648,
+        "y": 0.175
+      },
+      "shotFrom": [
+        "left-flipper"
+      ],
+      "feedsTo": "upper-right-flipper",
+      "videoRefs": [
+        "video2 3:47-4:22"
+      ]
+    },
+    {
+      "id": "right-ramp",
+      "name": "Pteranodon ramp",
+      "kind": "ramp",
+      "pos": {
+        "x": 0.71,
+        "y": 0.36
+      },
+      "manual": {
+        "switches": [
+          54
+        ],
+        "lights": [
+          107,
+          108,
+          109,
+          110,
+          111,
+          133,
+          134
+        ]
+      },
+      "does": [
+        "Pteranodon Attack (4 shots)",
+        "A in CHAOS",
+        "Spinner +50K",
+        "Extra Ball when lit",
+        "Rescue shot",
+        "Skill shot sequence (2nd shot)"
+      ],
+      "confidence": "high",
+      "aka": [
+        "right ramp",
+        "“A” shot"
+      ],
+      "notes": "Helixes down at the top right and feeds the upper right flipper, not the lower flippers.",
+      "photoPos": {
+        "x": 0.646,
+        "y": 0.322
+      },
+      "shotFrom": [
+        "left-flipper"
+      ],
+      "feedsTo": "upper-right-flipper",
+      "videoRefs": [
+        "video2 4:32-4:44"
+      ]
+    },
+    {
+      "id": "right-orbit",
+      "name": "Right orbit",
+      "aka": [
+        "right loop",
+        "“O” shot"
+      ],
+      "kind": "orbit",
+      "pos": {
+        "x": 0.78,
+        "y": 0.32
+      },
+      "manual": {
+        "switches": [
+          52,
+          53
+        ],
+        "lights": [
+          114,
+          115,
+          116,
+          117,
+          118
+        ]
+      },
+      "does": [
+        "O in CHAOS",
+        "Loop Awards count",
+        "Rescue shot",
+        "Secret skill shot (8M)",
+        "Skill shot sequence (4th shot)"
+      ],
+      "confidence": "high",
+      "notes": "Tight and challenging. Goes around the top on the upper loop path and comes back to the upper right flipper.",
+      "photoPos": {
+        "x": 0.692,
+        "y": 0.29
+      },
+      "shotFrom": [
+        "left-flipper"
+      ],
+      "feedsTo": "upper-right-flipper",
+      "videoRefs": [
+        "video2 4:44-4:59"
+      ]
+    },
+    {
+      "id": "right-halfpipe",
+      "name": "Helicopter ramp",
+      "aka": [
+        "right halfpipe",
+        "Helipad",
+        "180 ramp",
+        "“S” shot"
+      ],
+      "kind": "ramp",
+      "pos": {
+        "x": 0.85,
+        "y": 0.5
+      },
+      "manual": {
+        "switches": [
+          29
+        ],
+        "lights": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          136,
+          166
+        ]
+      },
+      "does": [
+        "Helipad: needed to capture in harder Paddocks",
+        "S in CHAOS",
+        "Spinner +30K",
+        "Rescue shot"
+      ],
+      "confidence": "high",
+      "notes": "A 180 ramp with the helicopter beside it. Comes back down to the right inlane and flipper. The plunge also goes up this way and drops to the right flipper.",
+      "feedsTo": "right-flipper",
+      "photoPos": {
+        "x": 0.746,
+        "y": 0.436
+      },
+      "shotFrom": [
+        "left-flipper"
+      ],
+      "videoRefs": [
+        "video2 4:59-5:15"
+      ]
+    },
+    {
+      "id": "lite-2x-target",
+      "name": "Light 2x Scoring standup",
+      "kind": "standup",
+      "pos": {
+        "x": 0.78,
+        "y": 0.59
+      },
+      "manual": {
+        "switches": [
+          28
+        ],
+        "lights": [
+          127,
+          162
+        ]
+      },
+      "does": [
+        "Starts 2x scoring for 45 s after a Supply Drop"
+      ],
+      "confidence": "medium",
+      "photoPos": {
+        "x": 0.7,
+        "y": 0.512
+      }
+    },
+    {
+      "id": "lite-escape-target",
+      "name": "Light Escape target",
+      "kind": "standup",
+      "pos": {
+        "x": 0.1,
+        "y": 0.59
+      },
+      "manual": {
+        "switches": [
+          27
+        ],
+        "lights": [
+          43
+        ]
+      },
+      "does": [
+        "Lights Escape at the left outlane"
+      ],
+      "confidence": "high",
+      "photoPos": {
+        "x": 0.222,
+        "y": 0.512
+      },
+      "videoRefs": [
+        "video2 1:03-1:09"
+      ]
+    }
+  ],
+  "lanes": [
+    {
+      "id": "left-outlane",
+      "name": "Escape outlane (left)",
+      "switches": [
+        1
+      ],
+      "lights": [
+        11
+      ],
+      "does": [
+        "Ball save when Escape is lit; relight it at the Light Escape target"
+      ]
+    },
+    {
+      "id": "left-inlane",
+      "name": "Left inlane",
+      "switches": [
+        2
+      ],
+      "lights": [
+        12
+      ],
+      "does": [
+        "Smart Missile when lit"
+      ],
+      "notes": "An up-post here holds the ball after the T-Rex ramp for paddock/T-Rex intros and Smart Missile."
+    },
+    {
+      "id": "right-inlane",
+      "name": "Right inlane",
+      "switches": [
+        5
+      ],
+      "lights": [
+        14
+      ],
+      "does": [
+        "Super Spinner when lit"
+      ]
+    },
+    {
+      "id": "right-outlane",
+      "name": "Right outlane",
+      "switches": [
+        6
+      ],
+      "lights": [
+        15
+      ]
+    },
+    {
+      "id": "shooter-lane",
+      "name": "Shooter lane",
+      "switches": [
+        22
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Which flipper makes the Raptor Pen shot? (not drawn in either video; likely the right flipper)",
+    "Fine-tune insert positions on the photo before drawing ball paths"
+  ],
+  "photo": {
+    "file": "reference/stern/JurassicPark-Pro-Playfield.webp",
+    "source": "https://www.sternpinball.com/wp-content/uploads/2019/07/JurassicPark-Pro-Playfield.webp",
+    "size": [
+      2240,
+      3772
+    ],
+    "note": "photoPos is 0-1 across the whole photo (including cabinet), from a perspective fit of manual figure 3.4.1 to the photo; checked against the truck and Shoot Again insert (within ~1% of image size)."
+  }
+}

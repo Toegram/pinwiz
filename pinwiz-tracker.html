@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinWiz Build Tracker</title>
+<meta name="claude:search" content="Progress tracker for building PinWiz, a free pinball tips and rules app for players of real machines. Shows the six build phases as glowing playfield insert lights on a dot-matrix display, task checklists per phase, locked-in decisions, the asset checklist, and known risks. Styled like an orange pinball DMD score display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday project tracker, warm and a little playful
+   IDEA a pinball machine's dot-matrix display and playfield insert lights; phases light up like modes
+   PICTURE a full-width DMD panel with overall progress and six arrow inserts, current one flashing
+   COLOUR fixed night palette: warm black ground, plasma orange DMD, cream text, dim ember for unlit
+   TYPE DotGothic16 for display + IBM Plex Sans for text
+   LAYOUT DMD band across the top; then phases (left) beside decisions and assets (right); one column on phones */
+:root{color-scheme:dark;--bg:#0d0907;--panel:#16100c;--line:#2e2017;--ink:#f4e8dc;--mute:#b49c88;--dmd:#ff7a1a;--dim:#3d2213;--cream:#ffe3b8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.dmdt{font-family:"DotGothic16",monospace;font-weight:400}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;color:var(--dmd);text-shadow:0 0 12px rgba(255,122,26,.45)}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px;color:var(--dmd)}
+h3{font-size:17px;margin:0;font-weight:700}
+.dmd{background:#120904;border:3px solid #241409;border-radius:10px;padding:clamp(18px,3vw,32px);position:relative;overflow:hidden;box-shadow:inset 0 0 40px #000}
+.dmd::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(0,0,0,0) 55%,#120904 60%);background-size:4px 4px;pointer-events:none;opacity:.9}
+.dmd>*{position:relative}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.sub{font-family:"DotGothic16",monospace;color:var(--dmd);font-size:20px;opacity:.85}
+.score{font-family:"DotGothic16",monospace;color:var(--dmd);font-size:clamp(40px,8vw,72px);line-height:1;text-shadow:0 0 14px rgba(255,122,26,.5);white-space:nowrap}
+.score small{font-size:.35em;opacity:.8}
+.meter{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px;margin:18px 0 6px}
+.meter i{height:12px;border-radius:2px;background:var(--dim)}
+.meter i.on{background:var(--dmd);box-shadow:0 0 6px rgba(255,122,26,.6)}
+.inserts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
+.ins{text-align:center;color:var(--mute);font-size:14px;line-height:1.3;text-decoration:none}
+.ins svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto 6px}
+.ins b{display:block;font-family:"DotGothic16",monospace;font-weight:400;color:var(--cream);font-size:15px}
+.ins.cur b{color:var(--dmd)}
+@keyframes flash{50%{opacity:.25}}
+.ins.cur .lamp{animation:flash 1.1s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){.ins.cur .lamp{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.d-done{background:var(--dmd)}.d-doing{background:var(--dmd);outline:2px solid var(--cream);outline-offset:1px}.d-todo{background:var(--dim)}.d-you{background:var(--cream)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.phase.cur{border-color:var(--dmd)}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.ph .n{font-family:"DotGothic16",monospace;color:var(--dmd);font-size:15px;white-space:nowrap}
+.ph p{margin:2px 0 0;color:var(--mute);font-size:14px;flex-basis:100%}
+ul.t{list-style:none;margin:10px 0 0;padding:0}
+ul.t li{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
+ul.t li .dot{transform:translateY(1px)}
+ul.t li.done{color:var(--mute)}
+.tag{font-size:13px;color:var(--cream);border:1px solid #5a4330;border-radius:999px;padding:0 8px;margin-left:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:13px;border-top:0}
+td:first-child{color:var(--cream);font-weight:600;width:38%}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:22px}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.risk li{margin-bottom:8px}
+.risk{padding-left:18px;margin:0}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.inserts{grid-template-columns:repeat(3,minmax(0,1fr))}.meter{grid-template-columns:repeat(20,minmax(0,1fr))}.meter i:nth-child(n+21){display:none}td:first-child{width:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="dmd" aria-label="Overall progress display">
+   <div class="top">
+    <div>
+     <h1>PinWiz build tracker</h1>
+     <div class="sub" id="curline"></div>
+    </div>
+    <div class="score" id="score"></div>
+   </div>
+   <div class="meter" id="meter" aria-hidden="true"></div>
+   <nav class="inserts" id="inserts" aria-label="Phases"></nav>
+  </div>
+  <div class="legend">
+   <span><i class="dot d-done"></i>Done</span>
+   <span><i class="dot d-doing"></i>In progress</span>
+   <span><i class="dot d-todo"></i>To do</span>
+   <span><i class="dot d-you"></i>Waiting on you</span>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="wrap grid">
+  <section aria-label="Phases and tasks">
+   <h2>Phases</h2>
+   <div id="phases"></div>
+  </section>
+  <aside>
+   <div class="box">
+    <h2>Decisions locked</h2>
+    <table class="stack"><thead><tr><th>Topic</th><th>Decision</th></tr></thead><tbody id="decisions"></tbody></table>
+   </div>
+   <div class="box">
+    <h2>Assets from you</h2>
+    <ul class="t" id="assets"></ul>
+    <p class="note">Photos are used as tracing and overlay references. Videos are used to check ball paths and timing.</p>
+   </div>
+   <div class="box">
+    <h2>Risks to watch</h2>
+    <ul class="risk">
+     <li><b>Hosted link is public.</b> A free static host makes the app reachable by anyone with the link. Fine for personal use; keep the link to yourself, or run it locally.</li>
+     <li><b>If the App Store comes back into play.</b> Stern's photo and artwork would then need replacing, and Apple rejects apps that are only a wrapped website. Shots sit on a separate layer, so swapping the photo won't break them.</li>
+     <li><b>Code updates change rules.</b> Every rule carries the code version it was checked against and a "last verified" date.</li>
+    </ul>
+   </div>
+  </aside>
+ </div>
+</main>
+
+<footer class="band" style="padding-top:0">
+ <div class="wrap">Updated 8 December 2026: Jurassic Park code v1.16.0 confirmed on Stern's site, the Pro service manual downloaded, the community rulesheet (code 1.16) saved, the JP Pro shot map drafted, aligned to Stern's playfield photo and completed from two tutorial videos. Scope is now personal use. Phase 1 app running locally: shell, glossary, flipper rig, 7 Flipper Control and 3 Nudging tips. Phase 0 design canvas at <a href="https://claude.ai/artifact/G5fnSWMrgjrQBvXpmBwja8" style="color:#ff7a1a">PinWiz Style &amp; Wireframes</a>. Claude updates this page as work moves forward. PinWiz is not affiliated with Stern Pinball or Universal.</div>
+</footer>
+
+<script>
+{
+const phases=[
+ {n:0,name:"Content & design",short:"Plan",about:"Lock decisions, gather assets, define how content is structured, and set the DMD visual style.",tasks:[
+  ["Initial plan and app structure","done"],
+  ["Answer open questions and lock decisions","done"],
+  ["Build this progress tracker","done"],
+  ["Core reference assets: manual, rulesheet, photo, two videos","done"],
+  ["Confirm the latest Jurassic Park Pro code version (v1.16.0)","done"],
+  ["Map JP Pro shots from the manual (17 shots, 3 flippers)","done"],
+  ["Confirm shot names and flow (answered by tutorial video)","done"],
+  ["Flipper-to-shot and return paths (answered by Flip N Out video)","done"],
+  ["Supply Drop targets identified (answered by Flip N Out video)","done"],
+  ["Content format with worked examples (docs/content-format.md)","done"],
+  ["DMD retro style guide: colors, type, components","done"],
+  ["Wireframes: 5 phone screens + desktop shot map","done"],
+  ["Glossary: 77 general + 20 Jurassic Park terms","done"]]},
+ {n:1,name:"App shell + General Tips",short:"Shell",about:"A working app on a free host with navigation, glossary and the first animated techniques.",tasks:[
+  ["Project setup as an installable web app (PWA)","done"],
+  ["Deploy to a free static host with a test link","you"],
+  ["Bottom tabs on phone, sidebar on desktop","done"],
+  ["Searchable glossary linked from every page","done"],
+  ["Animated flipper-and-ball rig with slow-mo and step-through","done"],
+  ["Flipper Control: cradle, post pass, drop catch, dead bounce, tap pass, live catch, aiming","done"],
+  ["Nudging: basics and tilt warnings, forward nudge, outlane save","done"],
+  ["Nudging extras: slap save, death save","todo"],
+  ["Machine Anatomy and Rules Concepts pages","todo"]]},
+ {n:2,name:"Jurassic Park Pro guide",short:"JP Pro",about:"Shot map on the playfield photo, full rules, and coaching strategy.",tasks:[
+  ["Prepare the playfield photo and trace the shot overlay","todo"],
+  ["Interactive shot map with animated ball paths","todo"],
+  ["Skill shots","todo"],
+  ["Modes, multiballs and wizard modes","todo"],
+  ["Strategy from beginner to advanced","todo"],
+  ["Your check against the real machine","you"]]},
+ {n:3,name:"Polish",short:"Polish",about:"Make it feel like a finished app.",tasks:[
+  ["Works fully offline","todo"],
+  ["Search across tips, rules and glossary","todo"],
+  ["Desktop layout pass","todo"],
+  ["Accessibility and performance pass","todo"]]},
+ {n:4,name:"JP Premium & LE",short:"Prem/LE",about:"Added as variant data on top of the Pro base.",tasks:[
+  ["Premium and LE feature differences","todo"],
+  ["Premium/LE-only shots and toys","todo"],
+  ["“Differences from Pro” view","todo"]]},
+ {n:5,name:"On your phone",short:"Phone",about:"Personal use: install it on your iPhone home screen and use it at the machine. The App Store is optional and not planned.",tasks:[
+  ["App icon and home-screen install (PWA)","todo"],
+  ["Test offline at the machine","you"],
+  ["Optional later: wrap for the App Store","todo"]]}
+];
+const decisions=[
+ ["Price","Free"],
+ ["Accounts and saving","None in v1. It works like a rulebook. Personal notes may come later."],
+ ["Tone","Friendly coach. Technical terms are used and explained, and it stays beginner friendly."],
+ ["Visual style","DMD retro: orange dot-matrix on black"],
+ ["Use","Personal, local use to improve your own play. App Store not planned."],
+ ["Playfield images","Stern's official top-down photo, with shots as an overlay layer"],
+ ["Rules content","Claude drafts from the manual, rulesheet and research; you verify"],
+ ["Rules version","v1.16.0, the latest release (Pro, Premium and LE all share it). Each rule shows its version."],
+ ["Animations","Animated diagrams plus your real slow-mo clips"],
+ ["Platforms","Web app on phone and desktop, installable to the iPhone home screen"],
+ ["Hosting while building","Free static host such as GitHub Pages, Netlify or Vercel"],
+ ["Apple Developer account","Not needed"],
+ ["First game","Stern Jurassic Park Pro, then Premium and LE"]
+];
+const assets=[
+ ["Stern Jurassic Park Pro service manual (PDF) — downloaded by Claude","done"],
+ ["Tilt Forums rulesheet (code 1.16) — saved by Claude","done"],
+ ["Full top-down playfield photo — Stern's official photo, downloaded by Claude","done"],
+ ["Close-ups of each shot area","you"],
+ ["Player's-eye photo from the flippers","you"],
+ ["Your strategy notes and favorite tips","you"],
+ ["Overhead gameplay video or stream links — two tutorials analysed","done"],
+ ["240fps slow-mo clips of flipper techniques and nudges","you"],
+ ["Pro vs Premium vs LE differences, if you know them","you"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label={done:"Done",doing:"In progress",todo:"To do",you:"Waiting on you"};
+const all=phases.flatMap(p=>p.tasks);
+const done=all.filter(t=>t[1]==="done").length;
+const pct=Math.round(done/all.length*100);
+const state=p=>p.tasks.every(t=>t[1]==="done")?"done":p.tasks.some(t=>t[1]==="done")?"cur":"off";
+const cur=phases.find(p=>state(p)!=="done")||phases[phases.length-1];
+document.getElementById("score").innerHTML=pct+"<small>%</small>";
+document.getElementById("curline").textContent="Phase "+cur.n+" · "+cur.name+" · "+done+" of "+all.length+" tasks done";
+document.getElementById("meter").innerHTML=Array.from({length:40},(_,i)=>'<i class="'+(i<Math.round(pct/2.5)?"on":"")+'"></i>').join("");
+const arrow=(fill,glow)=>'<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 6 L92 70 Q94 74 90 76 L58 76 L58 112 Q58 116 54 116 L46 116 Q42 116 42 112 L42 76 L10 76 Q6 74 8 70 Z" fill="#1c0f07" stroke="#4a2a16" stroke-width="3"/><path class="lamp" d="M50 16 L82 66 L52 66 L52 106 L48 106 L48 66 L18 66 Z" fill="'+fill+'" '+(glow?'style="filter:drop-shadow(0 0 6px #ff7a1a)"':'')+'/><path d="M50 18 L64 40 L50 34 Z" fill="#fff" opacity="'+(glow?.35:.08)+'"/></svg>';
+document.getElementById("inserts").innerHTML=phases.map(p=>{const s=p===cur?"cur":state(p);const lit=s!=="off";const pd=p.tasks.filter(t=>t[1]==="done").length;return '<a class="ins '+(p===cur?"cur":"")+'" href="#phase-'+p.n+'">'+arrow(lit?"#ff7a1a":"#3d2213",lit)+'<b>'+esc(p.short)+'</b>'+pd+'/'+p.tasks.length+'</a>'}).join("");
+document.getElementById("phases").innerHTML=phases.map(p=>{const pd=p.tasks.filter(t=>t[1]==="done").length;return '<article class="phase '+(p===cur?"cur":"")+'" id="phase-'+p.n+'"><div class="ph"><h3>Phase '+p.n+': '+esc(p.name)+'</h3><span class="n">'+pd+'/'+p.tasks.length+'</span><p>'+esc(p.about)+'</p></div><ul class="t">'+p.tasks.map(([t,s])=>{const st=(p===cur&&s==="todo"&&p.tasks.findIndex(x=>x[1]==="todo")===p.tasks.findIndex(x=>x[0]===t))?"doing":s;return '<li class="'+st+'"><i class="dot d-'+st+'" title="'+label[st]+'"></i><span>'+esc(t)+'</span>'+(st==="you"?'<span class="tag">You</span>':st==="doing"?'<span class="tag">Next</span>':'')+'</li>'}).join("")+'</ul></article>'}).join("");
+document.getElementById("decisions").innerHTML=decisions.map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join("");
+document.getElementById("assets").innerHTML=assets.map(([t,s])=>'<li><i class="dot d-'+s+'"></i><span>'+esc(t)+'</span></li>').join("");
+}
+</script>
+</body>
+</html>

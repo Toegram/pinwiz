@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop shot map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0d0907}
+a{color:inherit;text-decoration:none}a:hover{color:#ffe3b8}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #0d0907; color: #f4e8dc; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex">
+  <nav style="width: 240px; flex-shrink: 0; background: #120904; border-right: 1px solid #2e2017; padding: 22px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+    <div style="font-family: 'DotGothic16', monospace; font-size: 32px; color: #ff7a1a; text-shadow: 0 0 10px rgba(255,122,26,.5); padding: 0 10px 14px">PinWiz</div>
+    <a href="Home.dc.html" style="padding: 10px; border-radius: 8px; color: #d8c3b0">Home</a>
+    <span style="padding: 14px 10px 4px; font-size: 13px; color: #b49c88">General tips</span>
+    <a href="Technique.dc.html" style="padding: 8px 10px; border-radius: 8px; color: #d8c3b0">Flipper control</a>
+    <span style="padding: 8px 10px; color: #d8c3b0">Nudging</span>
+    <span style="padding: 8px 10px; color: #d8c3b0">Machine anatomy</span>
+    <span style="padding: 8px 10px; color: #d8c3b0">Rules concepts</span>
+    <span style="padding: 14px 10px 4px; font-size: 13px; color: #b49c88">Jurassic Park · Pro</span>
+    <span style="padding: 8px 10px; border-radius: 8px; background: #2a1608; color: #ff7a1a; font-weight: 600">Shot map</span>
+    <a href="Rules.dc.html" style="padding: 8px 10px; color: #d8c3b0">Skill shots</a>
+    <span style="padding: 8px 10px; color: #d8c3b0">Paddocks</span>
+    <span style="padding: 8px 10px; color: #d8c3b0">Multiballs</span>
+    <span style="padding: 8px 10px; color: #d8c3b0">Wizard modes</span>
+    <span style="padding: 8px 10px; color: #d8c3b0">Strategy</span>
+    <a href="Glossary.dc.html" style="margin-top: auto; padding: 10px; color: #d8c3b0">Glossary</a>
+  </nav>
+
+  <main style="flex-grow: 1; padding: 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 40px; line-height: 1.05; color: #ff7a1a">Shot map</h1>
+        <p style="margin: 4px 0 0; font-size: 14px; color: #b49c88">Jurassic Park Pro · code 1.16.0 · click a shot, or pick a flipper</p>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+          <button onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 24px; flex-grow: 1; min-height: 0">
+      <div style="position: relative; width: 520px; height: 660px; overflow: hidden; border-radius: 12px; border: 1px solid #2e2017; flex-shrink: 0">
+        <img src="/_blob/0c44cff423d68c2b5562be3e12b94490" alt="Jurassic Park Pro playfield" style="position: absolute; left: -111px; top: -125px; width: 743px; height: 1251px; max-width: none">
+        <sc-for list="{{shots}}" as="s" hint-placeholder-count="17">
+          <button onClick="{{s.pick}}" aria-label="{{s.n}}" style="{{s.style}}"></button>
+        </sc-for>
+      </div>
+
+      <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <div style="background: #16100c; border: 1px solid #ff7a1a; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+            <h2 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 30px; color: #ff7a1a">{{sel.n}}</h2>
+            <span style="font-size: 14px; color: #b49c88">{{sel.aka}}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 15px">
+            <div style="background: #0d0907; border-radius: 8px; padding: 10px 12px"><div style="font-size: 13px; color: #b49c88">Shoot it from</div>{{sel.from}}</div>
+            <div style="background: #0d0907; border-radius: 8px; padding: 10px 12px"><div style="font-size: 13px; color: #b49c88">Ball returns to</div>{{sel.to}}</div>
+          </div>
+          <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5">
+            <sc-for list="{{sel.does}}" as="d" hint-placeholder-count="3"><li>{{d}}</li></sc-for>
+          </ul>
+        </div>
+        <div style="background: #16100c; border: 1px solid #2e2017; border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 15px; font-weight: 700">Coach’s note</span>
+          <span style="font-size: 15px; line-height: 1.5; color: #d8c3b0">Learn where each shot sends the ball. On this game most shots feed the upper flipper or a lower flipper that sets up the next shot, so good players chain them instead of stopping.</span>
+        </div>
+        <div style="font-size: 13px; color: #b49c88">Sources: Stern manual, Tilt Forums rulesheet (1.16), Pinball Pursuit and Flip N Out tutorials.</div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'right-ramp', fl: 'all' }; }
+  renderVals() {
+    const L = 'left flipper', R = 'right flipper', U = 'upper flipper';
+    const D = [
+      ['control-room-lane','Control Room lane','“C” shot',23.8,47.0,[R],'—',['Starts Control Room modes when lit','C in CHAOS','Rescue shot']],
+      ['raptor-pen','Raptor Pen','dead-end lane',28.3,38.7,[],'—',['Weakens the fence toward Raptor Tri-Ball','On the Pro it can’t lock balls']],
+      ['left-halfpipe','Tower shot','side ramp',36.8,30.6,[U],L,['Tower Awards','Super Tranquilizer','Spinner +100K']],
+      ['left-halfpipe-target','Supply Drop target 1','',34.2,25.9,[],'—',['One of three small Supply Drop targets']],
+      ['supply-drop-target','Supply Drop target','big standup',39.4,34.6,[U,R],'—',['Collects Supply Drop mystery awards','Graze it from the right flipper']],
+      ['left-orbit','Upper loop','left orbit',33.3,23.6,[U],U,['Loop Awards','Combos','Repeatable but very fast']],
+      ['left-ramp','T-Rex ramp','“H” shot',39.0,23.6,[R,L],L,['Advance Paddock when lit','Starts T-Rex modes when lit','H in CHAOS']],
+      ['spinner','Spitter spinner','center',45.6,25.9,[L,R],U,['Collects spinner value (up to 225K a spin)','Super Spinner','Rescue shot']],
+      ['truck','JP truck','Newton ball',53.0,25.9,[],'—',['Spells T-REX for T-Rex events','Steers the paddock path left or right']],
+      ['set-trap-left','Set Trap target (left)','',50.3,19.7,[],'—',['Set the trap in Paddocks','Supply Drop target 2']],
+      ['set-trap-right','Set Trap target (right)','',60.3,25.1,[],'—',['Set the trap in Paddocks','Supply Drop target 3']],
+      ['pops','Missile shot + pops','Smart Missile',64.8,17.5,[L],U,['Fires Smart Missile','Starts Chaos Multiball after CHAOS','Amber Bonus']],
+      ['right-ramp','Pteranodon ramp','“A” shot',64.6,32.2,[L],U,['Pteranodon Attack after 4 shots','A in CHAOS','Extra Ball when lit']],
+      ['right-orbit','Right orbit','“O” shot',69.2,29.0,[L],U,['O in CHAOS','Loop Awards','The hardest shot in the game']],
+      ['right-halfpipe','Helicopter ramp','Helipad · “S”',74.6,43.6,[L],R,['Helipad: needed to capture in harder Paddocks','S in CHAOS','Spinner +30K']],
+      ['lite-2x-target','Light 2x Scoring','',70.0,51.2,[],'—',['Starts 2x scoring for 45 s after a Supply Drop']],
+      ['lite-escape-target','Light Escape target','',22.2,51.2,[],'—',['Lights Escape at the left outlane']]
+    ];
+    const W = 743, H = 1251, OX = -111, OY = -125, fl = this.state.fl;
+    const map = { left: L, right: R, upper: U };
+    const shots = D.map(d => {
+      const on = d[0] === this.state.sel;
+      const ok = fl === 'all' || d[5].indexOf(map[fl]) >= 0;
+      const size = on ? 30 : 22;
+      const x = d[3] / 100 * W + OX - size / 2, y = d[4] / 100 * H + OY - size / 2;
+      const look = on ? 'background: #ffe3b8; box-shadow: 0 0 0 4px #ff7a1a, 0 0 16px #ff7a1a;'
+        : ok ? 'background: #ff7a1a; box-shadow: 0 0 0 3px rgba(13,9,7,.7);' : 'background: rgba(61,34,19,.85); box-shadow: 0 0 0 2px rgba(13,9,7,.7);';
+      return { n: d[1], pick: () => this.setState({ sel: d[0] }),
+        style: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; width: ' + size + 'px; height: ' + size + 'px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; ' + look };
+    });
+    const s = D.find(d => d[0] === this.state.sel);
+    const F = [['all','All shots'],['left','Left flipper'],['right','Right flipper'],['upper','Upper flipper']];
+    return {
+      shots,
+      filters: F.map(f => ({ label: f[1], pick: () => this.setState({ fl: f[0] }),
+        style: 'min-height: 40px; padding: 0 14px; border-radius: 999px; font: 600 14px IBM Plex Sans, sans-serif; cursor: pointer; ' + (fl === f[0] ? 'background: #ff7a1a; color: #1a0c04; border: 0' : 'background: transparent; color: #d8c3b0; border: 1px solid #5a4330') })),
+      sel: { n: s[1], aka: s[2], from: s[5].length ? s[5].join(', ') : '—', to: s[6], does: s[7] }
+    };
+  }
+}
+</script>
+</body>
+</html>

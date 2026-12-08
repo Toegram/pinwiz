@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PinWiz style guide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0d0907}
+a{color:#ff7a1a}a:hover{color:#ffe3b8}
+</style>
+</helmet>
+<div style="width: 1200px; height: 900px; box-sizing: border-box; padding: 48px 56px; background: #0d0907; color: #f4e8dc; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; background: #120904; border: 3px solid #241409; border-radius: 12px; padding: 24px 32px; background-image: radial-gradient(circle, #2a160a 1px, transparent 1.4px); background-size: 5px 5px">
+    <div>
+      <h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 56px; line-height: 1; color: #ff7a1a; text-shadow: 0 0 14px rgba(255,122,26,.5)">PinWiz</h1>
+      <p style="margin: 8px 0 0; font-family: 'DotGothic16', monospace; font-size: 20px; color: #ffb27a">Style guide · DMD retro</p>
+    </div>
+    <p style="margin: 0; max-width: 460px; font-size: 15px; line-height: 1.5; color: #d8c3b0">An orange dot-matrix display on warm black, like a pinball score screen. Dot font for headings and scores only; a clean sans for everything you read.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; flex-grow: 1">
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 24px; color: #ff7a1a">Colour</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="border: 1px solid #2e2017; border-radius: 8px; overflow: hidden"><div style="height: 56px; background: #0d0907"></div><div style="padding: 8px 10px; font-size: 13px; background: #16100c">Ground<br><span style="color: #b49c88">#0D0907</span></div></div>
+        <div style="border: 1px solid #2e2017; border-radius: 8px; overflow: hidden"><div style="height: 56px; background: #16100c"></div><div style="padding: 8px 10px; font-size: 13px; background: #16100c">Panel<br><span style="color: #b49c88">#16100C</span></div></div>
+        <div style="border: 1px solid #2e2017; border-radius: 8px; overflow: hidden"><div style="height: 56px; background: #ff7a1a"></div><div style="padding: 8px 10px; font-size: 13px; background: #16100c">DMD orange (accent)<br><span style="color: #b49c88">#FF7A1A</span></div></div>
+        <div style="border: 1px solid #2e2017; border-radius: 8px; overflow: hidden"><div style="height: 56px; background: #3d2213"></div><div style="padding: 8px 10px; font-size: 13px; background: #16100c">Unlit dot<br><span style="color: #b49c88">#3D2213</span></div></div>
+        <div style="border: 1px solid #2e2017; border-radius: 8px; overflow: hidden"><div style="height: 56px; background: #f4e8dc"></div><div style="padding: 8px 10px; font-size: 13px; background: #16100c">Text<br><span style="color: #b49c88">#F4E8DC</span></div></div>
+        <div style="border: 1px solid #2e2017; border-radius: 8px; overflow: hidden"><div style="height: 56px; background: #6fc3ff"></div><div style="padding: 8px 10px; font-size: 13px; background: #16100c">Info / glossary link<br><span style="color: #b49c88">#6FC3FF</span></div></div>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #b49c88; line-height: 1.45">Muted text #B49C88, lines #2E2017. Orange is for lit things only: active tab, lit shot, primary button.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 24px; color: #ff7a1a">Type</h2>
+      <div style="background: #16100c; border: 1px solid #2e2017; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+        <div><div style="font-family: 'DotGothic16', monospace; font-size: 36px; line-height: 1.05; color: #ff7a1a">T-Rex ramp</div><div style="font-size: 12px; color: #b49c88">DotGothic16 · 36 · screen titles</div></div>
+        <div><div style="font-family: 'DotGothic16', monospace; font-size: 22px; color: #ff7a1a">Skill shots</div><div style="font-size: 12px; color: #b49c88">DotGothic16 · 22 · section heads</div></div>
+        <div><div style="font-size: 17px; font-weight: 700">Shoot it from the right flipper</div><div style="font-size: 12px; color: #b49c88">Plex Sans Bold · 17 · card titles</div></div>
+        <div><div style="font-size: 16px; line-height: 1.5">Let go of the button. The ball rolls toward the tip.</div><div style="font-size: 12px; color: #b49c88">Plex Sans · 16 / 1.5 · body</div></div>
+        <div><div style="font-size: 13px; color: #b49c88">Code 1.16.0 · checked 8 Dec 2026</div><div style="font-size: 12px; color: #b49c88">Plex Sans · 13 · meta (smallest size)</div></div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 24px; color: #ff7a1a">Components</h2>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <button style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: #ff7a1a; color: #1a0c04; font: 700 15px 'IBM Plex Sans', sans-serif">Show on map</button>
+        <button style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #5a4330; background: transparent; color: #f4e8dc; font: 600 15px 'IBM Plex Sans', sans-serif">Next step</button>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px">
+        <span style="padding: 3px 10px; border-radius: 999px; background: #2a3d1a; color: #c8f0a0">Beginner</span>
+        <span style="padding: 3px 10px; border-radius: 999px; background: #3d3112; color: #ffe08a">Intermediate</span>
+        <span style="padding: 3px 10px; border-radius: 999px; background: #3d1a1a; color: #ffb0a0">Advanced</span>
+        <span style="padding: 3px 10px; border-radius: 999px; border: 1px dashed #b49c88; color: #d8c3b0">Unconfirmed</span>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5">Hold the flipper up to <a href="#" style="color: #6fc3ff; text-decoration: underline dotted; text-underline-offset: 3px">cradle</a> the ball. Tap any dotted word for its meaning.</p>
+      <div style="display: flex; gap: 18px; align-items: center; background: #16100c; border: 1px solid #2e2017; border-radius: 8px; padding: 14px 16px; font-size: 13px; color: #d8c3b0">
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #ff7a1a; box-shadow: 0 0 0 3px rgba(255,122,26,.3)"></span>Shot</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #ffe3b8; box-shadow: 0 0 0 4px #ff7a1a"></span>Selected</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 50%; background: transparent; border: 2px dashed #ff7a1a"></span>Unsure</span>
+      </div>
+      <div style="display: flex; justify-content: space-around; background: #120904; border: 1px solid #2e2017; border-radius: 12px; padding: 8px 4px; font-size: 12px; color: #b49c88">
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: #ff7a1a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>Home</span>
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Tips</span>
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="9" r="2"/></svg>Games</span>
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/></svg>Glossary</span>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
