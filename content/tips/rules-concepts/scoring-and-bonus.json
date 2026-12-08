@@ -1,0 +1,38 @@
+{
+  "id": "scoring-and-bonus",
+  "title": "Combos, multipliers and bonus",
+  "order": 4,
+  "level": "intermediate",
+  "summary": "How the points add up beyond 'hit things'. Small multipliers add up to big scores.",
+  "steps": [
+    {
+      "key": "combo",
+      "text": "[[combo|Combos]] are shots made one right after another, without stopping the ball. They often score extra. JP calls them DNA Combos."
+    },
+    {
+      "key": "multiplier",
+      "text": "[[playfield-multiplier|Playfield multipliers]] multiply every score for a while. On JP, a Supply Drop can light 2x scoring."
+    },
+    {
+      "key": "bonus",
+      "text": "End-of-ball [[bonus]] adds up what you've done, times the [[bonus-multiplier|bonus multiplier]]. On JP, bonus counts the whole game so far, not just that ball."
+    },
+    {
+      "key": "hurryup",
+      "text": "A [[hurry-up]] is an award that counts down until you collect it. Shoot it fast for more points."
+    },
+    {
+      "key": "mystery",
+      "text": "A [[mystery-award|mystery award]] is a random prize. JP's Supply Drop works like one."
+    }
+  ],
+  "related": [
+    "modes-and-stacking",
+    "wizard-modes"
+  ],
+  "category": "rules-concepts",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null,
+  "animation": null
+}

@@ -1,0 +1,42 @@
+{
+  "id": "lower-playfield",
+  "title": "The lower playfield",
+  "order": 1,
+  "level": "beginner",
+  "summary": "The bottom of the playfield is where you live. Learn these five names and most tips and rulesheets start to make sense.",
+  "why": "Almost every drain happens here, and almost every save does too. Knowing the parts lets you see why a ball drained, not just that it did.",
+  "steps": [
+    {
+      "key": "flippers",
+      "text": "[[flipper|Flippers]]: your two paddles at the bottom. Everything you do starts here. Some games add an [[upper-flipper|upper flipper]] higher up."
+    },
+    {
+      "key": "inlanes",
+      "text": "[[inlane|Inlanes]]: the lanes just outside each flipper. A ball rolling down an inlane feeds right onto the flipper. That's good news."
+    },
+    {
+      "key": "outlanes",
+      "text": "[[outlane|Outlanes]]: the outermost lanes. A ball that goes down one is gone, unless you save it with a nudge."
+    },
+    {
+      "key": "slings",
+      "text": "[[slingshot|Slingshots]]: the triangles above the flippers. When the ball hits the rubber face, a kicker fires it back across the playfield, often toward an outlane."
+    },
+    {
+      "key": "drain",
+      "text": "The [[apron]] covers the bottom of the playfield. The gap between the flippers is the [[drain]]. A ball that goes [[stdm|straight down the middle]] ends your turn."
+    }
+  ],
+  "animation": {
+    "rig": "flipper-rig",
+    "script": "lower-tour"
+  },
+  "related": [
+    "shots",
+    "nudge-basics"
+  ],
+  "category": "anatomy",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null
+}

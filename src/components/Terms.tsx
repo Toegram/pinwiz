@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { termById, glossaryCategories, type Term } from '../content'
+import { termById, tipById, glossaryCategories, type Term } from '../content'
 
 const Ctx = createContext<(id: string) => void>(() => {})
 
@@ -33,7 +33,7 @@ export function TermProvider({ children }: { children: ReactNode }) {
   )
 }
 
-/** Renders text with [[term-id]] or [[term-id|shown text]] links. Letters glued after the link ("[[cradle]]d") stay part of it. */
+/** Renders text with [[term-id]] or [[term-id|shown text]] links (a tip id links to that tip). Letters glued after the link ("[[cradle]]d") stay part of it. */
 export function Rich({ text }: { text: string }) {
   const open = useContext(Ctx)
   const out: ReactNode[] = []
@@ -42,8 +42,10 @@ export function Rich({ text }: { text: string }) {
   while ((m = re.exec(text))) {
     out.push(text.slice(last, m.index))
     const id = m[1], label = (m[2] ?? id.replace(/-/g, ' ')) + m[3]
+    const tip = termById(id) ? null : tipById(id)
     out.push(termById(id)
       ? <button key={m.index} className="term" onClick={() => open(id)}>{label}</button>
+      : tip ? <Link key={m.index} className="term" to={`/tips/${tip.category}/${tip.id}`}>{label}</Link>
       : label)
     last = re.lastIndex
   }

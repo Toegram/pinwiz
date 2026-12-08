@@ -1,0 +1,39 @@
+{
+  "id": "shots",
+  "title": "Shots: ramps, orbits and lanes",
+  "order": 2,
+  "level": "beginner",
+  "summary": "A shot is any place on the playfield you aim the ball at. Most of them are one of a few types.",
+  "why": "Rulesheets talk in shots: 'shoot the left ramp', 'make three orbits'. Once you know the types, you can find them on any machine.",
+  "steps": [
+    {
+      "key": "ramp",
+      "text": "[[ramp|Ramps]] are raised tracks the ball climbs. Miss the entrance and the ball rattles back out. On Jurassic Park: the T-Rex ramp (left) and the Pteranodon ramp (right)."
+    },
+    {
+      "key": "orbit",
+      "text": "[[orbit|Orbits]], or loops, run around the top of the playfield and out the other side. They're fast and repeatable. JP has the right orbit, plus the upper loop shot from the upper flipper."
+    },
+    {
+      "key": "spinner",
+      "text": "A [[spinner]] is a flat flag that spins when the ball passes under it, scoring for every turn. JP's center shot has one."
+    },
+    {
+      "key": "halfpipe",
+      "text": "Some shots are half-pipes or lanes that send the ball straight back to a flipper. JP's Tower and Helicopter shots are half-pipes."
+    },
+    {
+      "key": "feeds",
+      "text": "Learn where each shot sends the ball back to. A good shot sets up the next one. That's what the Jurassic Park shot map will show."
+    }
+  ],
+  "related": [
+    "lower-playfield",
+    "targets-and-toys"
+  ],
+  "category": "anatomy",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null,
+  "animation": null
+}

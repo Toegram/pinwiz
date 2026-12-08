@@ -130,6 +130,17 @@ export const scripts: Record<string, RigScript> = {
         path: [onFlip(R, 'down', 0.55), [...onFlip(R, 'up', 0.55), 0.08], [150, 120, 0.5], [118, 20, 1]] },
     ],
   },
+  'lower-tour': {
+    start: { L: 'down', R: 'down' },
+    steps: [
+      { key: 'flippers', ms: 1200, label: 'flippers', flips: [{ at: 0.1, side: L, to: 'up' }, { at: 0.1, side: R, to: 'up' }, { at: 0.6, side: L, to: 'down' }, { at: 0.6, side: R, to: 'down' }],
+        path: [[150, 150]] },
+      { key: 'inlanes', ms: 1300, label: 'inlane', path: INLANE },
+      { key: 'outlanes', ms: 1100, label: 'outlane', path: [[31, 90], [31, 176]] },
+      { key: 'slings', ms: 1100, label: 'slingshot', path: [[150, 40], [84, 128, 0.5], [150, 92, 1]] },
+      { key: 'drain', ms: 1100, label: 'drain', path: [[150, 150], [150, 262]] },
+    ],
+  },
   'nudge-forward': {
     start: { L: 'down', R: 'down' },
     steps: [

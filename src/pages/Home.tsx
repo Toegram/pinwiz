@@ -25,7 +25,7 @@ export function Home() {
       <div className="grid2">
         {categories.map(c => c.comingSoon
           ? <div key={c.id} className="card disabled"><span className="card-t">{c.title}</span><span className="card-s">Coming soon</span></div>
-          : <Card key={c.id} to={`/tips/${c.id}`} title={c.title} sub={`${tipsIn(c.id).length} techniques`} />)}
+          : <Card key={c.id} to={`/tips/${c.id}`} title={c.title} sub={`${tipsIn(c.id).length} tips`} />)}
       </div>
       <section className="panel">
         <span className="meta">Tip of the day · <Level level={tip.level} /></span>

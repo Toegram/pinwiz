@@ -1,0 +1,34 @@
+{
+  "id": "modes-and-stacking",
+  "title": "Modes and stacking",
+  "order": 1,
+  "level": "beginner",
+  "summary": "Modern games are built from modes: short challenges with their own goals. The lights on the playfield tell you what's on.",
+  "steps": [
+    {
+      "key": "mode",
+      "text": "A [[mode]] is a timed or goal-based challenge with its own shots to hit. You usually start one by shooting a [[lit]] shot."
+    },
+    {
+      "key": "inserts",
+      "text": "The [[insert|inserts]], the lights set into the playfield, show what each shot will do right now. Flashing usually means 'shoot me'."
+    },
+    {
+      "key": "stacking",
+      "text": "[[stacking|Stacking]] means running two things at once, like a mode plus a multiball, so your shots score for both."
+    },
+    {
+      "key": "jp",
+      "text": "On Jurassic Park the main modes are the Paddocks. Spell MAP by shooting white arrows, then shoot the T-Rex ramp to start one."
+    }
+  ],
+  "related": [
+    "multiball-and-jackpots",
+    "reading-a-rulesheet"
+  ],
+  "category": "rules-concepts",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null,
+  "animation": null
+}

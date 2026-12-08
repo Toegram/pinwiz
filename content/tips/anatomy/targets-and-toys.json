@@ -1,0 +1,42 @@
+{
+  "id": "targets-and-toys",
+  "title": "Targets, bumpers and toys",
+  "order": 3,
+  "level": "beginner",
+  "summary": "Between the shots sit targets you hit, bumpers that hit back, and toys that move.",
+  "steps": [
+    {
+      "key": "standup",
+      "text": "[[standup-target|Standup targets]] are fixed targets you hit to light or count things. JP: the three purple Supply Drop standups and the Raptor Pen targets."
+    },
+    {
+      "key": "drop",
+      "text": "[[drop-target|Drop targets]] fall flat when hit and pop back up when the bank resets. Not every game has them."
+    },
+    {
+      "key": "pops",
+      "text": "[[pop-bumper|Pop bumpers]] kick the ball around in a cluster. They're random, so don't aim for them unless a rule needs it. JP's pops are top right, with the Smart Missile target between them."
+    },
+    {
+      "key": "scoop",
+      "text": "[[scoop|Scoops]] and saucers catch the ball and kick it back out. A [[vuk]] (vertical up-kicker) pops it up to a higher level."
+    },
+    {
+      "key": "newton",
+      "text": "A [[newton-ball]] is a ball that sits still: you hit it and it passes the energy on. JP's truck works like this. Hit it to spell T-REX."
+    },
+    {
+      "key": "toys",
+      "text": "[[toy|Toys]] are moving models. On the JP Premium and LE the T-Rex eats the ball. On the Pro, a post holds the ball at the left inlane instead."
+    }
+  ],
+  "related": [
+    "shots",
+    "lower-playfield"
+  ],
+  "confidence": "medium",
+  "category": "anatomy",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "verified": null,
+  "animation": null
+}

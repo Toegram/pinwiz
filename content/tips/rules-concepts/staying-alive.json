@@ -1,0 +1,34 @@
+{
+  "id": "staying-alive",
+  "title": "Ball save, extra balls and skill shots",
+  "order": 3,
+  "level": "beginner",
+  "summary": "Ways the game gives you more ball time, and how to tell when they're on.",
+  "steps": [
+    {
+      "key": "ballsave",
+      "text": "[[ball-save|Ball save]] gives the ball back if it drains early, at the start of a ball or a multiball. The [[shoot-again|Shoot Again]] light flashes while it's on. JP's default is 5 seconds."
+    },
+    {
+      "key": "extraball",
+      "text": "An [[extra-ball|extra ball]] gives you another turn after this ball drains, and the Shoot Again light stays on. JP lights Extra Ball at the right ramp, for example after 6 Rescues."
+    },
+    {
+      "key": "skill",
+      "text": "A [[skill-shot|skill shot]] is an award for a set shot right after launch. JP has a four-shot skill shot chain, and each link adds a few seconds of ball save."
+    },
+    {
+      "key": "endgame",
+      "text": "At the end of a game, [[match]] can award a free game if the last digits of your score match the number shown. Beating the [[replay]] score earns one too."
+    }
+  ],
+  "related": [
+    "multiball-and-jackpots",
+    "scoring-and-bonus"
+  ],
+  "category": "rules-concepts",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null,
+  "animation": null
+}

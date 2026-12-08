@@ -1,0 +1,38 @@
+{
+  "id": "the-cabinet",
+  "title": "The cabinet",
+  "order": 4,
+  "level": "beginner",
+  "summary": "The box around the playfield has its own controls and sensors. A few of them matter a lot.",
+  "steps": [
+    {
+      "key": "buttons",
+      "text": "One flipper button on each side. Many modern games add an [[action-button|action button]]. On JP you use it to pick Control Room modes and Smart Missile awards."
+    },
+    {
+      "key": "launch",
+      "text": "Start each ball from the [[shooter-lane|shooter lane]], with a plunger or a launch button. Many games time a [[skill-shot|skill shot]] off the launch."
+    },
+    {
+      "key": "lockdown",
+      "text": "The [[lockdown-bar|lockdown bar]] is the metal bar across the front. Rest your hands by the buttons, not on the glass."
+    },
+    {
+      "key": "display",
+      "text": "The [[display]] shows your score, what's running and what to shoot. Glance at it between balls and when the ball is cradled."
+    },
+    {
+      "key": "tilt",
+      "text": "Inside sits the [[plumb-bob|plumb bob]], the tilt sensor. Nudge too hard and it swings into its ring for a [[tilt-warning|tilt warning]]. A [[slam-tilt|slam tilt]] switch catches hits that could damage the machine and ends the game for everyone."
+    }
+  ],
+  "related": [
+    "nudge-basics",
+    "lower-playfield"
+  ],
+  "category": "anatomy",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null,
+  "animation": null
+}

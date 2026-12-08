@@ -1,0 +1,30 @@
+{
+  "id": "wizard-modes",
+  "title": "Wizard modes",
+  "order": 5,
+  "level": "intermediate",
+  "summary": "The big finale you unlock by completing major parts of the game.",
+  "steps": [
+    {
+      "key": "wizard",
+      "text": "A [[wizard-mode|wizard mode]] is the game's finale. Mini-wizard modes are smaller finales along the way."
+    },
+    {
+      "key": "jp",
+      "text": "On Jurassic Park, play the three mini-wizard modes (Visitor's Center, Museum Mayhem and Secure Control Room) to qualify Escape Nublar. Complete all four and you reach the secret ultimate wizard mode, When Dinosaurs Ruled the Earth."
+    },
+    {
+      "key": "coach",
+      "text": "Coach's tip: don't chase wizard modes while you're learning. Stay alive and start multiballs. Wizard modes come from long games."
+    }
+  ],
+  "related": [
+    "modes-and-stacking",
+    "reading-a-rulesheet"
+  ],
+  "category": "rules-concepts",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null,
+  "animation": null
+}

@@ -1,0 +1,34 @@
+{
+  "id": "reading-a-rulesheet",
+  "title": "How to read a rulesheet",
+  "order": 6,
+  "level": "beginner",
+  "summary": "A rulesheet is the community's guide to how a game works. You don't need to memorize it to use it.",
+  "steps": [
+    {
+      "key": "what",
+      "text": "A [[rulesheet]] explains a game's rules in detail. Most live on Tilt Forums and pinballrulesheets.com."
+    },
+    {
+      "key": "basics",
+      "text": "Read the Basics section first, then the multiball section. That's most of what you need."
+    },
+    {
+      "key": "code",
+      "text": "Check the [[code]] version. Rules can change between updates. PinWiz's Jurassic Park pages use code 1.16."
+    },
+    {
+      "key": "goal",
+      "text": "Pick one goal per game, like 'start Chaos Multiball'. Trying to do everything at once means doing nothing well."
+    }
+  ],
+  "related": [
+    "modes-and-stacking",
+    "wizard-modes"
+  ],
+  "category": "rules-concepts",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null,
+  "animation": null
+}

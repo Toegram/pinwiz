@@ -1,0 +1,42 @@
+{
+  "id": "multiball-and-jackpots",
+  "title": "Multiball, locks and jackpots",
+  "order": 2,
+  "level": "beginner",
+  "summary": "Multiball puts several balls in play at once. It's where most of the big points are.",
+  "steps": [
+    {
+      "key": "multiball",
+      "text": "[[multiball|Multiball]] means two or more balls in play. It usually comes with a [[ball-save|ball save]] at the start."
+    },
+    {
+      "key": "lock",
+      "text": "A [[lock]] holds a ball, or just counts it, until you've locked enough to start multiball."
+    },
+    {
+      "key": "jackpot",
+      "text": "[[jackpot|Jackpots]] are big awards on lit shots during multiball. A super jackpot is bigger still, usually lit after you collect some jackpots."
+    },
+    {
+      "key": "addaball",
+      "text": "An [[add-a-ball]] puts one more ball into a multiball that's already running. On JP, shoot the lit Supply Drop target during most multiballs."
+    },
+    {
+      "key": "control",
+      "text": "Coach's tip: in multiball, [[cradle]] one ball and shoot with the other flipper. Fewer moving balls means fewer drains."
+    },
+    {
+      "key": "jp",
+      "text": "Jurassic Park has Chaos Multiball (spell CHAOS in order, then hit the target between the pop bumpers), Raptor Tri-Ball and King of the Island."
+    }
+  ],
+  "related": [
+    "modes-and-stacking",
+    "staying-alive"
+  ],
+  "category": "rules-concepts",
+  "source": "general knowledge; Jurassic Park examples from the rulesheet (code 1.16) and Pro manual",
+  "confidence": "high",
+  "verified": null,
+  "animation": null
+}
