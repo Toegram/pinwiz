@@ -1,27 +1,27 @@
 {
   "categories": [
     {
-      "id": "flipper-control",
-      "title": "Flipper control",
-      "blurb": "Stop the ball, move it between flippers, and aim. The skills that turn flailing into playing.",
-      "order": 1
-    },
-    {
-      "id": "nudging",
-      "title": "Nudging",
-      "blurb": "Move the machine, not just the flippers, to save balls without tilting.",
-      "order": 2
-    },
-    {
       "id": "anatomy",
       "title": "Machine anatomy",
       "blurb": "Names for the parts of a playfield, so rulesheets make sense.",
-      "order": 3
+      "order": 1
     },
     {
       "id": "rules-concepts",
       "title": "Rules concepts",
       "blurb": "Modes, multiball, jackpots and wizard modes: how modern games are built.",
+      "order": 2
+    },
+    {
+      "id": "flipper-control",
+      "title": "Flipper control",
+      "blurb": "Stop the ball, move it between flippers, and aim. The skills that turn flailing into playing.",
+      "order": 3
+    },
+    {
+      "id": "nudging",
+      "title": "Nudging",
+      "blurb": "Move the machine, not just the flippers, to save balls without tilting.",
       "order": 4
     }
   ]

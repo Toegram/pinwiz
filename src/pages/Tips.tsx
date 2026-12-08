@@ -10,7 +10,7 @@ export function TipsIndex() {
   return (
     <div className="page">
       <h1 className="dmd">General tips</h1>
-      <p className="lede">Skills that work on any machine. Start with flipper control.</p>
+      <p className="lede">Skills and know-how that work on any machine. New to pinball? Start at the top with Machine Anatomy.</p>
       {categories.map(c => (
         <section key={c.id} className="cat">
           <h2>{c.comingSoon ? c.title : <Link to={`/tips/${c.id}`}>{c.title}</Link>}</h2>
