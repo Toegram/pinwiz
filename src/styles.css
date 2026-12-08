@@ -289,5 +289,5 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
 
 /* Pixel font for navigation and standalone links (sidebar, tab bar, breadcrumbs, "→" links).
    DotGothic16 has one weight, so active items stay 400 rather than a smeared fake bold. */
-.sidebar, .tabbar a, .crumb, .link, .btn.next { font-family: var(--dmdfont); font-weight: 400; }
+.sidebar, .tabbar a, .crumb, .link, .btn.next, .term { font-family: var(--dmdfont); font-weight: 400; }
 .sidebar a.active:not(.logo), .folder.inside > .folder-btn { font-weight: 400; }
