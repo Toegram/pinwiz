@@ -98,6 +98,16 @@ export const scripts: Record<string, RigScript> = {
       { key: 'hold', ms: 900, label: 'keep holding', path: [cradle(U)] },
     ],
   },
+  'stdm-side': {
+    start: { L: 'down', R: 'down' },
+    steps: [
+      { key: 'read', ms: 900, label: 'down the middle', path: [[150, 40], [150, 118]], ghost: [[150, 118], [150, 262]] },
+      { key: 'nudge', ms: 900, label: 'push right', shake: { at: 0, dx: 8, dy: 0 }, ghost: [[150, 118], [150, 262]],
+        path: [[150, 118], [146, 140, 0.3], [138, 170, 1]] },
+      { key: 'catch', ms: 1300, flips: [{ at: 0.1, side: L, to: 'up' }],
+        path: [[138, 170], [...onFlip(L, 'up', 0.72), 0.3], [...cradle(L), 1]] },
+    ],
+  },
   'nudge-forward': {
     start: { L: 'down', R: 'down' },
     steps: [

@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { useState } from 'react'
-import { categories, tipsIn, tipById } from '../content'
+import { categories, tipsIn, tipById, termById } from '../content'
 import { Back, Level } from '../components/Bits'
 import { Rich, rich } from '../components/Terms'
 import { FlipperRig } from '../rig/FlipperRig'
@@ -86,7 +86,7 @@ export function TipPage() {
               <div className="chips">{t.related.map(r => {
                 const rt = tipById(r)
                 return rt ? <Link key={r} className="chip" to={`/tips/${rt.category}/${rt.id}`}>{rt.title}</Link>
-                  : <Rich key={r} text={`[[${r}]]`} />
+                  : <Rich key={r} text={`[[${r}|${termById(r)?.term ?? r}]]`} />
               })}</div>
             </section>
           )}

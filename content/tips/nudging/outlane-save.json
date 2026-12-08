@@ -2,21 +2,43 @@
   "id": "outlane-save",
   "title": "Outlane save",
   "category": "nudging",
-  "order": 3,
+  "order": 4,
   "level": "intermediate",
   "summary": "When the ball heads for an [[outlane]], a sideways nudge can move it back toward the [[inlane]].",
   "why": "Most drains on modern games go down the outlanes, often straight off a [[slingshot]]. This is the most useful nudge to learn.",
   "steps": [
-    { "key": "incoming", "text": "The ball comes off the left slingshot heading for the left outlane." },
-    { "key": "nudge", "text": "Push the cabinet sideways toward the outlane: here, to the left. The playfield moves under the ball, so the ball shifts right relative to it." },
-    { "key": "safe", "text": "The ball hits the post between the lanes and falls into the inlane. Raise the flipper to [[cradle]] it." }
+    {
+      "key": "incoming",
+      "text": "The ball comes off the left slingshot heading for the left outlane."
+    },
+    {
+      "key": "nudge",
+      "text": "Push the cabinet sideways toward the outlane: here, to the left. The playfield moves under the ball, so the ball shifts right relative to it."
+    },
+    {
+      "key": "safe",
+      "text": "The ball hits the post between the lanes and falls into the inlane. Raise the flipper to [[cradle]] it."
+    }
   ],
   "mistakes": [
-    { "problem": "You push the wrong way.", "fix": "Remember: push toward the danger. The ball moves the other way compared to the playfield." },
-    { "problem": "You get a tilt warning.", "fix": "A sideways nudge needs less force than a forward one. Keep it short." }
+    {
+      "problem": "You push the wrong way.",
+      "fix": "Remember: push toward the danger. The ball moves the other way compared to the playfield."
+    },
+    {
+      "problem": "You get a tilt warning.",
+      "fix": "A sideways nudge needs less force than a forward one. Keep it short."
+    }
   ],
-  "animation": { "rig": "flipper-rig", "script": "outlane-save" },
-  "related": ["nudge-basics", "nudge-timing", "slap-save"],
+  "animation": {
+    "rig": "flipper-rig",
+    "script": "outlane-save"
+  },
+  "related": [
+    "nudge-basics",
+    "nudge-timing",
+    "slap-save"
+  ],
   "source": "general knowledge",
   "confidence": "medium",
   "verified": null

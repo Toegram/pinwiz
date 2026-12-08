@@ -33,15 +33,15 @@ export function TermProvider({ children }: { children: ReactNode }) {
   )
 }
 
-/** Renders text with [[term-id]] links. Letters glued after the link ("[[cradle]]d") stay part of it. */
+/** Renders text with [[term-id]] or [[term-id|shown text]] links. Letters glued after the link ("[[cradle]]d") stay part of it. */
 export function Rich({ text }: { text: string }) {
   const open = useContext(Ctx)
   const out: ReactNode[] = []
-  const re = /\[\[([a-z0-9-]+)\]\]([a-z]*)/g
+  const re = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]([a-z]*)/g
   let last = 0, m: RegExpExecArray | null
   while ((m = re.exec(text))) {
     out.push(text.slice(last, m.index))
-    const id = m[1], label = id.replace(/-/g, ' ') + m[2]
+    const id = m[1], label = (m[2] ?? id.replace(/-/g, ' ')) + m[3]
     out.push(termById(id)
       ? <button key={m.index} className="term" onClick={() => open(id)}>{label}</button>
       : label)

@@ -54,7 +54,7 @@ export function Glossary() {
                   {t.aka?.length ? <span className="meta">Also called: {t.aka.join(', ')}</span> : null}
                   {t.tip && <p className="coach">Coach’s tip: {t.tip}</p>}
                   {tip && <Link className="link" to={`/tips/${tip.category}/${tip.id}`}>See it in: {tip.title} →</Link>}
-                  {!!t.related?.length && <span className="meta">Related: {t.related.filter(termById).map((r, i) => <span key={r}>{i ? ', ' : ''}<Rich text={`[[${r}]]`} /></span>)}</span>}
+                  {!!t.related?.length && <span className="meta">Related: {t.related.filter(termById).map((r, i) => <span key={r}>{i ? ', ' : ''}<Rich text={`[[${r}|${termById(r)!.term}]]`} /></span>)}</span>}
                 </div>
               )}
             </li>

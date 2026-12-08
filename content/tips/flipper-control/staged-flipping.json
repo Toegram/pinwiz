@@ -12,7 +12,7 @@
     { "key": "hold", "text": "Keep the button fully down to [[cradle]] the ball on the upper flipper, then aim your next shot from there." }
   ],
   "mistakes": [
-    { "problem": "The upper flipper fires when you only wanted the lower one.", "fix": "You pressed too far. The second stage sits deeper in the button's travel. Practise a short press that stops before it." },
+    { "problem": "The upper flipper fires when you only wanted the lower one.", "fix": "You pressed too far. The second stage sits deeper in the button's travel. Practice a short press that stops before it." },
     { "problem": "A half press works the same as a full press.", "fix": "Staged flipping depends on the machine's settings and how the button switches are adjusted. Not every machine on location has it working." }
   ],
   "gameNotes": {

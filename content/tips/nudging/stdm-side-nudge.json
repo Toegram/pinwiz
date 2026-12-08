@@ -1,0 +1,49 @@
+{
+  "id": "stdm-side-nudge",
+  "title": "Middle drain: side nudge early",
+  "category": "nudging",
+  "order": 2,
+  "level": "intermediate",
+  "summary": "A ball heading [[stdm|straight down the middle]] can often be saved, but only if you nudge while it's still above the flippers. Push sideways to move it onto a flipper.",
+  "why": "Once the ball is between the flipper tips, nothing can reach it. Higher up you still have time: a short side nudge shifts its line just enough to land on a flipper instead of in the gap.",
+  "steps": [
+    {
+      "key": "read",
+      "text": "Spot it early: a ball coming down the center, between the slingshots, with nothing in its way, is going [[stdm|down the middle]]."
+    },
+    {
+      "key": "nudge",
+      "text": "While it's still about level with the slingshots, push the cabinet sideways in one short, firm move. The ball moves the opposite way to your push: push right to send it toward the left flipper, push left to send it toward the right flipper."
+    },
+    {
+      "key": "catch",
+      "text": "Raise the flipper the ball is now heading for as it arrives, and [[cradle]] it."
+    }
+  ],
+  "mistakes": [
+    {
+      "problem": "You nudge when the ball is already between the flippers.",
+      "fix": "Too late. Nudge while the ball is still above the flipper tips."
+    },
+    {
+      "problem": "You flip both flippers in a panic.",
+      "fix": "Flailing can bat the ball back into the middle. Raise only the flipper the ball is moving toward."
+    },
+    {
+      "problem": "You get a tilt warning.",
+      "fix": "Big sideways shoves use up warnings fast. One short, firm push is all it takes."
+    }
+  ],
+  "animation": {
+    "rig": "flipper-rig",
+    "script": "stdm-side"
+  },
+  "related": [
+    "nudge-timing",
+    "nudge-basics",
+    "stdm"
+  ],
+  "source": "general knowledge",
+  "confidence": "medium",
+  "verified": null
+}
