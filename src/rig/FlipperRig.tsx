@@ -116,10 +116,11 @@ export function FlipperRig({ script: id, steps, active, onStep, render }: { scri
               <circle cx={parts.dividerPost[0]} cy={parts.dividerPost[1]} r="5" className="post" />
               <path d={parts.sling} className="sling" />
               <path d={parts.slingFace} className="rubber" />
+              <path d={parts.apron} className="apron" />
             </g>
           ))}
-          <text x="24" y="240" className="lbl">outlane</text>
-          <text x="56" y="122" className="lbl" textAnchor="middle" transform="rotate(-90 56 122)">inlane</text>
+          <text x="31" y="140" className="lbl" textAnchor="middle" transform="rotate(-90 31 140)">outlane</text>
+          <text x="52.75" y="120" className="lbl" textAnchor="middle" transform="rotate(-90 52.75 120)">inlane</text>
           <text x="150" y="262" className="lbl" textAnchor="middle">drain</text>
           {ghost && <polyline points={ghost.map(p => p.join(',')).join(' ')} className="ghost" />}
           <polyline points={fr.trail.map(p => p.join(',')).join(' ')} className="trail" />

@@ -34,9 +34,9 @@ export const scripts: Record<string, RigScript> = {
       { key: 'release', ms: 1100, flips: [{ at: 0, side: L, to: 'down' }],
         path: [cradle(L), [...onFlip(L, 'down', 0.24), 0.1], [...onFlip(L, 'down', 0.78), 1]] },
       { key: 'flip', ms: 800, flips: [{ at: 0, side: L, to: 'up' }, { at: 0.12, side: L, to: 'down' }],
-        path: [onFlip(L, 'down', 0.8), [160, 186, 0.55], [194, 170, 1]], label: 'short tap' },
+        path: [onFlip(L, 'down', 0.8), [160, 190, 0.55], [198, 166, 1]], label: 'short tap' },
       { key: 'catch', ms: 1100, flips: [{ at: 0.3, side: R, to: 'up' }],
-        path: [[194, 170], [190, 180, 0.25], [...onFlip(R, 'up', 0.5), 0.6], [...cradle(R), 1]] },
+        path: [[198, 166], [194, 172, 0.25], [...onFlip(R, 'up', 0.5), 0.6], [...cradle(R), 1]] },
     ],
   },
   'drop-catch': {
@@ -63,8 +63,8 @@ export const scripts: Record<string, RigScript> = {
     steps: [
       { key: 'hold', ms: 700, path: [cradle(R)] },
       { key: 'tap', ms: 700, flips: [{ at: 0, side: R, to: 'down' }, { at: 0.18, side: R, to: 'up' }, { at: 0.4, side: R, to: 'down' }],
-        path: [cradle(R), [...onFlip(R, 'down', 0.3), 0.2], [...onFlip(R, 'down', 0.45), 0.35], [172, 214, 1]], label: 'quick tap' },
-      { key: 'roll', ms: 800, path: [[172, 214], [150, 220], onFlip(L, 'down', 0.6)] },
+        path: [cradle(R), [...onFlip(R, 'down', 0.3), 0.2], [...onFlip(R, 'down', 0.45), 0.35], [166, 199, 1]], label: 'quick tap' },
+      { key: 'roll', ms: 800, path: [[166, 199], [150, 197], onFlip(L, 'down', 0.6)] },
       { key: 'catch', ms: 1000, flips: [{ at: 0, side: L, to: 'up' }],
         path: [onFlip(L, 'down', 0.6), [...onFlip(L, 'up', 0.6), 0.1], [...cradle(L), 1]] },
     ],
@@ -90,8 +90,8 @@ export const scripts: Record<string, RigScript> = {
   'nudge-forward': {
     start: { L: 'down', R: 'down' },
     steps: [
-      { key: 'incoming', ms: 700, path: [[186, 30], onFlip(R, 'down', 0.92)], ghost: [onFlip(R, 'down', 0.92), [152, 262]] },
-      { key: 'nudge', ms: 900, shake: { at: 0, dx: 0, dy: -7 }, ghost: [onFlip(R, 'down', 0.92), [152, 262]],
+      { key: 'incoming', ms: 700, path: [[186, 30], onFlip(R, 'down', 0.92)], ghost: [onFlip(R, 'down', 0.92), [150, 262]] },
+      { key: 'nudge', ms: 900, shake: { at: 0, dx: 0, dy: -7 }, ghost: [onFlip(R, 'down', 0.92), [150, 262]],
         path: [onFlip(R, 'down', 0.92), [150, 160], [122, 176], onFlip(L, 'down', 0.62)], label: 'push forward' },
       { key: 'safe', ms: 1000, flips: [{ at: 0, side: L, to: 'up' }],
         path: [onFlip(L, 'down', 0.62), [...onFlip(L, 'up', 0.62), 0.1], [...cradle(L), 1]] },
@@ -100,11 +100,11 @@ export const scripts: Record<string, RigScript> = {
   'outlane-save': {
     start: { L: 'down', R: 'down' },
     steps: [
-      { key: 'incoming', ms: 800, path: [[118, 52], [80, 76], [58, 86]], ghost: [[58, 86], [31, 96], [31, 124], [31, 262]] },
-      { key: 'nudge', ms: 800, shake: { at: 0, dx: -9, dy: 0 }, ghost: [[58, 86], [31, 96], [31, 124], [31, 262]],
-        path: [[58, 86], [56, 92, 0.2], [56, 112], [56, 140]], label: 'push left' },
+      { key: 'incoming', ms: 800, path: [[118, 52], [80, 74], [56, 84]], ghost: [[56, 84], [31, 92], [31, 120], [31, 176]] },
+      { key: 'nudge', ms: 800, shake: { at: 0, dx: -9, dy: 0 }, ghost: [[56, 84], [31, 92], [31, 120], [31, 176]],
+        path: [[56, 84], [53, 88, 0.2], [52.75, 112], [52.75, 140]], label: 'push left' },
       { key: 'safe', ms: 1500, flips: [{ at: 0.45, side: L, to: 'up' }],
-        path: [[56, 140], [62, 156], [68, 165], INLANE_END, [...onFlip(L, 'up', 0.4), 0.7], [...cradle(L), 1]] },
+        path: [[52.75, 140], [52.75, 143], INLANE_END, [...onFlip(L, 'up', 0.4), 0.7], [...cradle(L), 1]] },
     ],
   },
 }

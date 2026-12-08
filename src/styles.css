@@ -137,6 +137,7 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
 .rig .wall { fill: none; stroke: #8a6a52; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .rig .post { fill: #1a0f08; stroke: var(--cream); stroke-width: 2; }
 .rig .sling { fill: #2a1608; stroke: #8a6a52; stroke-width: 2; stroke-linejoin: round; }
+.rig .apron { fill: #1a110b; stroke: #8a6a52; stroke-width: 2; stroke-linejoin: round; }
 .rig .rubber { stroke: var(--cream); stroke-width: 3; stroke-linecap: round; }
 .rig .flipper { fill: var(--dmd); stroke: #ffd2a8; stroke-width: 1; }
 .rig .pivot { fill: #5a2a0c; }
