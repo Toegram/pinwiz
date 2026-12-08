@@ -1,0 +1,2 @@
+Source: https://github.com/GoogleChrome/modern-web-guidance (skills/modern-web-guidance @ 583b65a, Apache-2.0).
+Update: re-copy that folder from the repo.

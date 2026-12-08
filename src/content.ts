@@ -15,7 +15,7 @@ export type Category = { id: string; title: string; blurb: string; order: number
 
 const tipFiles = import.meta.glob<Tip>('../content/tips/*/*.json', { eager: true, import: 'default' })
 
-export const categories: Category[] = [...(catsRaw as { categories: Category[] }).categories].sort((a, b) => a.order - b.order)
+export const categories: Category[] = (catsRaw as { categories: Category[] }).categories.toSorted((a, b) => a.order - b.order)
 export const tips: Tip[] = Object.values(tipFiles).sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
 export const tipsIn = (cat: string) => tips.filter(t => t.category === cat)
 export const tipById = (id: string) => tips.find(t => t.id === id)

@@ -1,34 +1,50 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { termById, tipById, glossaryCategories, type Term } from '../content'
 
 const Ctx = createContext<(id: string) => void>(() => {})
 
+// Light dismiss: Chrome and Firefox do it natively with closedby="any". Safari (iPhone) lacks it, so we check
+// that the press and the release both land outside the dialog box (Modern Web Guidance: dialog fallback).
+const nativeClosedBy = typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype
+const outside = (e: React.PointerEvent<HTMLDialogElement>) => {
+  const r = e.currentTarget.getBoundingClientRect()
+  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+}
+
+/** Glossary bottom sheet: a native modal <dialog>. The browser handles focus, Esc, the back gesture, the inert page and focus return. */
 export function TermProvider({ children }: { children: ReactNode }) {
   const [term, setTerm] = useState<Term | null>(null)
+  const ref = useRef<HTMLDialogElement>(null)
+  const pressedOutside = useRef(false)
   useEffect(() => {
-    if (!term) return
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && setTerm(null)
-    addEventListener('keydown', k)
-    return () => removeEventListener('keydown', k)
+    const d = ref.current
+    if (term && d && !d.open) d.showModal()
   }, [term])
+  const close = () => ref.current?.close()
   return (
     <Ctx.Provider value={id => setTerm(termById(id) ?? null)}>
       {children}
-      {term && (
-        <div className="sheet-backdrop" onClick={() => setTerm(null)}>
-          <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onClick={e => e.stopPropagation()}>
-            <div className="sheet-head">
-              <h2 id="sheet-title">{term.term}</h2>
-              <button className="icon-btn" onClick={() => setTerm(null)} aria-label="Close" autoFocus>✕</button>
-            </div>
-            <span className="meta">{glossaryCategories[term.category ?? ''] ?? ''}{term.aka?.length ? ` · also: ${term.aka.join(', ')}` : ''}</span>
-            <p>{term.short}</p>
-            {term.tip && <p className="coach">Coach’s tip: {term.tip}</p>}
-            <Link to={`/glossary/${term.id}`} onClick={() => setTerm(null)} className="link">Open in glossary →</Link>
+      <dialog
+        ref={ref}
+        className="sheet"
+        aria-labelledby="sheet-title"
+        {...{ closedby: 'any' }}
+        onClose={() => setTerm(null)}
+        onPointerDown={nativeClosedBy ? undefined : e => { pressedOutside.current = outside(e) }}
+        onPointerUp={nativeClosedBy ? undefined : e => { if (pressedOutside.current && outside(e)) close() }}
+      >
+        {term && <>
+          <div className="sheet-head">
+            <h1 id="sheet-title">{term.term}</h1>
+            <button type="button" className="icon-btn" onClick={close} aria-label="Close" autoFocus>✕</button>
           </div>
-        </div>
-      )}
+          <span className="meta">{glossaryCategories[term.category ?? ''] ?? ''}{term.aka?.length ? ` · also: ${term.aka.join(', ')}` : ''}</span>
+          <p>{term.short}</p>
+          {term.tip && <p className="coach">Coach’s tip: {term.tip}</p>}
+          <Link to={`/glossary/${term.id}`} onClick={close} className="link">Open in glossary →</Link>
+        </>}
+      </dialog>
     </Ctx.Provider>
   )
 }

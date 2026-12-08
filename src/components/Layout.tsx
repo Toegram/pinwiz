@@ -38,7 +38,7 @@ export function Layout() {
   )
 }
 
-/** A tip category in the sidebar: a folder that opens to list its tips. Opens by itself when you're on one of its pages. */
+/** A tip category in the sidebar: a native <details> folder listing its tips. Opens by itself when you're on one of its pages. */
 function Folder({ cat, pathname }: { cat: Category; pathname: string }) {
   const base = `/tips/${cat.id}`
   const inside = pathname === base || pathname.startsWith(base + '/')
@@ -46,18 +46,16 @@ function Folder({ cat, pathname }: { cat: Category; pathname: string }) {
   useEffect(() => { if (inside) setOpen(true) }, [inside])
   const list = tipsIn(cat.id)
   return (
-    <div className={`folder ${inside ? 'inside' : ''}`}>
-      <button className="folder-btn" aria-expanded={open} aria-controls={`fold-${cat.id}`} onClick={() => setOpen(o => !o)}>
+    <details className={`folder ${inside ? 'inside' : ''}`} open={open} onToggle={e => setOpen(e.currentTarget.open)}>
+      <summary className="folder-btn">
         <svg className="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
         <span>{cat.title}</span>
         <span className="count">{list.length}</span>
-      </button>
-      {open && (
-        <div id={`fold-${cat.id}`} className="folder-list">
-          <NavLink to={base} end>Overview</NavLink>
-          {list.map(t => <NavLink key={t.id} to={`${base}/${t.id}`}>{t.title}</NavLink>)}
-        </div>
-      )}
-    </div>
+      </summary>
+      <div className="folder-list">
+        <NavLink to={base} end>Overview</NavLink>
+        {list.map(t => <NavLink key={t.id} to={`${base}/${t.id}`}>{t.title}</NavLink>)}
+      </div>
+    </details>
   )
 }
