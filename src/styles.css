@@ -42,6 +42,14 @@ main { padding: max(18px, env(safe-area-inset-top)) 18px calc(var(--tabbar) + 24
   .sidebar .soon { color: #7d6857; }
   .sidebar .soon small { font-size: 11px; border: 1px dashed #5a4330; border-radius: 999px; padding: 0 6px; margin-left: 4px; }
   .side-h { padding: 14px 10px 4px; font-size: 13px; color: var(--mute); }
+  .folder-btn { width: 100%; display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 8px; color: var(--ink2); text-align: left; }
+  .folder-btn:hover { color: var(--cream); background: #1d120b; }
+  .folder.inside > .folder-btn { color: var(--dmd); font-weight: 600; }
+  .folder-btn .chev { flex-shrink: 0; transition: transform .15s; color: var(--mute); }
+  .folder-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .folder-btn .count { margin-left: auto; font-size: 12px; color: var(--mute); font-weight: 400; }
+  .folder-list { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 17px; padding-left: 8px; border-left: 1px solid var(--line); }
+  .sidebar .folder-list a { padding: 6px 10px; font-size: 14px; }
   .side-bottom { margin-top: auto; }
 }
 

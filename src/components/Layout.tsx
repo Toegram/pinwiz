@@ -1,6 +1,6 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
-import { categories, games } from '../content'
+import { useEffect, useState } from 'react'
+import { categories, games, tipsIn, type Category } from '../content'
 
 const Icon = {
   home: <path d="M3 11l9-7 9 7v9H3z" />,
@@ -22,7 +22,7 @@ export function Layout() {
         <span className="side-h">General tips</span>
         {categories.map(c => c.comingSoon
           ? <span key={c.id} className="soon">{c.title} <small>soon</small></span>
-          : <NavLink key={c.id} to={`/tips/${c.id}`}>{c.title}</NavLink>)}
+          : <Folder key={c.id} cat={c} pathname={pathname} />)}
         <span className="side-h">Games</span>
         {games.map(g => <NavLink key={g.id} to={`/games/${g.id}`}>{g.name} · Pro</NavLink>)}
         <NavLink to="/glossary" className="side-bottom">Glossary</NavLink>
@@ -34,6 +34,30 @@ export function Layout() {
         <NavLink to="/games">{svg('games')}Games</NavLink>
         <NavLink to="/glossary">{svg('glossary')}Glossary</NavLink>
       </nav>
+    </div>
+  )
+}
+
+/** A tip category in the sidebar: a folder that opens to list its tips. Opens by itself when you're on one of its pages. */
+function Folder({ cat, pathname }: { cat: Category; pathname: string }) {
+  const base = `/tips/${cat.id}`
+  const inside = pathname === base || pathname.startsWith(base + '/')
+  const [open, setOpen] = useState(inside)
+  useEffect(() => { if (inside) setOpen(true) }, [inside])
+  const list = tipsIn(cat.id)
+  return (
+    <div className={`folder ${inside ? 'inside' : ''}`}>
+      <button className="folder-btn" aria-expanded={open} aria-controls={`fold-${cat.id}`} onClick={() => setOpen(o => !o)}>
+        <svg className="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        <span>{cat.title}</span>
+        <span className="count">{list.length}</span>
+      </button>
+      {open && (
+        <div id={`fold-${cat.id}`} className="folder-list">
+          <NavLink to={base} end>Overview</NavLink>
+          {list.map(t => <NavLink key={t.id} to={`${base}/${t.id}`}>{t.title}</NavLink>)}
+        </div>
+      )}
     </div>
   )
 }
