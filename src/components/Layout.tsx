@@ -1,3 +1,4 @@
+import wizard from '../assets/wizard.png'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { categories, games, tipsIn, sectionsFor } from '../content'
@@ -20,7 +21,7 @@ export function Layout() {
     <div className="app">
       <a href="#main" className="skip">Skip to content</a>
       <nav className="sidebar" aria-label="Main">
-        <NavLink to="/" className="logo">PinWiz</NavLink>
+        <NavLink to="/" className="logo">PinWiz<img className="wiz" src={wizard} alt="" /></NavLink>
         <NavLink to="/" end>Home</NavLink>
         <span className="side-h">General tips</span>
         {categories.map(c => c.comingSoon

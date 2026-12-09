@@ -394,3 +394,20 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
   .sm-filters { flex-wrap: wrap; }
   .sm-map { width: min(540px, calc(80dvh * var(--ratio))); }
 }
+
+/* hand-drawn wizard mark beside the PinWiz wordmark */
+.logo { display: flex; align-items: flex-end; justify-content: space-between; gap: .18em; }
+.wiz { width: 1.5em; height: 1.5em; flex-shrink: 0; filter: drop-shadow(0 0 6px rgb(255 122 26 / .45)); }
+/* home header: the mark is as tall as the title and tagline together */
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.hero .wiz { height: 54px; width: 54px; } /* = title (52px at line-height .72, -.2em) + 4px + tagline line */
+
+/* PinWiz wordmark: a bit more glow, and a slow, faint pulse like a lit DMD */
+.hero h1, .sidebar .logo { text-shadow: 0 0 6px rgb(255 122 26 / .55), 0 0 18px rgb(255 122 26 / .35); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .sidebar .logo { animation: wordmark-glow 3.2s ease-in-out infinite alternate; }
+}
+@keyframes wordmark-glow {
+  from { text-shadow: 0 0 5px rgb(255 122 26 / .45), 0 0 14px rgb(255 122 26 / .25); }
+  to   { text-shadow: 0 0 7px rgb(255 122 26 / .65), 0 0 22px rgb(255 122 26 / .45); }
+}
