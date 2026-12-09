@@ -5,9 +5,21 @@
   "year": 2019,
   "designer": "Keith Elwin",
   "variants": [
-    { "id": "pro", "name": "Pro", "status": "in-progress" },
-    { "id": "premium", "name": "Premium", "status": "planned" },
-    { "id": "le", "name": "Limited Edition", "status": "planned" }
+    {
+      "id": "pro",
+      "name": "Pro",
+      "status": "in-progress"
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "status": "planned"
+    },
+    {
+      "id": "le",
+      "name": "Limited Edition",
+      "status": "planned"
+    }
   ],
   "codeVersion": "1.16.0",
   "codeVersionChecked": "2026-12-08",
@@ -17,5 +29,71 @@
     "rulesheet": "reference/tiltforums/jurassic-park-rulesheet.md",
     "video1": "https://www.youtube.com/watch?v=83v_tG1UWZY",
     "video2": "https://www.youtube.com/watch?v=i7_19tTgprQ"
-  }
+  },
+  "links": [
+    {
+      "group": "stern",
+      "title": "Jurassic Park game page",
+      "url": "https://www.sternpinball.com/game/jurassic-park/",
+      "note": "Every model, its features and photos."
+    },
+    {
+      "group": "stern",
+      "title": "Jurassic Park Pro model page",
+      "url": "https://www.sternpinball.com/game/jurassic-park/pro/",
+      "note": "What's on the Pro and how it differs."
+    },
+    {
+      "group": "stern",
+      "title": "Pro service manual",
+      "url": "https://www.sternpinball.com/wp-content/uploads/2023/04/JurassicPark_Pro_web.pdf",
+      "note": "Switches, lights, parts and diagrams. Our shot positions come from here.",
+      "kind": "PDF · 8.5 MB"
+    },
+    {
+      "group": "stern",
+      "title": "Pro game code 1.16.0",
+      "url": "https://www.sternpinball.com/support/game-code/jurassic-park-pro-0-87-0-game-code/",
+      "note": "The latest code, the version this guide covers."
+    },
+    {
+      "group": "stern",
+      "title": "SD card images",
+      "url": "https://www.sternpinball.com/support/sd-cards/",
+      "note": "Full code images for every Stern game, including Jurassic Park."
+    },
+    {
+      "group": "stern",
+      "title": "Pro playfield photo",
+      "url": "https://www.sternpinball.com/wp-content/uploads/2019/07/JurassicPark-Pro-Playfield.webp",
+      "note": "The top-down photo our shot map is built on.",
+      "kind": "Image"
+    },
+    {
+      "group": "stern",
+      "title": "All Stern manuals",
+      "url": "https://www.sternpinball.com/manuals/",
+      "note": "Manuals for every model, Premium and LE included."
+    },
+    {
+      "group": "community",
+      "title": "Jurassic Park rulesheet",
+      "url": "https://pinballrulesheets.com/stern/stern-jurassic-park-rulesheet.html",
+      "note": "The Tilt Forums community rulesheet for code 1.16. Our rules pages are based on it."
+    },
+    {
+      "group": "community",
+      "title": "Jurassic Park Tutorial: Pinball Guide",
+      "url": "https://www.youtube.com/watch?v=83v_tG1UWZY&t=45s",
+      "note": "Pinball Pursuit. The shot rundown starts at 0:45.",
+      "kind": "Video"
+    },
+    {
+      "group": "community",
+      "title": "Jurassic Park Pinball Tutorial (2025)",
+      "url": "https://www.youtube.com/watch?v=i7_19tTgprQ&t=56s",
+      "note": "Flip N Out Pinball. Shots and layout from 0:56, drawn on screen. Filmed on a Premium.",
+      "kind": "Video"
+    }
+  ]
 }

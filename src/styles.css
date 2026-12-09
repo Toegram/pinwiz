@@ -416,3 +416,38 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
 .sidebar .logo { align-items: flex-start; line-height: .72; padding-top: 10px; }
 /* the Arcade glyphs fill the top .45em of the .72em line, so centre the 1em mark on .225em */
 .sidebar .logo .wiz { width: 1em; height: 1em; margin-top: -.275em; }
+
+/* ---------- game overview ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.game-head .lede { margin-bottom: 12px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.facts > div { background: var(--panel); padding: 8px 12px; }
+.facts dt { font-size: 12px; color: var(--mute); }
+.facts dd { margin: 0; font-weight: 600; color: var(--cream); }
+.facts dd .meta { font-weight: 400; }
+@media (min-width: 700px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hub-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stats li { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; color: var(--mute); }
+.stats b { font-family: var(--logofont); font-weight: 400; font-size: 26px; line-height: 1; color: var(--dmd); text-shadow: 0 0 8px rgb(255 122 26 / .45); margin-bottom: 2px; }
+.start-here { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--dmd); background: linear-gradient(135deg, #2a1608, var(--panel) 70%); }
+.hub-h { font-size: 22px; margin: 4px 0 -4px; }
+.guide-list { counter-reset: none; }
+.guide-list .row { justify-content: flex-start; gap: 12px; }
+.gnum { flex-shrink: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 8px; background: var(--sel); color: var(--dmd); font-family: var(--dmdfont); font-size: 15px; }
+.links-sec { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.link-group h3 { margin: 4px 0 8px; font-size: 14px; color: var(--mute); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.ext-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.ext { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; padding: 12px 40px 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); }
+.ext:hover { border-color: var(--dmd); }
+.ext:focus-visible { outline: 2px solid var(--dmd); outline-offset: 2px; }
+.ext-t { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ext-kind { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--sel); color: var(--warm); }
+.ext-n { font-size: 14px; color: var(--ink2); }
+.ext-host { margin-top: auto; padding-top: 4px; font-size: 12px; color: var(--mute); font-family: var(--dmdfont); }
+.ext-ic { position: absolute; top: 12px; right: 12px; color: var(--mute); }
+.ext:hover .ext-ic { color: var(--dmd); }
+@media (prefers-reduced-motion: no-preference) {
+  .ext { transition: border-color .15s, translate .2s var(--snap); }
+  .ext:hover { translate: 0 -2px; }
+}
