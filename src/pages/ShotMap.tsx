@@ -93,6 +93,15 @@ function Playfield({ shots, flippers, sel, start, back, shootable, onPick, onFli
         <img src="img/jp-pro-shotmap.jpg" alt="Jurassic Park Pro playfield, seen from above" />
         <p className="sm-caption" aria-hidden="true">{caption}</p>
         <svg viewBox={`${CROP.x * PW} ${CROP.y * PH} ${CROP.w * PW} ${CROP.h * PH}`} preserveAspectRatio="none" aria-hidden="true" className={arrived ? 'arrived' : ''}>
+          {/* spotlight: darken the playfield away from the selected shot */}
+          <defs>
+            <radialGradient id="sm-spot" gradientUnits="userSpaceOnUse" cx={x1} cy={y1} r={CROP.w * PW * 0.62}>
+              <stop offset="0" stopColor="#000" stopOpacity="0" />
+              <stop offset=".22" stopColor="#000" stopOpacity="0" />
+              <stop offset="1" stopColor="#000" stopOpacity=".62" />
+            </radialGradient>
+          </defs>
+          <rect key={sel.id} className="sm-spot" x={CROP.x * PW} y={CROP.y * PH} width={CROP.w * PW} height={CROP.h * PH} fill="url(#sm-spot)" />
           {start && <path ref={trail} className="sm-trail" d={`M${x0} ${y0} L${x1} ${y1}`} pathLength={1} />}
           {start && <circle ref={ball} className="sm-ball" r={BALL_R} cx={x0} cy={y0} />}
           {arrived && <circle className="sm-hit" r={BALL_R * 2.2} cx={x1} cy={y1} />}

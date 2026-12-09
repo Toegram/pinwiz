@@ -369,10 +369,12 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
 .sm-hit, .sm-back { fill: none; stroke: var(--cream); stroke-width: 16; }
 .sm-back { stroke: var(--dmd); }
 .sm-shot, .sm-flipper { position: absolute; translate: -50% -50%; border-radius: 50%; padding: 0; cursor: pointer; }
-.sm-shot { width: 22px; height: 22px; background: var(--dmd); border: 3px solid rgb(13 9 7 / .75); box-shadow: 0 0 8px rgb(255 122 26 / .7); }
+.sm-shot { width: 20px; height: 20px; background: rgb(255 122 26 / .45); border: 2px solid rgb(255 227 184 / .55); opacity: .55; }
 .sm-shot::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; } /* bigger touch target */
-.sm-shot.dim { background: #5a3a26; box-shadow: none; }
-.sm-shot.sel { width: 30px; height: 30px; background: var(--cream); box-shadow: 0 0 0 4px var(--dmd), 0 0 18px var(--dmd); z-index: 2; }
+.sm-shot.dim { opacity: .18; }
+.sm-shot:hover, .sm-shot:focus-visible { opacity: 1; background: rgb(255 122 26 / .8); }
+.sm-shot.sel { width: 28px; height: 28px; opacity: 1; background: var(--cream); border: 0; box-shadow: 0 0 0 4px var(--dmd), 0 0 22px 4px var(--dmd); z-index: 2; }
+.sm-flipper:not(.on, .back) { opacity: .75; }
 .sm-shot:focus-visible, .sm-flipper:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
 .sm-flipper { width: 30px; height: 30px; display: grid; place-items: center; font-family: var(--dmdfont); font-size: 15px; color: var(--cream); background: rgb(13 9 7 / .8); border: 2px solid var(--warm, #c98a5a); }
 .sm-flipper.on { background: var(--dmd); color: #1a0c04; border-color: var(--dmd); }
@@ -384,9 +386,13 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
   .sm-hit { animation: sm-ring .5s var(--snap) both; }
   .sm-back { animation: sm-ring .6s .25s var(--snap) both; }
   .sm-shot.sel { animation: pop .4s var(--spring); }
-  .sm-shot { transition: background-color .15s, scale .3s var(--spring); }
+  .sm-shot.sel::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--dmd); animation: sm-pulse 1.6s .5s ease-out infinite; }
+  .sm-shot { transition: background-color .15s, opacity .25s, scale .3s var(--spring); }
+  .sm-spot { animation: sm-fade .35s ease-out both; }
   .sm-shot:hover { scale: 1.2; }
 }
+@keyframes sm-pulse { from { opacity: .9; scale: 1; } to { opacity: 0; scale: 2.2; } }
+@keyframes sm-fade { from { opacity: 0; } }
 @keyframes sm-ring { from { opacity: 1; scale: .3; } to { opacity: 0; scale: 1.4; } }
 .sm-hit, .sm-back { transform-box: fill-box; transform-origin: center; opacity: 0; }
 @media (min-width: 900px) {
