@@ -411,3 +411,8 @@ a.chip:hover, button.chip:hover:not(.on) { border-color: var(--warm); color: var
   from { text-shadow: 0 0 5px rgb(255 122 26 / .45), 0 0 14px rgb(255 122 26 / .25); }
   to   { text-shadow: 0 0 7px rgb(255 122 26 / .65), 0 0 22px rgb(255 122 26 / .45); }
 }
+
+/* sidebar: wordmark line trimmed to the Arcade glyphs, wizard centred on them */
+.sidebar .logo { align-items: flex-start; line-height: .72; padding-top: 10px; }
+/* the Arcade glyphs fill the top .45em of the .72em line, so centre the 1em mark on .225em */
+.sidebar .logo .wiz { width: 1em; height: 1em; margin-top: -.275em; }
